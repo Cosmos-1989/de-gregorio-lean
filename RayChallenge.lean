@@ -132,3 +132,39 @@ theorem pair_quadratic (n : ℝ → ℝ) {d M : ℝ} (hn : Continuous n)
       (∫ z, W z ∂μ) = -2 * (D (profile (5/2) n)).toReal := by sorry
 
 end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 4, principal value of the one-sided density. -/
+theorem one_pv (n : ℝ → ℝ) {R L : ℝ} (hn : Continuous n)
+    (hR : 0 < R) (hz : ∀ x, R ≤ x → n x = 0) (h₀ : n 0 = 0)
+    (hL : 0 ≤ L) (hl : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y → |n x - n y| ≤ L * |x-y|) :
+    let K := fun r s : ℝ => -1/r^2 * (1/(r-s) - 1/r * log (|r-s|/s))
+    let U := fun r a : ℝ => Ioi 0 ∩ {s : ℝ | a < |s-r|}
+    D (profile (3/2) n) ≠ ⊤ ∧
+    ∃ g : ℝ → ℝ, ContinuousOn g (Ioi 0) ∧
+      (∀ r : ℝ, 0 < r →
+        (∀ᶠ a in 𝓝[>] (0:ℝ), IntegrableOn (fun s => n s * K r s) (U r a)) ∧
+        Tendsto (fun a => ∫ s in U r a, n s * K r s) (𝓝[>] 0) (𝓝 (g r))) ∧
+      IntegrableOn (fun r => n r * g r) (Ioi 0) ∧
+      2 * (∫ r in Ioi (0:ℝ), n r * g r) = -(D (profile (3/2) n)).toReal := by sorry
+
+end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 5, two positive factors at fixed outer point. -/
+theorem pair_pv (n : ℝ → ℝ) {d M L : ℝ} (hn : Continuous n)
+    (hd : 0 < d) (hz : ∀ x ∈ Icc 0 d, n x = 0) (hb : ∀ x, |n x| ≤ M)
+    (hL : 0 ≤ L) (hl : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y → |n x - n y| ≤ L * |x-y|) :
+    let K := fun r s : ℝ => 1/r^4 * (1/(s-r) + 1/s - 2/r * log (s/|r-s|))
+    let U := fun r a : ℝ => Ioi 0 ∩ {s : ℝ | a < |s-r|}
+    D (profile (5/2) n) ≠ ⊤ ∧
+    ∃ g : ℝ → ℝ, ContinuousOn g (Ioi 0) ∧
+      (∀ r : ℝ, 0 < r →
+        (∀ᶠ a in 𝓝[>] (0:ℝ), IntegrableOn (fun s => n s * K r s) (U r a)) ∧
+        Tendsto (fun a => ∫ s in U r a, n s * K r s) (𝓝[>] 0) (𝓝 (g r))) ∧
+      IntegrableOn (fun r => n r * g r) (Ioi 0) ∧
+      2 * (∫ r in Ioi (0:ℝ), n r * g r) = -2 * (D (profile (5/2) n)).toReal := by sorry
+
+end DeGregorio.Ray

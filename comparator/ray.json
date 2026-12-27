@@ -9,7 +9,9 @@
     "DeGregorio.Ray.both_profiles",
     "DeGregorio.Ray.cubic_mass",
     "DeGregorio.Ray.one_quadratic",
-    "DeGregorio.Ray.pair_quadratic"
+    "DeGregorio.Ray.pair_quadratic",
+    "DeGregorio.Ray.one_pv",
+    "DeGregorio.Ray.pair_pv"
   ],
   "permitted_axioms": [
     "propext",

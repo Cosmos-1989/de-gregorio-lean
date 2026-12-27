@@ -240,6 +240,23 @@ first-order system with different coefficients.
 a total derivative. Its boundary terms vanish at zero and infinity.
 This calculation works even when the original density has corners.
 
+### The order of integration
+
+[IteratedPV](DeGregorio/IteratedPV.lean) now identifies the corresponding
+**iterated principal values**. In each row the deletion is $|s-r|\le\eta$.
+With $h=\log(s/r)$, [both directed kernels](DeGregorio/RawKernel.lean)
+have the same odd part to subtract, $1/(2\sinh(h/2))$. The two sides
+of the deleted interval in $h$ have unequal lengths. For
+$0<\eta/r\le 1/2$, [the residual integral](DeGregorio/PhysicalCut.lean)
+of the pole is bounded by $4\eta/r$.
+
+Subtracting the value at the pole gives a
+[common integrable bound](DeGregorio/RegularRows.lean) for all rows.
+This yields continuity on the open ray and justifies Fubini after
+subtraction. [Reflection](DeGregorio/RowPairing.lean) then recovers
+the symmetric form. For the ordered pair the gap may depend on the
+outer point $y$. This proof concerns fixed $y$.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -287,7 +304,7 @@ relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
-the iterated principal values and remaining singular integral limits,
+the periodic Hilbert decomposition and remaining singular integral limits,
 Fisher and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
@@ -315,7 +332,7 @@ The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean) and [RayChallenge](RayChallenge.lean)
 import only Mathlib. Their
-thirty-six deliberate `sorry` markers are confined to the statements.
+thirty-eight deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -331,7 +348,7 @@ The [first configuration](comparator.json) selects sixteen estimates.
 The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
 the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities and five statements on ordered pairs.
-The [third](comparator/ray.json) checks eight results on ray energy, mass and the two kernels.
+The [third](comparator/ray.json) checks ten results on ray energy, mass and the two kernels.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
