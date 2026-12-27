@@ -169,3 +169,50 @@ theorem absolute_cost (f g : ℝ → ℝ) {P Q : ℝ} (hf : Continuous f) (hg : 
       44 * ∫ r in Ioi (0:ℝ), ∫ s in Ioi (0:ℝ), f r * g s / (r*s*(r+s+h)) := by sorry
 
 end DeGregorio.Mixed
+
+namespace DeGregorio.Spectral
+
+/-- Section 7, the dissipation multiplier. -/
+theorem ray_spectrum (f : ℝ → ℝ) {P : ℝ} (hf : Continuous f)
+    (bf : ∀ x, |f x| ≤ P) (lf : ∀ x, 0 ≤ x → |f x| ≤ P*x) :
+    let F := Ray.profile (3/2) f
+    let A := fun ξ : ℝ => ∫ t : ℝ,
+      Complex.exp (((2*π*(-ξ)*t:ℝ):ℂ)*Complex.I) * (F t:ℂ)
+    let E := fun ξ : ℝ => (2*π*(2*π*ξ)*Real.tanh (π*(2*π*ξ))) * ‖A ξ‖^2
+    Ray.D F ≠ ⊤ ∧ Integrable E ∧ (Ray.D F).toReal = ∫ ξ, E ξ := by sorry
+
+end DeGregorio.Spectral
+
+namespace DeGregorio.Moment
+
+/-- Lemma 7.1, strict inequality at each zero. -/
+theorem strict_moment {w u : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) (hu : ContDiff ℝ ∞ u)
+    (pw : Function.Periodic w (2*π)) (pu : Function.Periodic u (2*π))
+    (hh : ∀ k : ℤ, AddCircle.fourierCoeffOn two_pi_pos (fun x => ((deriv u x : ℝ) : ℂ)) k =
+      (if 0 < k then -Complex.I else if k < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w x : ℂ)) k)
+    {z : ℝ} (hz : w z = 0) :
+    let n := fun r => w (z+r)
+    let g := fun s => -w (z-s)
+    let F := Ray.profile (3/2) n
+    let G := Ray.profile (3/2) g
+    let I := 8/π * ∫ r in Ioi (0:ℝ), ∫ s in Ioi (0:ℝ), n r * g s / (r+s)^3
+    let J := 2 * ∫ x, Real.sign x * w (z+x) / x^2 * (deriv u (z+x) - (u (z+x)-u z)/x)
+    let gap := 1/π * (3/4 - 7/(4*π))
+    0 < gap ∧ Ray.D F ≠ ⊤ ∧ Ray.D G ≠ ⊤ ∧
+    I - 3/4 * J ≤ -gap * ((Ray.D F).toReal + (Ray.D G).toReal) := by sorry
+
+end DeGregorio.Moment
+
+namespace DeGregorio.Spectral
+
+/-- Section 10, the half diagonal. -/
+theorem diagonal_estimate (f : ℝ → ℝ) {P : ℝ} (hf : Continuous f)
+    (bf : ∀ x, |f x| ≤ P) (lf : ∀ x, 0 ≤ x → |f x| ≤ P*x) :
+    let F := Ray.profile (3/2) f
+    let H := fun t : ℝ => (1 / cosh (t/2))^3 + ((9-4*(99/100))/2) / cosh (t/2)
+    let Q := fun z : ℝ × ℝ => deriv F z.1 * deriv F z.2 * H (z.2-z.1)
+    Ray.D F ≠ ⊤ ∧ Integrable Q (volume.prod volume) ∧
+    (∫ z, Q z ∂volume.prod volume) / 2 ≤ 151 / (100*π) * (Ray.D F).toReal := by sorry
+
+end DeGregorio.Spectral

@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Fifty-nine selected statements from Sections 1–7, 9–11. Uniqueness is proved.
+    Sixty-two selected statements from Sections 1–7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -45,7 +45,9 @@ status:
     interaction give the spatial term in the Fisher identity of Lemma 7.1.
     We prove the signed moment limit and its material derivative,
     the noncompact periodic principal value and the decomposition
-    into two energies and two opposite-ray terms.
+    into two energies and two opposite-ray terms. We prove the
+    strict signed inequality at arbitrary zeros in Lemma 7.1 and
+    the diagonal estimate in Section 10 with the stated coefficients.
     The logarithmic kernel has a rigorous diagonal subtraction, and
     both the symmetric forms and iterated principal values are
     identified with multiples of the ray energy. We recover the
@@ -460,4 +462,22 @@ alignment:
       module: "DeGregorio.MixedStatement"
       status: "adapted"
       note: "Both powers are included with their coefficients. An adjoint estimate for the first power gives a uniform constant of 44."
+      comparator_config: "comparator/moment.json"
+    - source: "Section 7, the dissipation multiplier"
+      lean: "DeGregorio.Spectral.ray_spectrum"
+      module: "DeGregorio.SpectrumStatement"
+      status: "adapted"
+      note: "The two-sided Fourier integral uses frequencies in cycles. The argument of the multiplier is the angular frequency."
+      comparator_config: "comparator/moment.json"
+    - source: "Lemma 7.1, strict inequality at each zero"
+      lean: "DeGregorio.Moment.strict_moment"
+      module: "DeGregorio.StrictMoment"
+      status: "adapted"
+      note: "The sign reversal is included in the second profile. Both rays may change sign arbitrarily."
+      comparator_config: "comparator/moment.json"
+    - source: "Section 10, the half diagonal"
+      lean: "DeGregorio.Spectral.diagonal_estimate"
+      module: "DeGregorio.SpectrumStatement"
+      status: "adapted"
+      note: "The real logarithmic pairing has the coefficient 151 divided by 100 pi. No positivity of the density is required."
       comparator_config: "comparator/moment.json"

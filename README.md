@@ -497,9 +497,35 @@ costs at most $5/2$ on either side. Since $W^3\le W/4$, the combined
 constant is $(5/2)^2(8/4+9-4\cdot 99/100)=44$. This gives the
 integral bound in §10 before summation over spatial scales.
 
-[Multipliers](DeGregorio/Multipliers.lean) proves the two pointwise
-bounds in §§7 and 10 and the strict gaps used for absorption. Identification
-of the integral operators with these symbols is still required.
+### Spectral comparison and the signed gap
+
+The same logarithmic kernel occurs twice, at different coefficients.
+[EnergyFourier](DeGregorio/EnergyFourier.lean) represents $\mathcal D$
+by the symbol $2\pi z\tanh(\pi z)$, with angular frequency $z=2\pi\xi$.
+[OddLattice](DeGregorio/OddLattice.lean) sums the half-integer resolvents
+by taking imaginary parts in the cotangent expansion. The factor
+$1-\cos(zh)$ makes the kernel integrable at zero before summation.
+
+With $S(h)=1/\cosh(h/2)$ the diagonal kernel is
+$S^3+(9-4c)S/2$. [SechTransform](DeGregorio/SechTransform.lean) evaluates
+the transform of $S$ by the beta integral. Two derivatives give the
+[cubic term](DeGregorio/DiagonalTransform.lean).
+[DiagonalPair](DeGregorio/DiagonalPair.lean) inverts the kernel against
+the cross-correlation of the two signed derivatives.
+
+[Multipliers](DeGregorio/Multipliers.lean) and [SpectralEstimate](DeGregorio/SpectralEstimate.lean)
+now give the bound for the pairing. At $c=3/4$ the
+[signed estimate](DeGregorio/StrictMoment.lean) in Lemma 7.1 follows for
+every zero of a smooth periodic field with Hilbert-related strain.
+
+$$
+I_z-\tfrac34 J_z^{\rm m}
+\le -\frac1\pi\left(\frac34-\frac7{4\pi}\right)
+\big(\mathcal D(F)+\mathcal D(G)\big).
+$$
+
+At $c=99/100$ [half of the diagonal pairing](DeGregorio/SpectrumStatement.lean)
+costs at most $151\mathcal D(F)/(100\pi)$.
 
 ## Scalar continuation
 
@@ -519,7 +545,6 @@ relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
-the strict signed comparison, the diagonal spectral estimate,
 the distortion and localization arguments, and the summation of scales.
 No project axiom supplies any missing result.
 
@@ -547,7 +572,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-fifty-nine deliberate `sorry` markers are confined to the statements.
+sixty-two deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -570,7 +595,8 @@ the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
 The [fourth](comparator/fisher.json) checks ten results on root slopes, Fisher information and strain.
-The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition and three mixed estimates.
+The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
+the signed gap, the spectral and mixed estimates.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
