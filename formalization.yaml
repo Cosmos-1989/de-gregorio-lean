@@ -21,7 +21,7 @@ sources:
   - title: "Global regularity for the periodic De Gregorio equation"
     authors: ["Zhenyu Sun"]
     id: "https://doi.org/10.5281/zenodo.25487125"
-    location: "Version 1, Sections 1–5, 7, 9–11"
+    location: "Version 1, Sections 1–7, 9–11"
     type: "preprint"
     relationship: "adapts"
     license: "CC-BY-4.0"
@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Forty-two selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
+    Forty-six selected statements from Sections 1–7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -37,6 +37,7 @@ status:
     For Lemma 5.1 we prove the ordered finite part, its derivative and
     the full differential inequality with independent source. The two
     directional contributions to the dissipation are separately finite.
+    The Fisher finite parts form an absolutely summable family.
     The logarithmic kernel has a rigorous diagonal subtraction, and
     both the symmetric forms and iterated principal values are
     identified with multiples of the ray energy. We recover the
@@ -86,6 +87,9 @@ fidelity:
     Integration of the full bracket controls the outer variable with no
     common gap. The mass estimate accepts continuous data with finite
     dissipation. We prove finiteness for smooth periodic data.
+    We bound the difference of the Fisher density and its two
+    endpoint poles on the whole sign arc by four times the Lipschitz
+    constant of the derivative. The arc lengths have finite sum.
     Construction of a flow,
     the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
@@ -332,3 +336,27 @@ alignment:
       status: "adapted"
       note: "The transported scalar may differ from the source of the velocity. Only the interior strain is split. The error density is absolutely integrable."
       comparator_config: "comparator/ray.json"
+    - source: "Section 6, the repeated middle node"
+      lean: "DeGregorio.Fisher.divided_difference"
+      module: "DeGregorio.ThreeZeros"
+      status: "adapted"
+      note: "The third derivative is evaluated at an interior point. The exact factor is one sixth."
+      comparator_config: "comparator/fisher.json"
+    - source: "Section 6, the two sums over zeros"
+      lean: "DeGregorio.Fisher.slope_sums"
+      module: "DeGregorio.FisherStatement"
+      status: "adapted"
+      note: "The index set includes every root on a bounded interval, with no separation hypothesis."
+      comparator_config: "comparator/fisher.json"
+    - source: "Section 6, the arc finite part"
+      lean: "DeGregorio.Fisher.two_poles"
+      module: "DeGregorio.FisherStatement"
+      status: "adapted"
+      note: "The remainder is uniformly bounded on the full arc. Both endpoints can approach their limits independently."
+      comparator_config: "comparator/fisher.json"
+    - source: "Lemma 6.1, absolute convergence of the Fisher information"
+      lean: "DeGregorio.Fisher.family_finite"
+      module: "DeGregorio.FisherStatement"
+      status: "adapted"
+      note: "Left endpoints lie in a half-open period. The deleted integral has the prescribed symmetric counterterm."
+      comparator_config: "comparator/fisher.json"

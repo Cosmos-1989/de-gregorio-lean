@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FisherChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Fisher.divided_difference",
+    "DeGregorio.Fisher.slope_sums",
+    "DeGregorio.Fisher.two_poles",
+    "DeGregorio.Fisher.family_finite"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

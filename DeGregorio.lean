@@ -9,6 +9,8 @@ public import DeGregorio.PastStrain
 public import DeGregorio.CrossingStatement
 public import DeGregorio.OrderedEstimate
 public import DeGregorio.MassCoercivity
+public import DeGregorio.FisherStatement
+public import DeGregorio.ArcPartition
 public import DeGregorio.OneSidedIdentity
 public import DeGregorio.Multipliers
 public import DeGregorio.Kernel

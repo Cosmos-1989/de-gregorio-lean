@@ -200,6 +200,29 @@ fixed band, then let its two endpoints tend to zero and infinity.
 [OrderedChange](DeGregorio/OrderedChange.lean) proves uniform convergence
 in time and deduces conservation of the logarithmic coefficient.
 
+## Fisher information
+
+[ThreeZeros](DeGregorio/ThreeZeros.lean) proves the repeated-node
+divided difference with the factor $1/6$. Charging a finite set of roots
+to the consecutive gaps gives [both slope sums](DeGregorio/SlopeEntropy.lean).
+For a sign arc $(l,r)$, write $s_z=|w'(z)|$ and let $B>0$ bound the
+Lipschitz constant of $w'$. [FisherRemainder](DeGregorio/FisherRemainder.lean)
+proves the uniform estimate
+
+$$
+\left|\frac{w'(x)^2}{|w(x)|}-\frac{s_l}{x-l}-\frac{s_r}{r-x}\right|
+\le 4B \qquad(l<x<r).
+$$
+
+After integrating the remainder one adds $(s_l+s_r)\log(r-l)$.
+[FisherLimit](DeGregorio/FisherLimit.lean) identifies the result with
+the limit for independent endpoint deletions, including the symmetric
+prescription of the paper. [FisherSum](DeGregorio/FisherSum.lean)
+proves absolute summability. [ArcPartition](DeGregorio/ArcPartition.lean)
+splits the integral of any integrable function vanishing on the zero
+set into a sum over the arcs when the period starts at a zero.
+The zero set may have positive measure.
+
 ## Quadratic forms on a ray
 
 [RayForms](DeGregorio/RayForms.lean) defines the logarithmic energy
@@ -364,7 +387,7 @@ relations hold near the endpoints. This permits two-sided derivatives.
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
 remaining singular integral limits,
-Fisher and moment estimates, the integration by parts connecting the mixed kernels
+the remaining Fisher and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
 
@@ -389,9 +412,10 @@ order with the Lean kernel. CI runs leanchecker separately on each file.
 
 The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
-[DynamicsChallenge](DynamicsChallenge.lean) and [RayChallenge](RayChallenge.lean)
+[DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean)
+and [FisherChallenge](FisherChallenge.lean)
 import only Mathlib. Their
-forty-two deliberate `sorry` markers are confined to the statements.
+forty-six deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -401,6 +425,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh comparator/dynamics.json
 # In a third fresh checkout
 ./scripts/compare.sh comparator/ray.json
+# In a fourth fresh checkout
+./scripts/compare.sh comparator/fisher.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
@@ -409,6 +435,7 @@ the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
+The [fourth](comparator/fisher.json) checks four results on root slopes and the Fisher finite part.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
