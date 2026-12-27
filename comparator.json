@@ -11,7 +11,13 @@
     "DeGregorio.Mixed.diagonal_exact",
     "DeGregorio.Mixed.circle_positive",
     "DeGregorio.Mixed.profile_comparison",
-    "DeGregorio.Continuation.continuation_estimate"
+    "DeGregorio.Continuation.continuation_estimate",
+    "DeGregorio.Flow.characteristic",
+    "DeGregorio.compact_bounds",
+    "DeGregorio.Pressure.smooth_curvature",
+    "DeGregorio.Flat.schwarzian",
+    "DeGregorio.Flat.jacobian_power",
+    "DeGregorio.Flat.jacobian_variation"
   ],
   "permitted_axioms": [
     "propext",

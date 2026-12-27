@@ -8,7 +8,43 @@ The target is Theorem 1.1 for **every smooth real periodic datum**, including
 arbitrary mean, accumulating zeros and zero intervals.
 **The global regularity theorem remains open in this development.**
 
-## The first estimate
+## The equation and the pressure
+
+[Equation](DeGregorio/Equation.lean) specifies the goal as the proposition
+`DeGregorio.GlobalRegularity`. The real lifts are smooth in both variables.
+The relation between vorticity and strain uses the Fourier multiplier
+at **all** integer frequencies, including zero, and the velocity has
+integral zero. Uniqueness quantifies over all smooth solutions.
+
+* [Fields](DeGregorio/Fields.lean) proves the material derivative
+  commutator and the slope equation by symmetry of second derivatives.
+  [Flow](DeGregorio/Flow.lean) proves (1.2) from the PDE and the flow
+  equation on a regular interval. It proves positivity of the Jacobian
+  before using it to transport vorticity. The signed slope is conserved
+  at every zero.
+* [Strip](DeGregorio/Strip.lean) proves the compact-time estimates for
+  given smooth fields, including integrability of the maximum strain
+  and the bound on finitely many trajectories.
+* [SmoothPressure](DeGregorio/SmoothPressure.lean) proves Lemma 2.1
+  directly for smooth real periodic velocity and vorticity satisfying
+  the Hilbert multiplier relation. Write
+  $\Lambda=P_{xx}+(q_x^2+w_x^2)/2$. Then
+
+$$
+P\ge0,\qquad q^2/3\le\Lambda,\qquad P_x^2\le (2/3)P\Lambda.
+$$
+
+[FourierSeries](DeGregorio/FourierSeries.lean) derives weighted absolute
+summability and inversion. [AffineTail](DeGregorio/AffineTail.lean) and
+[FourierPressure](DeGregorio/FourierPressure.lean) encode the integral of
+an affine square on each frequency cell by a positive Gram form. The first
+cell yields the trace bound. [SeriesLimit](DeGregorio/SeriesLimit.lean)
+passes to rectangular sums. [PressureTails](DeGregorio/PressureTails.lean)
+justifies the change of order in the odd-weight formula.
+[PressureDerivatives](DeGregorio/PressureDerivatives.lean) uses a common
+summable majorant for both spatial derivatives.
+
+## Expansion near a flat label
 
 Near a zero of infinite order, a power bound on particle expansion would
 suffice to bound the transported vorticity. The Schwarzian equation in §3
@@ -36,6 +72,19 @@ the equations in reverse particle time. [Radial](DeGregorio/Radial.lean)
 uses a rational multiplier in place of the logarithmic estimate in the paper.
 Its denominator stays positive on the entire interval. These proofs
 include zero initial vorticity.
+
+[Oscillator](DeGregorio/Oscillator.lean) tests the Schwarzian equation
+against the sine propagator, including frequency zero. Under the explicit
+lower bound on curvature and upper bound on the initial forcing, the
+coefficient of the squared label gradient in the estimate on the
+Schwarzian is $100/239$. Adding one half gives a coefficient below $0.93$.
+
+Starting with the corresponding differential inequality for $F=\log J$,
+[Tilt](DeGregorio/Tilt.lean) proves convexity of the corrected negative
+power. [Expansion](DeGregorio/Expansion.lean) contracts the whole label
+interval toward a test point and proves the exponent 50.
+[Variation](DeGregorio/Variation.lean) splits the interval at a minimizer
+of the convex function and proves (3.4) with exponent 99.
 
 ## Comparing many profiles
 
@@ -84,7 +133,7 @@ from a smooth periodic flow to these data remains to be proved. See the
 [statement map](formalization.yaml) for the exact scope of each result.
 
 Work still needed for the paper includes the local theory and continuation
-criterion, the pressure identities, the rest of the flat-label argument,
+criterion, the evolution of the pressure and strain, the rest of the flat-label argument,
 the reduction to a finite exceptional set, singular integral limits, Fisher
 and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
@@ -107,7 +156,7 @@ checks the project declarations, including private helpers. Only
 Omit `--cache` on subsequent runs.
 
 The [Palomar](https://palomar-registry.org/how-to-submit) statement file
-imports only Mathlib. Its ten deliberate `sorry` markers are confined to
+imports only Mathlib. Its sixteen deliberate `sorry` markers are confined to
 the independent statements. The proof library has none and imports no
 Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
@@ -116,7 +165,7 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh
 ```
 
-The [configuration](comparator.json) selects all ten statements.
+The [configuration](comparator.json) selects all sixteen statements.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

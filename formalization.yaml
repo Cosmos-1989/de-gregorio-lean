@@ -2,12 +2,11 @@ version: "v0.4"
 project:
   name: "Global regularity for the periodic De Gregorio equation — selected estimates"
   description: >-
-    Lean proofs of the weighted pressure estimate on an expanding particle
-    in the periodic De Gregorio equation. A radial inequality and a
-    ground-state identity give a coefficient strictly below one half
-    for the square of the label derivative of the logarithmic Jacobian.
-    We also compare mixed profiles via a positive matrix on the circle,
-    prove two multiplier bounds and close the running scalar inequality.
+    Smooth periodic Fourier inversion gives the pressure curvature inequalities,
+    with both derivatives of the pressure series justified. Flow identities
+    give vorticity transport and conservation of slopes. We prove weighted
+    curvature, Schwarzian, expansion and variation estimates, compare mixed
+    profiles on the circle and close the final scalar inequality.
   authors: ["Zhenyu Sun"]
   license: "MIT"
   responsible_maintainers: ["Zhenyu Sun"]
@@ -18,7 +17,7 @@ sources:
   - title: "Global regularity for the periodic De Gregorio equation"
     authors: ["Zhenyu Sun"]
     id: "https://doi.org/10.5281/zenodo.25487125"
-    location: "Version 1, Sections 3, 7, 9–11"
+    location: "Version 1, Sections 1–3, 7, 9–11"
     type: "preprint"
     relationship: "adapts"
     license: "CC-BY-4.0"
@@ -26,11 +25,11 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Ten selected results from Sections 3, 7, 9–11, including Laplace exchange,
-    mixed derivative majorization, simultaneous profile comparison and
-    the scalar implication from (11.1).
-    Particle evolution and the pointwise pressure inequality are hypotheses.
-    The partial differential equation and global regularity are not proved here.
+    Sixteen selected statements from Sections 1–3, 7, 9–11. The global
+    regularity proposition is defined. Its existence and uniqueness claims
+    remain open. We prove the compact-time bounds for smooth fields.
+    The weighted particle estimate takes its dynamical hypotheses as input.
+    The scalar continuation result starts at (11.1).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -46,6 +45,10 @@ automation:
     the Lean code and documentation. No human review of the code is claimed.
 fidelity:
   divergences: >-
+    Real lifts and complex Fourier coefficients specify the equation.
+    A finite Gram calculation followed by a summable limit replaces the
+    integrals of affine tails. The Jacobian estimate contracts the full
+    interval toward the test point.
     We work directly in reverse particle time on a compact interval.
     Derivatives are two-sided at both endpoints, appropriate for trajectories
     with smooth extensions. We use k equal to half the absolute mean and
@@ -110,3 +113,33 @@ alignment:
       module: "DeGregorio.Continuation"
       status: "proved"
       note: "The initial scalar inequality is a hypothesis. The exponent of the logarithm may be any nonnegative real."
+    - source: "Equation (1.2), vorticity and slope transport"
+      lean: "DeGregorio.Flow.characteristic"
+      module: "DeGregorio.Flow"
+      status: "proved"
+      note: "Derives the Jacobian and its positivity from the smooth flow equation on a finite interval."
+    - source: "Theorem 1.1, compact strip bounds and trajectory consequence"
+      lean: "DeGregorio.compact_bounds"
+      module: "DeGregorio.Strip"
+      status: "adapted"
+      note: "Assumes smooth fields on the whole plane. Existence and uniqueness are separate."
+    - source: "Lemma 2.1, pressure curvature"
+      lean: "DeGregorio.Pressure.smooth_curvature"
+      module: "DeGregorio.SmoothPressure"
+      status: "proved"
+      note: "Starts with smooth real periodic functions and the Hilbert multiplier equation. All summability is proved."
+    - source: "Section 3, the Schwarzian bound from the forced oscillator and (3.3)"
+      lean: "DeGregorio.Flat.schwarzian"
+      module: "DeGregorio.Oscillator"
+      status: "adapted"
+      note: "Uses normalized lower curvature and an upper bound on the constant forcing. The zero frequency is included."
+    - source: "Section 3, power 50 for the Jacobian"
+      lean: "DeGregorio.Flat.jacobian_power"
+      module: "DeGregorio.Expansion"
+      status: "adapted"
+      note: "From the upper bound on the second derivative of the logarithmic Jacobian and the total image length."
+    - source: "Equation (3.4), variation of the Jacobian"
+      lean: "DeGregorio.Flat.jacobian_variation"
+      module: "DeGregorio.Variation"
+      status: "adapted"
+      note: "Gives the power 99 and an explicit constant under the same assumptions."

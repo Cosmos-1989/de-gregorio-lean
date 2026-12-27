@@ -1,4 +1,6 @@
 module
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
@@ -157,3 +159,105 @@ theorem continuation_estimate {p C : ℝ} (hp : 0 ≤ p) (hC : 0 ≤ C) :
       ∀ t ∈ Ico 0 T, R t ≤ exp ((1 + log K) * exp (K * T) - 1) := by sorry
 
 end DeGregorio.Continuation
+
+section
+open scoped ContDiff
+
+namespace DeGregorio.Flow
+
+/-- Equation (1.2), vorticity and slope transport. -/
+theorem characteristic {T : ℝ} (hT : 0 ≤ T) (w u X : ℝ → ℝ → ℝ)
+    (hw : ContDiff ℝ ∞ (Function.uncurry w)) (hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (hX : ContDiff ℝ ∞ (Function.uncurry X)) (h₀ : ∀ α, X 0 α = α)
+    (hv : ∀ t ∈ Icc 0 T, ∀ β, deriv (fun s => X s β) t = u t (X t β))
+    (he : ∀ t ∈ Icc 0 T, ∀ x,
+      deriv (fun s => w s x) t + u t x * deriv (w t) x = deriv (u t) x * w t x)
+    (α : ℝ) :
+    deriv (X T) α = exp (∫ t in (0 : ℝ)..T, deriv (u t) (X t α)) ∧
+    0 < deriv (X T) α ∧ w T (X T α) = w 0 α * deriv (X T) α ∧
+    (w 0 α = 0 → deriv (w T) (X T α) = deriv (w 0) α) := by sorry
+
+end DeGregorio.Flow
+
+namespace DeGregorio
+
+/-- Theorem 1.1, compact strip bounds and trajectory consequence. -/
+theorem compact_bounds {ι : Type*} [Fintype ι] {T : ℝ} (hT : 0 ≤ T)
+    (w u : ℝ → ℝ → ℝ) (hw : ContDiff ℝ ∞ (Function.uncurry w))
+    (hu : ContDiff ℝ ∞ (Function.uncurry u)) (hp : ∀ t, Function.Periodic (u t) (2 * π))
+    (X : ι → ℝ → ℝ) (hx : ∀ i, Continuous (X i)) :
+    let M := fun t => sSup ((fun x => |deriv (u t) x|) '' Icc 0 (2 * π))
+    let H := fun t => √(∑ j ∈ Finset.range 4, ∫ x in (0 : ℝ)..(2 * π), iteratedDeriv j (w t) x ^ 2)
+    IntervalIntegrable M volume (-T) T ∧
+    (∃ C : ℝ, ∀ t ∈ Icc (-T) T, H t + (∫ s in -T..T, M s) ≤ C) ∧
+    (∫ t in -T..T, ∑ i, |deriv (u t) (X i t)|) ≤ Fintype.card ι * ∫ t in -T..T, M t := by sorry
+
+end DeGregorio
+
+namespace DeGregorio.Pressure
+
+/-- Lemma 2.1, pressure curvature. -/
+theorem smooth_curvature (u w : ℝ → ℝ) (x : ℝ)
+    (cu : ContDiff ℝ ∞ u) (pu : Function.Periodic u (2 * π))
+    (cw : ContDiff ℝ ∞ w) (pw : Function.Periodic w (2 * π))
+    (hh : ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+        (fun y => ((deriv u y : ℝ) : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun y => (w y : ℂ)) n) :
+    let U := fun n : ℕ => AddCircle.fourierCoeffOn two_pi_pos (fun y => (u y : ℂ)) n
+    let a := fun (n : ℕ) (y : ℝ) => (U n).re * cos (n * y) - (U n).im * sin (n * y)
+    let b := fun (n : ℕ) (y : ℝ) => (U n).re * sin (n * y) + (U n).im * cos (n * y)
+    let p := fun (y : ℝ) (k : ℕ) => 2 * (2 * (k : ℝ) + 1) *
+      ((∑' n : ℕ, if k < n then a n y else 0) ^ 2 +
+       (∑' n : ℕ, if k < n then b n y else 0) ^ 2)
+    let P := fun y => ∑' k, p y k
+    let L := deriv (deriv P) x + (deriv (deriv u) x ^ 2 + deriv w x ^ 2) / 2
+    Summable (p x) ∧ DifferentiableAt ℝ P x ∧ DifferentiableAt ℝ (deriv P) x ∧
+      0 ≤ P x ∧ deriv u x ^ 2 / 3 ≤ L ∧ deriv P x ^ 2 ≤ 2 / 3 * P x * L := by sorry
+
+end DeGregorio.Pressure
+end
+
+namespace DeGregorio.Flat
+
+/-- Section 3, the Schwarzian bound from the forced oscillator and (3.3). -/
+theorem schwarzian {Z ω δ F : ℝ} (hZ : 0 < Z) (hω : |ω * Z| ≤ 1 / 100)
+    (hδ : δ ≤ 1 / 100) (a b L S D : ℝ → ℝ)
+    (ca : ContinuousOn a (Icc 0 Z)) (cb : ContinuousOn b (Icc 0 Z))
+    (cL : ContinuousOn L (Icc 0 Z)) (hL : ∀ r ∈ Icc 0 Z, 1 / 3 ≤ L r)
+    (hS : ∀ r ∈ Icc 0 Z, HasDerivAt S (D r) r) (hz : S Z = 0)
+    (hD : ∀ r ∈ Icc 0 Z, HasDerivAt D
+      (a r ^ 2 / 2 - b r ^ 2 - L r + δ - ω ^ 2 * S r) r)
+    (hU : (∫ r in (0 : ℝ)..Z, r * a r ^ 2) / 2 ≤
+      100 / 239 * F ^ 2 + 500 / 717 * (∫ r in (0 : ℝ)..Z, r * L r) +
+      (∫ r in (0 : ℝ)..Z, r * b r ^ 2) / 478) :
+    S 0 ≤ 6 * D Z ^ 2 + 100 / 239 * F ^ 2 := by sorry
+
+end DeGregorio.Flat
+
+namespace DeGregorio.Flat
+
+/-- Section 3, power 50 for the Jacobian. -/
+theorem jacobian_power {a b C L : ℝ} (hab : a < b) (hl : b - a ≤ 1) (hc : 0 ≤ C)
+    (F : ℝ → ℝ) (h : ∀ x ∈ Icc a b, 0 ≤ F x)
+    (hd : ∀ x ∈ Icc a b, DifferentiableAt ℝ F x)
+    (hdd : ∀ x ∈ Icc a b, DifferentiableAt ℝ (deriv F) x)
+    (hbound : ∀ x ∈ Icc a b, deriv (deriv F) x ≤ C + 93 / 100 * deriv F x ^ 2)
+    (hm : (∫ x in a..b, exp (F x)) ≤ L) :
+    ∀ x ∈ Icc a b, (b - a) ^ 50 * exp (F x) ≤ (4 * (1 + C) * L) ^ 50 := by sorry
+
+end DeGregorio.Flat
+
+namespace DeGregorio.Flat
+
+/-- Equation (3.4), variation of the Jacobian. -/
+theorem jacobian_variation {a b C L : ℝ} (hab : a < b) (hl : b - a ≤ 1) (hc : 0 ≤ C)
+    (F : ℝ → ℝ) (h : ∀ x ∈ Icc a b, 0 ≤ F x)
+    (hd : ∀ x ∈ Icc a b, DifferentiableAt ℝ F x)
+    (hdd : ∀ x ∈ Icc a b, DifferentiableAt ℝ (deriv F) x)
+    (hbound : ∀ x ∈ Icc a b, deriv (deriv F) x ≤ C + 93 / 100 * deriv F x ^ 2)
+    (hm : (∫ x in a..b, exp (F x)) ≤ L) :
+    (b - a) ^ 99 * (∫ x in a..b, |deriv (fun z => exp (F z)) x|) ≤
+      4 * (1 + 2 * C) * (4 * (1 + C) * L) ^ 99 := by sorry
+
+end DeGregorio.Flat

@@ -1,5 +1,9 @@
 module
-public import DeGregorio.Particle
+public import DeGregorio.Flow
+public import DeGregorio.Strip
+public import DeGregorio.SmoothPressure
+public import DeGregorio.Oscillator
+public import DeGregorio.Variation
 public import DeGregorio.Multipliers
 public import DeGregorio.Kernel
 public import DeGregorio.ProfileComparison

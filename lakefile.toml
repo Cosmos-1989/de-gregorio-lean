@@ -1,5 +1,5 @@
 name = "de-gregorio-lean"
-version = "0.2.0"
+version = "0.3.0"
 defaultTargets = ["DeGregorio", "Solution", "Challenge"]
 
 [[require]]
