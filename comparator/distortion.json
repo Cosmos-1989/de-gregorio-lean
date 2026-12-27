@@ -5,7 +5,10 @@
     "DeGregorio.Trace.pressure_trace",
     "DeGregorio.Window.primitive_growth",
     "DeGregorio.Pieces.absolute_mass",
-    "DeGregorio.Pieces.two_masses"
+    "DeGregorio.Pieces.two_masses",
+    "DeGregorio.StrainTime.weighted_averaging",
+    "DeGregorio.StrainTime.radius_payment",
+    "DeGregorio.StrainTime.two_gains"
   ],
   "permitted_axioms": [
     "propext",

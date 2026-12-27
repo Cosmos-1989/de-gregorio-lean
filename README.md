@@ -506,6 +506,39 @@ $$\max\left\{|B_z|,\int_{|x|>k}\frac{|f(z+x)|}{x^2}\,dx\right\}
 where $S$ bounds the absolute slopes at the zeros. The proof includes
 the existence of the signed limit and absolute integrability even for $k=0$.
 
+### Averaging at the strain time scale
+
+[StrainTime](DeGregorio/StrainTime.lean) obtains
+$Q'=(Q^2+m^2)/2-P$ from the solution along a zero. For $Q\ge 1$
+let $y=1/Q$. One continuous quantity suffices for all lookback lengths
+$\ell\ge y(s)$,
+
+$$H(s)=1+\int_0^s\frac{V(v)}{y(s)+s-v}\,dv.$$
+
+Every such average of the zero extension is at most $2(H(s)-1)$.
+At fixed $v$ the key [differentiation](DeGregorio/StrainKernel.lean) is
+
+$$\frac{(1+P(s))y(s)^2}{y(s)+s-v}
+\le \frac{d}{ds}\log(y(s)+s-v)+2+m^2.$$
+
+[Fubini on the time triangle](DeGregorio/StrainAverage.lean) now
+bounds the integral of $(1+P)H/Q^2$ with a single logarithmic loss.
+This replaces the counting of time cells in §8.
+
+Write $R=X^{135}$, absorbing constants and logarithms into $C$.
+A convenient [inverse radius](DeGregorio/StrainScale.lean) before
+logarithmic factors is
+$N=1+X^{162}/Q^2+X^{30}H/Q^2+X^{120}/Q$.
+In particular $N^3 Q^4\ge R^2H$ by multiplying the third summand
+by the square of the fourth. With the specified time budgets
+[the two pressure costs](DeGregorio/StrainPayment.lean) for $R/Q$
+and $N$ have powers $189$ and $174$ in $X$.
+[StrainGain](DeGregorio/StrainGain.lean) assumes the corresponding
+spatial inequality with a free splitting parameter $b$. Using $b=X^{45}$
+and $b=X^{40}$ yields powers $144$ and $134$ in $X$, or $16/15$ and
+$134/135$ in $R$. The improved estimate requires the rough bound on
+the integral of $V$.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -653,7 +686,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-sixty-nine deliberate `sorry` markers are confined to the statements.
+seventy-two deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -680,7 +713,7 @@ The [third](comparator/ray.json) checks thirteen results on ray energy, mass, th
 The [fourth](comparator/fisher.json) checks twelve results on root slopes, Fisher information, strain and Hardy estimates.
 The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
 the signed gap, the spectral estimates and the simultaneous comparison.
-The [sixth](comparator/distortion.json) checks the trace and both mass estimates.
+The [sixth](comparator/distortion.json) checks the trace, mass estimates and strain-time averaging.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

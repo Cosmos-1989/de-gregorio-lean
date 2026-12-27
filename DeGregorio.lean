@@ -18,6 +18,7 @@ public import DeGregorio.StrictMoment
 public import DeGregorio.TraceStatement
 public import DeGregorio.CenterStatement
 public import DeGregorio.HardyStatement
+public import DeGregorio.StrainGain
 public import DeGregorio.SpectrumStatement
 public import DeGregorio.MultiStatement
 public import DeGregorio.ComparisonScales

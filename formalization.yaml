@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Sixty-nine selected statements from Sections 1–11. Uniqueness is proved.
+    Seventy-two selected statements from Sections 1–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -62,6 +62,9 @@ status:
     absolute mass for any finite cover up to omitted points in Section 8.
     At every root we bound the signed finite part and the truncated
     absolute integral with the Sobolev cutoff by the instantaneous level.
+    We give a continuous alternative to the strain band argument,
+    bound both normalized pressure costs and prove the two time gains
+    conditional on spatial bounds and time budgets.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -536,3 +539,21 @@ alignment:
       status: "adapted"
       note: "Uses the specified Sobolev cutoff, the signed finite-part limit, and an explicit constant independent of the root."
       comparator_config: "comparator/fisher.json"
+    - source: "Section 8, averaging at the strain time scale"
+      lean: "DeGregorio.StrainTime.weighted_averaging"
+      module: "DeGregorio.RiccatiStatement"
+      status: "adapted"
+      note: "A single causal integral controls all allowed lookback averages. Differentiating a logarithm and applying Fubini replaces counting strain bands."
+      comparator_config: "comparator/distortion.json"
+    - source: "Section 8, integrated pressure cost for both radii"
+      lean: "DeGregorio.StrainTime.radius_payment"
+      module: "DeGregorio.RiccatiStatement"
+      status: "adapted"
+      note: "With R equal to X to the power 135, the normalized costs have powers 189 and 174. The hypotheses include the rough time integral of V."
+      comparator_config: "comparator/distortion.json"
+    - source: "Section 8, time integration of both interaction estimates"
+      lean: "DeGregorio.StrainTime.two_gains"
+      module: "DeGregorio.StrainGain"
+      status: "adapted"
+      note: "Conditional on the respective spatial split bounds, establishes powers 144 and 134 of X, hence 16/15 and 134/135 of the running scale."
+      comparator_config: "comparator/distortion.json"
