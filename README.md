@@ -539,6 +539,31 @@ and $b=X^{40}$ yields powers $144$ and $134$ in $X$, or $16/15$ and
 $134/135$ in $R$. The improved estimate requires the rough bound on
 the integral of $V$.
 
+### Which sign pays for a pair?
+
+For a positive pair the tested mass is on the left. For a negative
+pair it is on the right. [ShellSigns](DeGregorio/ShellSigns.lean)
+recovers the positive part of the signed product by exchanging the
+variables in the second integral. For nonnegative continuous $f,g$
+with primitives $F,G$ vanishing at zero, [ShellCubic](DeGregorio/ShellCubic.lean)
+uses the identity
+
+$$\frac1{\max(r,s)^3}=\int_{\max(r,s)}^\infty\frac{3}{t^4}\,dt.$$
+
+The integral with denominator $(r+s)^3$ is at most
+$3\int_0^\infty F(t)G(t)t^{-4}\,dt$. We prove integrability and
+[split this bound](DeGregorio/ShellBounds.lean) at any radius $a>0$.
+The near bound on $FG$ has order $t^4+t^{7/2}$ and the far bound
+has order $t^2$. Taking $a=b/N$ yields precisely the two terms
+$(1+P)N/b$ and $b^2 D$ needed by the time argument, up to constants.
+
+[ShellStatement](DeGregorio/ShellStatement.lean) applies both gains
+to the physical interaction along a material zero. It uses a finite
+cover on the unit interval in each direction, global and local linear
+growth bounds, the tested mass estimate and the time budgets. The
+pressure is obtained from the periodic velocity. [ShellFlow](DeGregorio/ShellFlow.lean)
+also proves measurability and time integrability of the moving interaction.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -686,7 +711,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-seventy-two deliberate `sorry` markers are confined to the statements.
+seventy-four deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -713,7 +738,7 @@ The [third](comparator/ray.json) checks thirteen results on ray energy, mass, th
 The [fourth](comparator/fisher.json) checks twelve results on root slopes, Fisher information, strain and Hardy estimates.
 The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
 the signed gap, the spectral estimates and the simultaneous comparison.
-The [sixth](comparator/distortion.json) checks the trace, mass estimates and strain-time averaging.
+The [sixth](comparator/distortion.json) checks the trace, mass estimates, strain-time averaging and same-sign interactions.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

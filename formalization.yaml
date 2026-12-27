@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Seventy-two selected statements from Sections 1–11. Uniqueness is proved.
+    Seventy-four selected statements from Sections 1–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -64,7 +64,8 @@ status:
     absolute integral with the Sobolev cutoff by the instantaneous level.
     We give a continuous alternative to the strain band argument,
     bound both normalized pressure costs and prove the two time gains
-    conditional on spatial bounds and time budgets.
+    conditional on spatial bounds and time budgets. For a material zero we
+    derive the spatial split from the tested mass and one cover on each ray.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -556,4 +557,16 @@ alignment:
       module: "DeGregorio.StrainGain"
       status: "adapted"
       note: "Conditional on the respective spatial split bounds, establishes powers 144 and 134 of X, hence 16/15 and 134/135 of the running scale."
+      comparator_config: "comparator/distortion.json"
+    - source: "Section 8, interaction controlled by masses on centered intervals"
+      lean: "DeGregorio.Shell.radial_split"
+      module: "DeGregorio.ShellStatement"
+      status: "adapted"
+      note: "The radial layer formula gives a one-parameter estimate for all nonnegative continuous densities. Includes absolute integrability."
+      comparator_config: "comparator/distortion.json"
+    - source: "Section 8, the rough and improved growth rates along a material zero"
+      lean: "DeGregorio.Shell.same_sign_growth"
+      module: "DeGregorio.ShellStatement"
+      status: "adapted"
+      note: "The source is the unscaled integral of the positive product. Inputs are time budgets, linear bounds, a cover, and the tested sign masses. No spatial split estimate is assumed."
       comparator_config: "comparator/distortion.json"

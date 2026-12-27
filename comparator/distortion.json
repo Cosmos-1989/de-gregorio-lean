@@ -8,7 +8,9 @@
     "DeGregorio.Pieces.two_masses",
     "DeGregorio.StrainTime.weighted_averaging",
     "DeGregorio.StrainTime.radius_payment",
-    "DeGregorio.StrainTime.two_gains"
+    "DeGregorio.StrainTime.two_gains",
+    "DeGregorio.Shell.radial_split",
+    "DeGregorio.Shell.same_sign_growth"
   ],
   "permitted_axioms": [
     "propext",
