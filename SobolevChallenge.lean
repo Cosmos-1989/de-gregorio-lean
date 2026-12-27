@@ -94,3 +94,45 @@ theorem common_interval (f : ℝ → ℝ)
             (fun x => ((deriv (u t) x*w t x - u t x*deriv (w t) x : ℝ) : ℂ)) n else 0 := by sorry
 
 end DeGregorio.Galerkin
+
+namespace DeGregorio.Galerkin
+
+/-- Section 1, local existence in the smooth class. -/
+theorem local_existence (f : ℝ → ℝ)
+    (hf : ContDiff ℝ ∞ f) (pf : Function.Periodic f (2*π))
+    {B : ℝ} (hb : ((∫ r in (0:ℝ)..2*π, f r ^ 2) +
+      ∫ r in (0:ℝ)..2*π, deriv (deriv (deriv (f))) r ^ 2) ≤ B) :
+    ∃ w u : ℝ → ℝ → ℝ, ContDiff ℝ ∞ (Function.uncurry w) ∧ ContDiff ℝ ∞ (Function.uncurry u) ∧
+      (∀ t, Function.Periodic (w t) (2*π)) ∧ (∀ t, Function.Periodic (u t) (2*π)) ∧
+      w 0 = f ∧ (∀ t, (∫ x in (0:ℝ)..2*π, u t x) = 0) ∧
+      (∀ t (n : ℤ), AddCircle.fourierCoeffOn two_pi_pos
+          (fun x => ((deriv (u t) x : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun x => (w t x : ℂ)) n) ∧
+      ∀ t, |t| ≤ (992*(1+B))⁻¹ → ∀ x, deriv (fun s => w s x) t + u t x*deriv (w t) x =
+        deriv (u t) x*w t x := by sorry
+
+end DeGregorio.Galerkin
+
+namespace DeGregorio.Patch
+
+/-- Section 1, continuation in the smooth class. -/
+theorem continuation (f : ℝ → ℝ) {T B : ℝ} (_hT : 0 < T) :
+    let P := (fun (w u : ℝ → ℝ → ℝ) (a b : ℝ) =>
+      a < 0 ∧ 0 < b ∧ ContDiff ℝ ∞ (Function.uncurry w) ∧
+      ContDiff ℝ ∞ (Function.uncurry u) ∧
+      (∀ t, Function.Periodic (w t) (2*π)) ∧ (∀ t, Function.Periodic (u t) (2*π)) ∧
+      w 0 = f ∧ ∀ t ∈ Ioo a b,
+        (∫ x in (0:ℝ)..2*π, u t x) = 0 ∧
+        (∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+          (fun x => ((deriv (u t) x : ℝ) : ℂ)) n =
+          (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun x => (w t x : ℂ)) n) ∧
+        ∀ x, deriv (fun s => w s x) t + u t x*deriv (w t) x = deriv (u t) x*w t x)
+    (∀ δ > (0:ℝ), ∃ t ∈ Ico 0 T, T-δ < t ∧
+      ∃ w u a b, P w u a b ∧ t < b ∧
+        ((∫ r in (0:ℝ)..2*π, w t r ^ 2) +
+      ∫ r in (0:ℝ)..2*π, deriv (deriv (deriv (w t))) r ^ 2) ≤ B) →
+    ∃ w u a b, P w u a b ∧ T < b := by sorry
+
+end DeGregorio.Patch

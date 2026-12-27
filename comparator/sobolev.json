@@ -5,7 +5,9 @@
     "DeGregorio.Sobolev.product_estimate",
     "DeGregorio.Sobolev.third_order",
     "DeGregorio.Sobolev.vorticity_criterion",
-    "DeGregorio.Galerkin.common_interval"
+    "DeGregorio.Galerkin.common_interval",
+    "DeGregorio.Galerkin.local_existence",
+    "DeGregorio.Patch.continuation"
   ],
   "permitted_axioms": [
     "propext",

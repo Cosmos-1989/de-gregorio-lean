@@ -29,11 +29,12 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Seventy-nine selected statements from Sections 1–11. Uniqueness is proved.
-    General existence reduces to finite forward intervals and remains open.
+    Eighty-one selected statements from Sections 1–11. Uniqueness is proved.
+    Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     The third-order energy and logarithmic vorticity estimates are proved.
-    We construct all Galerkin approximations on a common interval.
+    We construct the Galerkin approximations on a common interval and
+    prove smoothness and the equation for their limit.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
     Lemma 4.1 is proved up to an open terminal time.
     For Lemma 5.1 we prove the ordered finite part, its derivative and
@@ -604,4 +605,16 @@ alignment:
       module: "DeGregorio.GalerkinStatement"
       status: "adapted"
       note: "Finite-dimensional existence for every truncation, including the zero mode, with a dimension-independent interval depending only on orders zero and three."
+      comparator_config: "comparator/sobolev.json"
+    - source: "Section 1, local existence in the smooth class"
+      lean: "DeGregorio.Galerkin.local_existence"
+      module: "DeGregorio.LocalStatement"
+      status: "adapted"
+      note: "A smooth solution from arbitrary periodic data with explicit uniform lifespan governed only by the third energy. Fourier modes converge along a single filter."
+      comparator_config: "comparator/sobolev.json"
+    - source: "Section 1, continuation in the smooth class"
+      lean: "DeGregorio.Patch.continuation"
+      module: "DeGregorio.EndpointContinuation"
+      status: "adapted"
+      note: "Even a uniform bound along a sequence of regular times tending to the endpoint suffices. The fields are smooth extensions with the equation required on the stated open interval."
       comparator_config: "comparator/sobolev.json"

@@ -23,6 +23,8 @@ public import DeGregorio.ShellStatement
 public import DeGregorio.TubeStatement
 public import DeGregorio.SobolevStatement
 public import DeGregorio.GalerkinStatement
+public import DeGregorio.LocalStatement
+public import DeGregorio.EndpointContinuation
 public import DeGregorio.SpectrumStatement
 public import DeGregorio.MultiStatement
 public import DeGregorio.ComparisonScales

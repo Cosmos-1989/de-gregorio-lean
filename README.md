@@ -6,7 +6,7 @@ A partial Lean 4 formalization of [Zhenyu Sun, *Global regularity for the period
 De Gregorio equation*, v1](https://doi.org/10.5281/zenodo.25487125).
 The target is Theorem 1.1 for **every smooth real periodic datum**, including
 arbitrary mean, accumulating zeros and zero intervals.
-**Uniqueness is proved. Existence for arbitrary data remains open in this development.**
+**Local existence and uniqueness are proved. Global existence for arbitrary data remains open in this development.**
 
 ## The equation and the pressure
 
@@ -121,6 +121,45 @@ from each energy pairing by Parseval. The reciprocal $(1+E)^{-1}$ then
 has derivative bounded by $248$ in absolute value, even in the presence
 of the cutoff. [CommonTime](DeGregorio/CommonTime.lean) uses this bound
 to prove that the cutoff equals one throughout the displayed interval.
+
+## Local existence for all smooth data
+
+[LocalStatement](DeGregorio/LocalStatement.lean) gives smooth fields
+solving the equation on $|t|\le1/[992(1+B)]$ for **every** smooth
+real periodic datum with $E(0)\le B$. No restriction on zeros or
+mean is used.
+
+* [JetProduct](DeGregorio/JetProduct.lean) differentiates the transport
+  equation. At order $k$ the material derivative is a sum of products
+  with $k$ derivatives shared between $q$ and $w$. For $k\ge4$ one
+  factor has at most $k-2$ derivatives. [ProductBound](DeGregorio/ProductBound.lean)
+  controls that factor pointwise by lower energies. Induction gives
+  [uniform bounds](DeGregorio/UniformSpaceJets.lean) for every spatial
+  derivative. The projected equation, the normalized velocity and the
+  product rule then give [every mixed derivative](DeGregorio/UniformJets.lean).
+* [JetCompact](DeGregorio/JetCompact.lean) takes a single ultrafilter
+  refining the limit $N\to\infty$. Boundedness gives simultaneous
+  pointwise limits. The next derivative bounds give local uniform
+  convergence. [SmoothLimit](DeGregorio/SmoothLimit.lean) passes the
+  full derivative to the limit on the open strip.
+* [FourierLimit](DeGregorio/FourierLimit.lean) proves convergence of
+  each coefficient. Each fixed mode eventually lies in the band, so
+  [LimitEquation](DeGregorio/LimitEquation.lean) recovers the PDE,
+  initial data, normalization and multiplier relation by Fourier uniqueness.
+  A smooth change of the time variable supplies global extensions
+  agreeing on the smaller closed interval.
+
+[EndpointContinuation](DeGregorio/EndpointContinuation.lean) proves
+extension past $T$ as soon as $E$ stays bounded along a sequence of
+times approaching $T$ from below. [Recenter](DeGregorio/Recenter.lean)
+and [Splice](DeGregorio/Splice.lean) use uniqueness on overlaps to
+join two solutions smoothly. [TerminalInterval](DeGregorio/TerminalInterval.lean)
+shows that failure of global regularity would produce a finite maximal
+forward interval. At every time in such an interval,
+
+$$
+(T-t)(1+E(t))\ge\frac{1}{992}.
+$$
 
 ## Expansion near a flat label
 
@@ -761,8 +800,7 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed includes construction of a smooth flow, local existence
-and the continuation criterion,
+Work still needed includes construction of a smooth flow,
 the distortion and localization arguments, and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
@@ -794,7 +832,7 @@ statement files [Challenge](Challenge.lean),
 [FisherChallenge](FisherChallenge.lean), [MomentChallenge](MomentChallenge.lean),
 [DistortionChallenge](DistortionChallenge.lean) and [SobolevChallenge](SobolevChallenge.lean)
 import only Mathlib. Their
-seventy-nine deliberate `sorry` markers are confined to the statements.
+eighty-one deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -825,7 +863,7 @@ The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, 
 the signed gap, the spectral estimates and the simultaneous comparison.
 The [sixth](comparator/distortion.json) checks the trace, mass estimates, strain-time averaging and same-sign interactions.
 The [seventh](comparator/sobolev.json) checks interpolation, the third-order energy,
-the vorticity criterion and finite-dimensional existence.
+the vorticity criterion, the approximations, smooth local existence and continuation.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
