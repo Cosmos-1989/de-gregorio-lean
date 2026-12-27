@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Flat.radial_poincare",
+    "DeGregorio.Flat.ground_state",
+    "DeGregorio.Flat.particle_curvature"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

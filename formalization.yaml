@@ -1,0 +1,71 @@
+version: "v0.4"
+project:
+  name: "Global regularity for the periodic De Gregorio equation — selected estimates"
+  description: >-
+    Lean proofs of the weighted pressure estimate on an expanding particle
+    in the periodic De Gregorio equation. A radial inequality and a
+    ground-state identity give a coefficient strictly below one half
+    for the square of the label derivative of the logarithmic Jacobian.
+  authors: ["Zhenyu Sun"]
+  license: "MIT"
+  responsible_maintainers: ["Zhenyu Sun"]
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35Q35", "35B65", "26D10"]
+sources:
+  - title: "Global regularity for the periodic De Gregorio equation"
+    authors: ["Zhenyu Sun"]
+    id: "https://doi.org/10.5281/zenodo.25487125"
+    location: "Version 1, Section 3, equations (3.2) and (3.3)"
+    type: "preprint"
+    relationship: "adapts"
+    license: "CC-BY-4.0"
+    note: "The preprint supplies the argument. A rational multiplier replaces logarithmic integration."
+related_formalizations: []
+status:
+  scope: >-
+    Three interval estimates in Section 3, with the exact numerical constants.
+    Particle evolution and the pointwise pressure inequality are hypotheses.
+    The partial differential equation and global regularity are not proved here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean and Mathlib 4.37.0, interval calculus, ring normalization, linear arithmetic, leanchecker and axiom inspection."
+      prompting_notes: "The author requested formalization of the versioned paper to Palomar standards."
+  notes: >-
+    Zhenyu Sun provided the manuscript and directed the project. Codex wrote
+    the Lean code and documentation. No human review of the code is claimed.
+fidelity:
+  divergences: >-
+    We work directly in reverse particle time on a compact interval.
+    Derivatives are two-sided at both endpoints, appropriate for trajectories
+    with smooth extensions. We use k equal to half the absolute mean and
+    bound the phase by one. The result does not construct a flow or prove
+    the hypotheses for a smooth solution of the equation.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (GPT-6)"]
+  notes: "The same agent compared statements with the paper and wrote the proofs. Independent review of fidelity remains open."
+alignment:
+  namespace: "DeGregorio"
+  statements:
+    - source: "Section 3, integral bound on the primitive A"
+      lean: "DeGregorio.Flat.radial_poincare"
+      module: "DeGregorio.Radial"
+      status: "proved"
+      note: "Uses a nonsingular multiplier on the whole interval."
+    - source: "Equation (3.2)"
+      lean: "DeGregorio.Flat.ground_state"
+      module: "DeGregorio.GroundState"
+      status: "adapted"
+      note: "The logarithmic derivative of the comparison function satisfies a Riccati inequality."
+    - source: "Equation (3.3)"
+      lean: "DeGregorio.Flat.particle_curvature"
+      module: "DeGregorio.Particle"
+      status: "adapted"
+      note: "Constructs the cosine correction from the reverse-time particle equations."
