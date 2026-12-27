@@ -1,4 +1,5 @@
 module
+public import DeGregorio.Forms
 public import DeGregorio.Majorant
 public import DeGregorio.Interval
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -14,10 +15,6 @@ are included before comparing with the density symbol.
 @[expose] public section
 open Real Filter Topology
 namespace DeGregorio.Mixed
-
-noncomputable def W (r s h : ℝ) := √(r * s) / (r + s + h)
-
-noncomputable def G (r s h : ℝ) := 8 * W r s h ^ 3 + (9 - 4 * (99 / 100)) * W r s h
 
 noncomputable def H (r s h : ℝ) : ℝ :=
   let d := r + s + h

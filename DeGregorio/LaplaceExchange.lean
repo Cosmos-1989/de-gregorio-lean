@@ -14,13 +14,6 @@ The absolute triple integral is controlled by the product of L¹ norms.
 open Real Set MeasureTheory Function
 namespace DeGregorio.Mixed
 
-/-- A single signed Laplace amplitude in the logarithmic coordinate. -/
-noncomputable def amplitude (f : ℝ → ℝ) (k ξ : ℝ) : ℝ :=
-  ∫ u : ℝ, f u * pulse k ξ (exp u)
-
-/-- Product measure in the two logarithmic variables. -/
-noncomputable abbrev plane := (volume : Measure ℝ).prod (volume : Measure ℝ)
-
 private noncomputable def mass (f g : ℝ → ℝ) (z : ℝ × ℝ) := f z.1 * g z.2
 private noncomputable def freq (k h : ℝ) (z : ℝ × ℝ) := frequency k (exp z.1) (exp z.2) h
 private noncomputable def joint (f g : ℝ → ℝ) (k h : ℝ) (z : ℝ × ℝ) (ξ : ℝ) :=

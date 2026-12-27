@@ -1,4 +1,5 @@
 module
+public import DeGregorio.Forms
 public import DeGregorio.Cuts
 public import Mathlib.Analysis.Real.Pi.Bounds
 
@@ -12,9 +13,6 @@ represent the same point. Neither injectivity nor separation is assumed.
 @[expose] public section
 open Finset Real Set
 namespace DeGregorio.Mixed
-
-/-- Shorter arc distance on a circle of circumference 2L. -/
-noncomputable def circleDist (L x y : ℝ) : ℝ := min |x - y| (2 * L - |x - y|)
 
 private noncomputable def fold (L x : ℝ) := if x ≤ L then x else x - L
 private noncomputable def half (L x : ℝ) := decide (x ≤ L)
@@ -91,9 +89,6 @@ theorem masked_comparison {E : ι → ι → ℝ} (hp : Cuts.Positive E) (hs : �
   split
   · simpa only [abs_mul, abs_of_nonneg (hn i j)] using le_abs_self (E i j * a i * b j)
   · exact mul_nonneg (mul_nonneg (hn i j) (abs_nonneg _)) (abs_nonneg _)
-
-/-- Directed separation in the positive orientation, before taking the shorter arc. -/
-noncomputable def directed (x y : ℝ) := if x ≤ y then y - x else 2 * π + y - x
 
 theorem near_eq {x y : ℝ} (h : directed x y < 1) : directed x y = circleDist π x y := by
   unfold directed at *

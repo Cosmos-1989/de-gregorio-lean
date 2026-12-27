@@ -1,4 +1,5 @@
 module
+public import DeGregorio.Forms
 public import DeGregorio.Interval
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -40,9 +41,6 @@ private theorem signed_sinh (z : ℝ) :
     have h := mul_le_mul_of_nonneg_left (sinh_cubic (mul_nonneg pi_pos.le hn)) hn
     rw [mul_neg, sinh_neg] at h
     linarith only [h]
-
-/-- Dissipation symbol in the logarithmic ray coordinate. -/
-noncomputable def mu (z : ℝ) := 2 * π * z * tanh (π * z)
 
 theorem diagonal_general {C : ℝ} (hC : 0 ≤ C) (hc : 24 ≤ C * π ^ 2) (z : ℝ) :
     π * z ^ 2 * (C + 4 * z ^ 2) / cosh (π * z) ≤ C / (2 * π) * mu z := by

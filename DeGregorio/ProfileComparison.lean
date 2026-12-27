@@ -16,14 +16,6 @@ namespace DeGregorio.Mixed
 
 private noncomputable abbrev positiveAxis : Measure ℝ := volume.restrict (Ioi 0)
 
-/-- The bilinear form at separation h in logarithmic coordinates. -/
-noncomputable def rayForm (f g : ℝ → ℝ) (k h : ℝ) :=
-  ∫ z : ℝ × ℝ, f z.1 * g z.2 * W (exp z.1) (exp z.2) h ^ k ∂plane
-
-/-- The cost of two profiles with the same sign, using absolute amplitudes. -/
-noncomputable def cost (f g : ℝ → ℝ) (k h ξ : ℝ) :=
-  exp (-ξ * h) * |amplitude f k ξ| * |amplitude g k ξ| / (Gamma k * ξ)
-
 theorem cost_integrable {f g : ℝ → ℝ} (mf : Measurable f) (mg : Measurable g)
     (hf : Integrable f) (hg : Integrable g) {k h : ℝ} (hk : 0 < k) (hh : 0 ≤ h) :
     IntegrableOn (cost f g k h) (Ioi 0) := by

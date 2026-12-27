@@ -98,7 +98,7 @@ theorem differential_majorization {r s h : ℝ} (hr : 0 < r) (hs : 0 < s) (hh : 
       r * deriv (fun x => s * deriv (fun y => G x y h) s) r := by sorry
 
 /-- Shorter arc distance on the period interval [0,2L]. -/
-noncomputable def circleDist (L x y : ℝ) := min |x - y| (2 * L - |x - y|)
+noncomputable def circleDist (L x y : ℝ) : ℝ := min |x - y| (2 * L - |x - y|)
 
 /-- Positive directed separation used to select interacting pairs. -/
 noncomputable def directed (x y : ℝ) := if x ≤ y then y - x else 2 * π + y - x

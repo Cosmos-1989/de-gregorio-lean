@@ -1,4 +1,5 @@
 module
+public import DeGregorio.Forms
 public import DeGregorio.Interval
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
@@ -12,12 +13,6 @@ differentiation on the positive quadrant before adding them.
 @[expose] public section
 open Real Filter Topology
 namespace DeGregorio.Mixed
-
-noncomputable def K (r y : ℝ) :=
-  (log (1 + r / y) - r / (r + y)) / r ^ 3
-
-noncomputable def J (r s h : ℝ) :=
-  8 / (r + s + h) ^ 3 - 2 * (99 / 100) * (K r (s + h) + K s (r + h))
 
 private noncomputable def Ky (r y : ℝ) := -1 / (r * y * (r + y) ^ 2)
 private noncomputable def Kx (r y : ℝ) :=

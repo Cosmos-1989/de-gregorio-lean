@@ -97,11 +97,11 @@ to 4.37.0. From the repository root run
 
 ```sh
 ./scripts/audit.sh --cache
-lake build Challenge
 ```
 
-The first command retrieves the required Mathlib cache, builds
-[Solution.lean](Solution.lean), replays proof modules with leanchecker and
+The command retrieves the required Mathlib cache, builds both entry points,
+[compares](scripts/interface.sh) the elaborated public types and their local
+definitions, replays proof modules with leanchecker and
 checks the project declarations, including private helpers. Only
 `propext`, `Classical.choice` and `Quot.sound` are allowed.
 Omit `--cache` on subsequent runs.

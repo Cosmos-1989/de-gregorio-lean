@@ -14,9 +14,6 @@ The positivity of the integral also certifies ordinary integrability.
 open MeasureTheory Real Set
 namespace DeGregorio.Mixed
 
-/-- The factor from one of the two rays at a positive frequency. -/
-noncomputable def pulse (k ξ r : ℝ) := (ξ * r) ^ (k / 2) * exp (-(ξ * r))
-
 /-- The product integrand, including the Gamma normalization. -/
 noncomputable def frequency (k r s h ξ : ℝ) :=
   exp (-ξ * h) * pulse k ξ r * pulse k ξ s / (Gamma k * ξ)
