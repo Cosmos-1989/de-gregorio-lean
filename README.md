@@ -141,6 +141,31 @@ $$
   order 300, and [EndpointPropagation](DeGregorio/EndpointPropagation.lean)
   rules out first contact with either bootstrap threshold.
 
+## Reduction to finitely many expanding zeros
+
+[Lemma 4.1](DeGregorio/FiniteReduction.lean) is proved on a short **half-open**
+time interval. On each closed initial segment the fields have smooth
+representatives. The bounds for the full interval do not require any
+control of the norms of those representatives as the segment grows.
+
+* [HighStrain](DeGregorio/HighStrain.lean) differentiates the energy
+  $(q^2+w^2+m^2)/J$. Its derivative is $-2qP/J$, hence nonpositive
+  during the phase of positive strain. [Passage](DeGregorio/Passage.lean)
+  controls later amplification after the strain first drops to $2K$.
+  [PastStrain](DeGregorio/PastStrain.lean) compares the earlier strain
+  with a rational function of its terminal value.
+* [Exceptional](DeGregorio/Exceptional.lean) excludes nonzero and flat
+  labels from the exceptional set. [Isolation](DeGregorio/Isolation.lean)
+  uses Rolle's theorem to show that every remaining zero is isolated.
+  [Omitted](DeGregorio/Omitted.lean) proves that the closure of the
+  omitted arcs misses all exceptional labels. Compactness supplies one
+  bound for those arcs, including the case of infinitely many arcs.
+* [PrincipalArcs](DeGregorio/PrincipalArcs.lean) bounds the number of
+  principal arcs by twice the number of active labels.
+  [Orientations](DeGregorio/Orientations.lean) proves the telescoping
+  identity on the lift and [Retained](DeGregorio/Retained.lean) proves
+  alternation and separation.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -188,7 +213,7 @@ relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
-the reduction to a finite exceptional set, singular integral limits, Fisher
+the ray identity, singular integral limits, Fisher
 and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
@@ -215,7 +240,7 @@ order with the Lean kernel. CI runs leanchecker separately on each file.
 The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean) and
 [DynamicsChallenge](DynamicsChallenge.lean) import only Mathlib. Their
-twenty-one deliberate `sorry` markers are confined to the statements.
+twenty-three deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -227,7 +252,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
 The [first configuration](comparator.json) selects sixteen estimates.
 The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
-the travelling wave and two results on expansion near flat labels.
+the travelling wave, two flat-label estimates, the finite reduction and
+the backward strain inequalities.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

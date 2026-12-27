@@ -6,7 +6,8 @@ project:
     the strain law and conservation of the mean. Energy estimates give uniqueness.
     Flow identities give vorticity transport and conservation of slopes.
     We prove weighted
-    curvature, Schwarzian, expansion and variation estimates, compare mixed
+    curvature, Schwarzian, expansion and variation estimates, reduce
+    possible growth to finitely many isolated zeros, compare mixed
     profiles on the circle and close the final scalar inequality.
   authors: ["Zhenyu Sun"]
   license: "MIT"
@@ -18,7 +19,7 @@ sources:
   - title: "Global regularity for the periodic De Gregorio equation"
     authors: ["Zhenyu Sun"]
     id: "https://doi.org/10.5281/zenodo.25487125"
-    location: "Version 1, Sections 1–3, 7, 9–11"
+    location: "Version 1, Sections 1–4, 7, 9–11"
     type: "preprint"
     relationship: "adapts"
     license: "CC-BY-4.0"
@@ -26,10 +27,11 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-one selected statements from Sections 1–3, 7, 9–11. Uniqueness is proved.
+    Twenty-three selected statements from Sections 1–4, 7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
+    Lemma 4.1 is proved up to an open terminal time.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -55,7 +57,9 @@ fidelity:
     with smooth extensions. We use k equal to half the absolute mean and
     bound the phase by one. A first-contact argument propagates the
     endpoint bounds, allowing the flat label anywhere in the closed arc.
-    The construction of the flow is still required. Transform identities
+    To exclude nonzero labels we use the decrease of (q²+w²+m²)/J
+    while the strain is positive. Each compact time segment admits its
+    own smooth representative. Construction of a flow, transform identities
     for the dissipation, the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
 review:
@@ -174,4 +178,16 @@ alignment:
       module: "DeGregorio.FlatStatement"
       status: "proved"
       note: "Only endpoint strain is assumed along the moving arc. The radius and bound depend on initial vorticity and strain, before selecting the time and arc."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Lemma 4.1, a finite set of isolated expanding zeros"
+      lean: "DeGregorio.finite_reduction"
+      module: "DeGregorio.FiniteReduction"
+      status: "proved"
+      note: "The equation and flow are imposed via smooth representatives on each compact subinterval. One bound works for all omitted arcs up to the open terminal time."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Section 4, earlier strain and its integral"
+      lean: "DeGregorio.past_strain"
+      module: "DeGregorio.PastStrain"
+      status: "adapted"
+      note: "Applies to any continuous scalar function satisfying the strain differential inequality. The trajectory specialization is proved for every regular earlier interval."
       comparator_config: "comparator/dynamics.json"

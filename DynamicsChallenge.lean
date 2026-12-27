@@ -132,3 +132,46 @@ theorem flat_interval (f q₀ : ℝ → ℝ) :
         (b-a)^50 * deriv (X t) x ≤ B ∧ |w t (X t x)| ≤ B * (b-a)^250 := by sorry
 
 end DeGregorio.Flat
+
+namespace DeGregorio
+
+/-- Lemma 4.1, a finite set of isolated expanding zeros. -/
+theorem finite_reduction (w u X : ℝ → ℝ → ℝ) {T : ℝ} (hT : 0 < T)
+    (h : ∀ t ∈ Ico 0 T, ∃ W U Y : ℝ → ℝ → ℝ,
+      ContDiff ℝ ∞ (Function.uncurry W) ∧ ContDiff ℝ ∞ (Function.uncurry U) ∧
+      ContDiff ℝ ∞ (Function.uncurry Y) ∧ (∀ s, Function.Periodic (W s) (2 * π)) ∧
+      (∀ s, Function.Periodic (U s) (2 * π)) ∧ (∀ x, Y 0 x = x) ∧
+      (∀ s ∈ Icc 0 t, W s = w s ∧ U s = u s ∧ Y s = X s) ∧
+      (∀ s ∈ Icc 0 t, ∀ x, deriv (fun r => W r x) s + U s x * deriv (W s) x =
+        deriv (U s) x * W s x) ∧
+      (∀ s ∈ Icc 0 t, ∀ᶠ r in 𝓝 s, ∀ x, deriv (fun v => Y v x) r = U r (Y r x)) ∧
+      (∀ s ∈ Icc 0 t, ∀ᶠ r in 𝓝 s, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+          (fun y => ((deriv (U r) y : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun y => (W r y : ℂ)) n)) :
+    let m := 1 / (2 * π) * ∫ x in (0 : ℝ)..(2 * π), w 0 x
+    let k := 10 * (1 + |m|)
+    T ≤ 1 / (100 * (1 + m ^ 2)) → 100 * k * T ≤ 1 →
+    ∃ S : Set ℝ, S.Finite ∧ S ⊆ Ico 0 (2 * π) ∧
+      let E := {x : ℝ | ∃ n : ℤ, x - n • (2 * π) ∈ S}
+      (∀ x ∈ E, w 0 x = 0 ∧ (∀ᶠ y in 𝓝 x, w 0 y = 0 → y = x) ∧
+        ∀ t ∈ Ico 0 T, 2 * k < deriv (u t) (X t x)) ∧
+      ∃ M : ℝ, ∀ a b : ℝ, a < b → w 0 a = 0 → w 0 b = 0 →
+        (∀ x ∈ Ioo a b, w 0 x ≠ 0) → a ∉ E → b ∉ E →
+        ∀ x ∈ Ioo a b, ∀ t ∈ Ico 0 T, |w t (X t x)| ≤ M := by sorry
+
+end DeGregorio
+
+namespace DeGregorio
+
+/-- Section 4, earlier strain and its integral. -/
+theorem past_strain {m a b : ℝ} (Q : ℝ → ℝ) (hab : a ≤ b)
+    (ht : b - a ≤ 1 / (100 * (1 + m ^ 2))) (hc : Continuous Q)
+    (hd : ∀ t ∈ Icc a b, ∃ d, HasDerivAt Q d t ∧ d ≤ (Q t ^ 2 + m ^ 2) / 2)
+    (hq : 2 < Q b) :
+    (∀ v ∈ Icc a b, 1 < Q v ∧
+      Q b / (1 + (b-v)*Q b/2) - m^2/2 * (b-v) ≤ Q v ∧
+      Q b / (1 + (b-v)*Q b/2) / 2 ≤ Q v) ∧
+    2 * log (1 + (b-a)*Q b/2) - m^2*(b-a)^2/4 ≤ ∫ t in a..b, Q t := by sorry
+
+end DeGregorio

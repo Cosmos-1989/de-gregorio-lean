@@ -6,7 +6,9 @@
     "DeGregorio.Pressure.strain_evolution",
     "DeGregorio.travelling_wave",
     "DeGregorio.Flat.arc_estimate",
-    "DeGregorio.Flat.flat_interval"
+    "DeGregorio.Flat.flat_interval",
+    "DeGregorio.finite_reduction",
+    "DeGregorio.past_strain"
   ],
   "permitted_axioms": [
     "propext",
