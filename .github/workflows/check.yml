@@ -58,4 +58,4 @@ jobs:
           "$work/scripts/compare.sh" "$CONFIG"
       - name: Replay the proof library and inspect axiom dependencies
         if: matrix.config == 'comparator.json'
-        run: "$CHECKOUT/scripts/audit.sh"
+        run: "$CHECKOUT/scripts/audit.sh --shared"

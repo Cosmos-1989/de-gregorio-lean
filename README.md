@@ -102,6 +102,26 @@ $$
 This applies to any smooth solution on the interval. Both statements
 include the zero solution. They require no information about the zeros.
 
+## Fourier approximations
+
+[GalerkinStatement](DeGregorio/GalerkinStatement.lean) constructs
+real smooth fields for every truncation $|n|\le N$. If $E(0)\le B$
+for the original datum, every projection satisfies the projected equation
+and $E(t)\le 2(1+B)$ on the same interval
+
+$$
+|t|\le \frac{1}{496(1+B)}.
+$$
+
+[ModeSystem](DeGregorio/ModeSystem.lean) identifies the polynomial
+vector field and proves propagation of conjugate symmetry. A smooth
+cutoff gives the finite-dimensional ODE a bounded right hand side.
+[ProjectionRate](DeGregorio/ProjectionRate.lean) removes the projection
+from each energy pairing by Parseval. The reciprocal $(1+E)^{-1}$ then
+has derivative bounded by $248$ in absolute value, even in the presence
+of the cutoff. [CommonTime](DeGregorio/CommonTime.lean) uses this bound
+to prove that the cutoff equals one throughout the displayed interval.
+
 ## Expansion near a flat label
 
 Near a zero of infinite order, a power bound on particle expansion would
@@ -764,7 +784,9 @@ checks the project declarations, including private helpers. Only
 Omit `--cache` on subsequent runs. For a faster local audit, add
 `--shared`. This [variant](scripts/shared-replay.sh) loads the union of
 external imports once and replays the project modules in dependency
-order with the Lean kernel. CI runs leanchecker separately on each file.
+order with the Lean kernel. CI uses this shared replay for the whole library in addition to
+the independent Comparator runs. The default local audit runs leanchecker
+separately on each file.
 
 The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
@@ -772,7 +794,7 @@ statement files [Challenge](Challenge.lean),
 [FisherChallenge](FisherChallenge.lean), [MomentChallenge](MomentChallenge.lean),
 [DistortionChallenge](DistortionChallenge.lean) and [SobolevChallenge](SobolevChallenge.lean)
 import only Mathlib. Their
-seventy-eight deliberate `sorry` markers are confined to the statements.
+seventy-nine deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -802,7 +824,8 @@ The [fourth](comparator/fisher.json) checks twelve results on root slopes, Fishe
 The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
 the signed gap, the spectral estimates and the simultaneous comparison.
 The [sixth](comparator/distortion.json) checks the trace, mass estimates, strain-time averaging and same-sign interactions.
-The [seventh](comparator/sobolev.json) checks interpolation, the third-order energy and the vorticity criterion.
+The [seventh](comparator/sobolev.json) checks interpolation, the third-order energy,
+the vorticity criterion and finite-dimensional existence.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

@@ -29,10 +29,11 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Seventy-eight selected statements from Sections 1–11. Uniqueness is proved.
+    Seventy-nine selected statements from Sections 1–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     The third-order energy and logarithmic vorticity estimates are proved.
+    We construct all Galerkin approximations on a common interval.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
     Lemma 4.1 is proved up to an open terminal time.
     For Lemma 5.1 we prove the ordered finite part, its derivative and
@@ -597,4 +598,10 @@ alignment:
       module: "DeGregorio.SobolevStatement"
       status: "adapted"
       note: "Integrated double logarithm of one plus the squared norm. No existence hypothesis beyond the given interval."
+      comparator_config: "comparator/sobolev.json"
+    - source: "Section 1, Fourier projections and common lifespan"
+      lean: "DeGregorio.Galerkin.common_interval"
+      module: "DeGregorio.GalerkinStatement"
+      status: "adapted"
+      note: "Finite-dimensional existence for every truncation, including the zero mode, with a dimension-independent interval depending only on orders zero and three."
       comparator_config: "comparator/sobolev.json"

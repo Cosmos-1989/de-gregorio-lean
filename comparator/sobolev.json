@@ -4,7 +4,8 @@
   "theorem_names": [
     "DeGregorio.Sobolev.product_estimate",
     "DeGregorio.Sobolev.third_order",
-    "DeGregorio.Sobolev.vorticity_criterion"
+    "DeGregorio.Sobolev.vorticity_criterion",
+    "DeGregorio.Galerkin.common_interval"
   ],
   "permitted_axioms": [
     "propext",
