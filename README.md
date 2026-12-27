@@ -37,6 +37,44 @@ uses a rational multiplier in place of the logarithmic estimate in the paper.
 Its denominator stays positive on the entire interval. These proofs
 include zero initial vorticity.
 
+## Comparing many profiles
+
+[MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
+orders of the logarithmic kernel in §9. [LogKernel](DeGregorio/LogKernel.lean)
+computes the mixed logarithmic derivative of the comparison kernel.
+[Kernel](DeGregorio/Kernel.lean) proves the strict pointwise comparison
+(10.2), including zero shift, via the [positive remainder](DeGregorio/Majorant.lean).
+
+The next step must work with signed derivatives and count each diagonal
+only once. The proof uses three facts.
+
+1. [Cuts](DeGregorio/Cuts.lean) and [Circle](DeGregorio/Circle.lean)
+   prove positivity of the exponential distance matrix. Fold the centers
+   onto a semicircle and cut between consecutive folded coordinates.
+   Each cut acts by a nonnegative combination of the previous quadratic
+   form and its conjugate by a diagonal sign matrix.
+2. [Laplace](DeGregorio/Laplace.lean) evaluates the kernel for every
+   positive real power. [LaplaceExchange](DeGregorio/LaplaceExchange.lean)
+   proves absolute integrability of the joint integrand and justifies
+   Fubini for measurable integrable profiles in the logarithmic variable.
+3. [ProfileComparison](DeGregorio/ProfileComparison.lean) bounds the
+   sum over all short directed pairs by the two same-sign costs, each
+   with factor one half. Absolute values are taken after transformation.
+   Every diagonal entry returns to the original bilinear form.
+
+[Multipliers](DeGregorio/Multipliers.lean) proves the two pointwise
+bounds in §§7 and 10 and the strict gaps used for absorption. Identification
+of the integral operators with these symbols is still required.
+
+## Scalar continuation
+
+[Continuation](DeGregorio/Continuation.lean) absorbs the term with
+power 1999/2000 in (11.1) for any nonnegative real power of the logarithm.
+[Osgood](DeGregorio/Osgood.lean) differentiates an integral majorant.
+It requires only continuity of the running quantity on each compact
+subinterval. The resulting double exponential bound is uniform up to the
+finite endpoint. Deriving (11.1) from the PDE remains a separate step.
+
 ## Scope
 
 The hypotheses in [Challenge.lean](Challenge.lean) specify the particle
@@ -48,7 +86,8 @@ from a smooth periodic flow to these data remains to be proved. See the
 Work still needed for the paper includes the local theory and continuation
 criterion, the pressure identities, the rest of the flat-label argument,
 the reduction to a finite exceptional set, singular integral limits, Fisher
-and moment estimates, the mixed comparison and the final continuation step.
+and moment estimates, the integration by parts connecting the mixed kernels
+to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
 
 ## Reproduce
@@ -68,7 +107,7 @@ checks the project declarations, including private helpers. Only
 Omit `--cache` on subsequent runs.
 
 The [Palomar](https://palomar-registry.org/how-to-submit) statement file
-imports only Mathlib. Its three deliberate `sorry` markers are confined to
+imports only Mathlib. Its ten deliberate `sorry` markers are confined to
 the independent statements. The proof library has none and imports no
 Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
@@ -77,7 +116,7 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh
 ```
 
-The [configuration](comparator.json) selects all three statements.
+The [configuration](comparator.json) selects all ten statements.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

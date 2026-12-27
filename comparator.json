@@ -4,7 +4,18 @@
   "theorem_names": [
     "DeGregorio.Flat.radial_poincare",
     "DeGregorio.Flat.ground_state",
-    "DeGregorio.Flat.particle_curvature"
+    "DeGregorio.Flat.particle_curvature",
+    "DeGregorio.Symbol.signed_multiplier",
+    "DeGregorio.Symbol.diagonal",
+    "DeGregorio.Mixed.differential_majorization",
+    "DeGregorio.Mixed.diagonal_exact",
+    "DeGregorio.Mixed.circle_positive",
+    "DeGregorio.Mixed.profile_comparison",
+    "DeGregorio.Continuation.continuation_estimate"
   ],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }

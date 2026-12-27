@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ ${1:-} == --cache ]]; then ./scripts/cache.sh; fi
+python3 scripts/check-layout.py
 lake build Solution
 # Each replay loads its transitive Mathlib imports. Keep at most one live.
 lake env bash -euc '

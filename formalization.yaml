@@ -6,6 +6,8 @@ project:
     in the periodic De Gregorio equation. A radial inequality and a
     ground-state identity give a coefficient strictly below one half
     for the square of the label derivative of the logarithmic Jacobian.
+    We also compare mixed profiles via a positive matrix on the circle,
+    prove two multiplier bounds and close the running scalar inequality.
   authors: ["Zhenyu Sun"]
   license: "MIT"
   responsible_maintainers: ["Zhenyu Sun"]
@@ -16,7 +18,7 @@ sources:
   - title: "Global regularity for the periodic De Gregorio equation"
     authors: ["Zhenyu Sun"]
     id: "https://doi.org/10.5281/zenodo.25487125"
-    location: "Version 1, Section 3, equations (3.2) and (3.3)"
+    location: "Version 1, Sections 3, 7, 9–11"
     type: "preprint"
     relationship: "adapts"
     license: "CC-BY-4.0"
@@ -24,7 +26,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Three interval estimates in Section 3, with the exact numerical constants.
+    Ten selected results from Sections 3, 7, 9–11, including Laplace exchange,
+    mixed derivative majorization, simultaneous profile comparison and
+    the scalar implication from (11.1).
     Particle evolution and the pointwise pressure inequality are hypotheses.
     The partial differential equation and global regularity are not proved here.
   sorry_count: 0
@@ -46,7 +50,9 @@ fidelity:
     Derivatives are two-sided at both endpoints, appropriate for trajectories
     with smooth extensions. We use k equal to half the absolute mean and
     bound the phase by one. The result does not construct a flow or prove
-    the hypotheses for a smooth solution of the equation.
+    the hypotheses for a smooth solution of the equation. Transform identities
+    for the dissipation, the intervening singular integral estimates and the
+    off-diagonal cost bound are outside the selected results.
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex (GPT-6)"]
@@ -69,3 +75,38 @@ alignment:
       module: "DeGregorio.Particle"
       status: "adapted"
       note: "Constructs the cosine correction from the reverse-time particle equations."
+    - source: "Section 7, final multiplier inequality"
+      lean: "DeGregorio.Symbol.signed_multiplier"
+      module: "DeGregorio.Multipliers"
+      status: "proved"
+      note: "Pointwise on the stated symbols at all frequencies."
+    - source: "Section 10, the diagonal contribution"
+      lean: "DeGregorio.Symbol.diagonal"
+      module: "DeGregorio.Multipliers"
+      status: "proved"
+      note: "Includes the factor one half, with a separate proof of the strict numerical gap."
+    - source: "Section 10, equations (10.1) and (10.2)"
+      lean: "DeGregorio.Mixed.differential_majorization"
+      module: "DeGregorio.Kernel"
+      status: "proved"
+      note: "Both iterated derivatives are computed from the original kernels for all nonnegative shifts."
+    - source: "Section 10, reversing the diagonal Laplace integral"
+      lean: "DeGregorio.Mixed.diagonal_exact"
+      module: "DeGregorio.ProfileComparison"
+      status: "proved"
+      note: "Applies to every positive real exponent."
+    - source: "Section 10, positivity of the exponential distance matrix"
+      lean: "DeGregorio.Mixed.circle_positive"
+      module: "DeGregorio.Circle"
+      status: "proved"
+      note: "Finite cuts replace the Fourier expansion. The circumference is arbitrary."
+    - source: "Section 10, simultaneous comparison at all frequencies"
+      lean: "DeGregorio.Mixed.profile_comparison"
+      module: "DeGregorio.ProfileComparison"
+      status: "adapted"
+      note: "Measurable integrable profiles are given in the logarithmic variable. Fubini and matrix positivity are proved."
+    - source: "Section 11, from (11.1) to a uniform bound"
+      lean: "DeGregorio.Continuation.continuation_estimate"
+      module: "DeGregorio.Continuation"
+      status: "proved"
+      note: "The initial scalar inequality is a hypothesis. The exponent of the logarithm may be any nonnegative real."
