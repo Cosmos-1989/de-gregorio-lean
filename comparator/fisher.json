@@ -7,7 +7,9 @@
     "DeGregorio.Fisher.two_poles",
     "DeGregorio.Fisher.family_finite",
     "DeGregorio.Fisher.fisher_budget",
-    "DeGregorio.Fisher.strain_budget"
+    "DeGregorio.Fisher.strain_budget",
+    "DeGregorio.Fisher.uniform_budget",
+    "DeGregorio.Fisher.material_fisher"
   ],
   "permitted_axioms": [
     "propext",

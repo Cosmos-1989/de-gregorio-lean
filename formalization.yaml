@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Forty-eight selected statements from Sections 1–7, 9–11. Uniqueness is proved.
+    Fifty selected statements from Sections 1–7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -40,6 +40,9 @@ status:
     The Fisher finite parts form an absolutely summable family.
     We give explicit coefficients and constants in the norm and modulus
     estimates of Lemma 6.1, for any cut at a root.
+    We prove continuity of the running maximum and differentiate the
+    finite part for a material family. The bulk term uses the second
+    spatial derivative of the strain.
     The logarithmic kernel has a rigorous diagonal subtraction, and
     both the symmetric forms and iterated principal values are
     identified with multiples of the ray energy. We recover the
@@ -95,6 +98,10 @@ fidelity:
     A cap on the density replaces the deletion of separate strips.
     A single integrable estimate for two displaced truncated poles
     yields the logarithmic modulus without an outer cutoff error.
+    We transport both cuts in label coordinates. An exact derivative
+    leaves a Schwarzian term, so the bulk integrand is continuous
+    across any root. The endpoint series is differentiated locally
+    uniformly with a fixed family of weights.
     Construction of a flow,
     the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
@@ -376,4 +383,16 @@ alignment:
       module: "DeGregorio.BudgetEstimate"
       status: "adapted"
       note: "The relation between the fields is the Fourier multiplier identity including the zero mode. All constants are explicit."
+      comparator_config: "comparator/fisher.json"
+    - source: "Section 6, uniform estimates on a compact regular time interval"
+      lean: "DeGregorio.Fisher.uniform_budget"
+      module: "DeGregorio.FlowBudgetStatement"
+      status: "adapted"
+      note: "Transport gives a bijection on the sign arcs. The entropy sum is conserved. The running maximum is a continuous, nondecreasing function."
+      comparator_config: "comparator/fisher.json"
+    - source: "Lemma 7.1, differentiating the Fisher finite part"
+      lean: "DeGregorio.Fisher.material_fisher"
+      module: "DeGregorio.FlowBudgetStatement"
+      status: "adapted"
+      note: "We obtain the endpoint sum and the bulk term in the form minus twice the integral of the absolute vorticity times the second derivative of strain."
       comparator_config: "comparator/fisher.json"
