@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-nine selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
+    Forty selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -40,6 +40,7 @@ status:
     both the symmetric forms and iterated principal values are
     identified with multiples of the ray energy. We recover the
     one-sided identity with the actual Hilbert transform on the line.
+    We prove the Fourier multiplier formula for the periodic lift.
     The nonnegative dissipation controls the cube of the mass.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
@@ -78,9 +79,11 @@ fidelity:
     In each directed kernel the odd pole is subtracted pointwise.
     The asymmetry of the physical deletion in logarithmic coordinates
     costs at most four times the relative cutoff.
+    The periodic Hilbert formula follows by computing the finite-band
+    multiplier and evaluating the sine integral via a Laplace parameter.
     Ray dissipation uses extended nonnegative integrals, so the real
     cubic mass estimate explicitly requires finite dissipation.
-    Construction of a flow, the periodic Hilbert decomposition,
+    Construction of a flow, the ordered source decomposition,
     the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
 review:
@@ -308,3 +311,9 @@ alignment:
       status: "adapted"
       note: "The source is extended by zero to the negative ray. The transform is continuous and the physical principal value exists at every point."
       comparator_config: "comparator/ray.json"
+    - source: "Section 5, periodic Hilbert transform on the universal cover"
+      lean: "DeGregorio.Line.periodic_hilbert"
+      module: "DeGregorio.PeriodicHilbert"
+      status: "adapted"
+      note: "The full Fourier multiplier including its zero mode is equivalent to a symmetric integral limit, with a uniform tail estimate and a half-Hölder bound."
+      comparator_config: "comparator/dynamics.json"

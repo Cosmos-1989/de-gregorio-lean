@@ -265,3 +265,21 @@ theorem ordered_transport (v u : ℝ → ℝ → ℝ) {s t : ℝ} (hst : s ≤ t
       ∀ τ ∈ Ioo s t, HasDerivAt E (R τ) τ := by sorry
 
 end DeGregorio.Flux
+
+namespace DeGregorio.Line
+
+/-- Section 5, periodic Hilbert transform on the universal cover. -/
+theorem periodic_hilbert (f : ℝ → ℝ) {P : ℝ} (hc : Continuous f)
+    (hp : Function.Periodic f (2*π)) (hP : 0 ≤ P) (hb : ∀ x, |f x| ≤ P)
+    (hl : ∀ x y : ℝ, |f x - f y| ≤ P * |x-y|) :
+    let realizes := fun g : ℝ → ℝ => Continuous g ∧ Function.Periodic g (2*π) ∧
+      ∀ k : ℤ, AddCircle.fourierCoeffOn two_pi_pos (fun x => (g x : ℂ)) k =
+        (if 0 < k then -Complex.I else if k < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun x => (f x : ℂ)) k
+    ∃ g : ℝ → ℝ, realizes g ∧ (∀ v, realizes v → v = g) ∧
+      (∀ b : ℝ, 0 < b → ∀ x : ℝ,
+        |π*g x - ∫ t in (0:ℝ)..b, (f (x-t)-f (x+t))/t| ≤ 2*(2*P*(2*π))/b) ∧
+      (∃ C : ℝ, 0 ≤ C ∧ (∀ x, |g x| ≤ C) ∧
+        ∀ x y, |x-y| ≤ 1 → |g x - g y| ≤ C * √|x-y|) := by sorry
+
+end DeGregorio.Line

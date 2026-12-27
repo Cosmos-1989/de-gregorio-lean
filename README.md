@@ -276,6 +276,25 @@ limit in the primitive by two separate estimates. The error in
 the transform is bounded by twice the Lipschitz constant times the
 cutoff, and the logarithmic potentials converge by domination.
 
+### The periodic Hilbert transform
+
+[PeriodicHilbert](DeGregorio/PeriodicHilbert.lean) proves the real-line
+formula for the unique continuous periodic function $g$ with Fourier
+coefficients $-i\operatorname{sgn}(n)\widehat f(n)$. For a periodic
+Lipschitz function $f$,
+
+$$
+\pi g(x)=\lim_{B\to\infty}\int_0^B\frac{f(x-t)-f(x+t)}{t}\,dt .
+$$
+
+The error is at most $8\pi P/B$ when $|f|\le P$. A periodic primitive
+controls the tail uniformly. Splitting the integral at distances
+$\sqrt d$ and $1/\sqrt d$ gives half-Hölder continuity.
+[BandFrequency](DeGregorio/BandFrequency.lean) computes the multiplier
+before taking the limit. Its normalization comes from
+[Dirichlet's integral](DeGregorio/SineLimit.lean), proved by introducing
+a Laplace parameter on finite intervals.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -323,7 +342,7 @@ relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
-the periodic Hilbert decomposition and remaining singular integral limits,
+the ordered source decomposition and remaining singular integral limits,
 Fisher and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
@@ -351,7 +370,7 @@ The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean) and [RayChallenge](RayChallenge.lean)
 import only Mathlib. Their
-thirty-nine deliberate `sorry` markers are confined to the statements.
+forty deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -366,7 +385,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 The [first configuration](comparator.json) selects sixteen estimates.
 The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
 the travelling wave, two flat-label estimates, the finite reduction,
-the backward strain inequalities and five statements on ordered pairs.
+the backward strain inequalities, five statements on ordered pairs
+and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks eleven results on ray energy, mass and the two kernels.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs

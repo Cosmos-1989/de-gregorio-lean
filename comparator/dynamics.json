@@ -13,7 +13,8 @@
     "DeGregorio.Flux.finite_part",
     "DeGregorio.Flux.moving_boundary",
     "DeGregorio.Flux.bracket_integral",
-    "DeGregorio.Flux.ordered_transport"
+    "DeGregorio.Flux.ordered_transport",
+    "DeGregorio.Line.periodic_hilbert"
   ],
   "permitted_axioms": [
     "propext",

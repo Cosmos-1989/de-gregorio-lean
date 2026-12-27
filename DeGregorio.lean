@@ -10,6 +10,7 @@ public import DeGregorio.CrossingStatement
 public import DeGregorio.OrderedDerivative
 public import DeGregorio.MassCoercivity
 public import DeGregorio.OneSidedIdentity
+public import DeGregorio.PeriodicHilbert
 public import DeGregorio.Multipliers
 public import DeGregorio.Kernel
 public import DeGregorio.ProfileComparison
