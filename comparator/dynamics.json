@@ -1,0 +1,14 @@
+{
+  "challenge_module": "DynamicsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.uniqueness",
+    "DeGregorio.Pressure.strain_evolution",
+    "DeGregorio.travelling_wave"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

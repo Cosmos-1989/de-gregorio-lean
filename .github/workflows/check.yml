@@ -9,6 +9,12 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - comparator.json
+          - comparator/dynamics.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -27,7 +33,7 @@ jobs:
           use-github-cache: false
       - name: Check the public statements and replay the proofs
         env:
-          CONFIG: comparator.json
+          CONFIG: ${{ matrix.config }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq bubblewrap
@@ -46,4 +52,5 @@ jobs:
           echo "CHECKOUT=$work" >> "$GITHUB_ENV"
           "$work/scripts/compare.sh" "$CONFIG"
       - name: Replay the proof library and inspect axiom dependencies
+        if: matrix.config == 'comparator.json'
         run: "$CHECKOUT/scripts/audit.sh"

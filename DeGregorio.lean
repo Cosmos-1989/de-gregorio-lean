@@ -1,7 +1,7 @@
 module
-public import DeGregorio.Flow
-public import DeGregorio.Strip
-public import DeGregorio.SmoothPressure
+public import DeGregorio.Gluing
+public import DeGregorio.TravellingWave
+public import DeGregorio.Lagrangian
 public import DeGregorio.Oscillator
 public import DeGregorio.Variation
 public import DeGregorio.Multipliers

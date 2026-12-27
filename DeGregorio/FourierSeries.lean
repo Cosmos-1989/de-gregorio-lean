@@ -68,6 +68,22 @@ theorem real_series {f : ℝ → ℝ} (h : SmoothDatum f) (x : ℝ) :
   simpa only [conj_coeff, basis_neg, ← map_mul, Complex.add_re, Complex.conj_re,
     Complex.ofReal_re, basis_zero, mul_one, two_mul] using hs
 
+theorem identify {f : ℝ → ℝ} {c : ℤ → ℂ} (hf : SmoothDatum f)
+    (hc : ∀ x : ℝ, HasSum (fun n => c n * basis n x) (f x : ℂ)) : coeff f = c := by
+  obtain ⟨F,hF⟩ := continuous_lift hf
+  let _ : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
+  have heq : AddCircle.fourierCoeff F = coeff f := by
+    funext n
+    rw [AddCircle.fourierCoeff_eq_intervalIntegral F n 0, zero_add, integral_formula]
+    simp_rw [hF, smul_eq_mul]
+    rfl
+  rw [← heq]
+  apply AddCircle.fourierCoeff_eq_of_hasSum
+  intro z
+  obtain ⟨x,rfl⟩ := QuotientAddGroup.mk_surjective z
+  rw [hF]
+  simpa only [smul_eq_mul, mul_comm, basis] using hc x
+
 theorem ext {f g : ℝ → ℝ} (hf : SmoothDatum f) (hg : SmoothDatum g)
     (h : ∀ n, coeff f n = coeff g n) : f = g := by
   funext x

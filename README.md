@@ -6,7 +6,7 @@ A partial Lean 4 formalization of [Zhenyu Sun, *Global regularity for the period
 De Gregorio equation*, v1](https://doi.org/10.5281/zenodo.25487125).
 The target is Theorem 1.1 for **every smooth real periodic datum**, including
 arbitrary mean, accumulating zeros and zero intervals.
-**The global regularity theorem remains open in this development.**
+**Uniqueness is proved. Existence for arbitrary data remains open in this development.**
 
 ## The equation and the pressure
 
@@ -43,6 +43,31 @@ passes to rectangular sums. [PressureTails](DeGregorio/PressureTails.lean)
 justifies the change of order in the odd-weight formula.
 [PressureDerivatives](DeGregorio/PressureDerivatives.lean) uses a common
 summable majorant for both spatial derivatives.
+
+[Evolution](DeGregorio/Evolution.lean) derives conservation of the signed
+mean and the strain equation (2.1) from the periodic equation. The two
+Fourier product identities in [HilbertSquare](DeGregorio/HilbertSquare.lean)
+and [Advection](DeGregorio/Advection.lean) account for the zero mode and
+the pressure. [Lagrangian](DeGregorio/Lagrangian.lean) derives the
+inverse-cube equation for the reciprocal square root of the Jacobian.
+
+## Existence and uniqueness
+
+[Energy](DeGregorio/Energy.lean) proves the Hilbert contraction and the
+Poincaré inequality for the normalized velocity. [EnergyRate](DeGregorio/EnergyRate.lean)
+controls the squared distance of two solutions by a differential inequality.
+[Uniqueness](DeGregorio/Uniqueness.lean) proves agreement between time
+zero and any common time, in either time direction.
+
+[Gluing](DeGregorio/Gluing.lean) proves
+`GlobalRegularity ↔ FiniteForwardExistence`. For each smooth datum and
+each finite forward interval it suffices to construct a smooth solution
+patch extending beyond both endpoints. Uniqueness identifies overlapping
+patches. Time reversal supplies the negative half-line.
+
+[TravellingWave](DeGregorio/TravellingWave.lean) constructs global
+solutions with vorticity $m+A\cos(nx+\theta-mt)$ and velocity
+$-(A/n)\cos(nx+\theta-mt)$, for every positive integer $n$.
 
 ## Expansion near a flat label
 
@@ -133,7 +158,7 @@ from a smooth periodic flow to these data remains to be proved. See the
 [statement map](formalization.yaml) for the exact scope of each result.
 
 Work still needed for the paper includes the local theory and continuation
-criterion, the evolution of the pressure and strain, the rest of the flat-label argument,
+criterion, the rest of the flat-label argument,
 the reduction to a finite exceptional set, singular integral limits, Fisher
 and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
@@ -148,24 +173,29 @@ to 4.37.0. From the repository root run
 ./scripts/audit.sh --cache
 ```
 
-The command retrieves the required Mathlib cache, builds both entry points,
+The command retrieves the required Mathlib cache, builds the entry points,
 [compares](scripts/interface.sh) the elaborated public types and their local
 definitions, replays proof modules with leanchecker and
 checks the project declarations, including private helpers. Only
 `propext`, `Classical.choice` and `Quot.sound` are allowed.
 Omit `--cache` on subsequent runs.
 
-The [Palomar](https://palomar-registry.org/how-to-submit) statement file
-imports only Mathlib. Its sixteen deliberate `sorry` markers are confined to
-the independent statements. The proof library has none and imports no
+The independent [Palomar](https://palomar-registry.org/how-to-submit)
+statement files [Challenge](Challenge.lean) and
+[DynamicsChallenge](DynamicsChallenge.lean) import only Mathlib. Their
+nineteen deliberate `sorry` markers are confined to the statements. The proof library has none and imports no
 Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
 ```sh
 ./scripts/compare.sh
+# In a separate fresh checkout
+./scripts/compare.sh comparator/dynamics.json
 ```
 
-The [configuration](comparator.json) selects all sixteen statements.
+The [first configuration](comparator.json) selects sixteen estimates.
+The [second](comparator/dynamics.json) selects uniqueness, strain evolution
+and the travelling wave.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

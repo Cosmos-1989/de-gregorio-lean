@@ -36,11 +36,15 @@ for module, path in sources.items():
     require(len(lines) <= 10000, f"Split {module} into smaller files")
 
 claims = set()
+configs = {}
+challenges = set()
 for path in [root / "comparator.json", *sorted((root / "comparator").glob("*.json"))]:
     cfg = json.loads(path.read_text())
     require(set(cfg["permitted_axioms"]) == {"propext", "Classical.choice", "Quot.sound"},
             f"Unexpected axiom policy in {path}")
     mod = cfg["challenge_module"]
+    require(mod not in challenges, f"Repeated challenge module {mod}")
+    challenges.add(mod)
     require(cfg["solution_module"] == "Solution" and mod.endswith("Challenge"), "Check module names")
     require(all(m.startswith("Mathlib.") for m in imports(mod)), f"Unexpected import in {mod}")
     body = sources[mod].read_text()
@@ -56,12 +60,24 @@ for path in [root / "comparator.json", *sorted((root / "comparator").glob("*.jso
             f"Check the declaration list in {path}")
     require(len(set(names)) == len(names) and not claims.intersection(names), "Repeated selection")
     claims.update(names)
+    configs.update(dict.fromkeys(names, path.relative_to(root).as_posix()))
 
+require(challenges == {m for m in sources if m.endswith("Challenge")}, "Unregistered challenge")
+workflow = (root / ".github/workflows/check.yml").read_text()
+ci = re.findall(r'^          - (comparator(?:/\w+)?\.json)$', workflow, re.M)
+require(set(ci) == set(configs.values()), "Review CI comparison matrix")
 proofs = closure("Solution")
 require(proofs == {m for m in sources if not m.endswith("Challenge")}, "Review proof import closure")
 for mod in proofs:
     require(not re.search(r"\b(sorry|admit|axiom|native_decide|sorryAx)\b", sources[mod].read_text()),
             f"Forbidden marker in {mod}")
-mapped = re.findall(r'^      lean: "([^"]+)"', (root / "formalization.yaml").read_text(), re.M)
+metadata = (root / "formalization.yaml").read_text()
+mapped = re.findall(r'^      lean: "([^"]+)"', metadata, re.M)
 require(set(mapped) == claims and len(mapped) == len(claims), "Revise formalization.yaml mapping")
+for name, rest in re.findall(r'^      lean: "([^"]+)"\n((?:      .*\n)*)', metadata, re.M):
+    cfg = re.search(r'comparator_config: "([^"]+)"', rest)
+    module = re.search(r'module: "([^"]+)"', rest)
+    require(configs[name] == (cfg[1] if cfg else "comparator.json"), f"Wrong config for {name}")
+    require(module and module[1] in proofs and
+            f"theorem {name.split('.')[-1]} " in sources[module[1]].read_text(), f"Check source of {name}")
 print(f"{len(proofs)} proof modules including entry points. {len(claims)} independent statements.")

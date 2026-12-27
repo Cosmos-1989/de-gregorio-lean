@@ -3,8 +3,9 @@ project:
   name: "Global regularity for the periodic De Gregorio equation — selected estimates"
   description: >-
     Smooth periodic Fourier inversion gives the pressure curvature inequalities,
-    with both derivatives of the pressure series justified. Flow identities
-    give vorticity transport and conservation of slopes. We prove weighted
+    the strain law and conservation of the mean. Energy estimates give uniqueness.
+    Flow identities give vorticity transport and conservation of slopes.
+    We prove weighted
     curvature, Schwarzian, expansion and variation estimates, compare mixed
     profiles on the circle and close the final scalar inequality.
   authors: ["Zhenyu Sun"]
@@ -25,9 +26,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Sixteen selected statements from Sections 1–3, 7, 9–11. The global
-    regularity proposition is defined. Its existence and uniqueness claims
-    remain open. We prove the compact-time bounds for smooth fields.
+    Nineteen selected statements from Sections 1–3, 7, 9–11. Uniqueness is proved.
+    General existence reduces to finite forward intervals and remains open.
+    We construct global travelling waves and prove compact-time bounds.
     The weighted particle estimate takes its dynamical hypotheses as input.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
@@ -143,3 +144,21 @@ alignment:
       module: "DeGregorio.Variation"
       status: "adapted"
       note: "Gives the power 99 and an explicit constant under the same assumptions."
+    - source: "Theorem 1.1, uniqueness of smooth solutions"
+      lean: "DeGregorio.uniqueness"
+      module: "DeGregorio.Uniqueness"
+      status: "proved"
+      note: "The equations are imposed between time zero and T. Smooth periodic extensions and the Hilbert relation near the endpoints give two-sided derivatives."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Equation (2.1), material derivative of the strain"
+      lean: "DeGregorio.Pressure.strain_evolution"
+      module: "DeGregorio.Evolution"
+      status: "proved"
+      note: "Derives the odd-weight pressure, the mean correction and conservation of the mean from the equation."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Theorem 1.1, a single harmonic and the constant mode"
+      lean: "DeGregorio.travelling_wave"
+      module: "DeGregorio.TravellingWave"
+      status: "adapted"
+      note: "A special case of existence with arbitrary offset, phase, amplitude and positive integer frequency."
+      comparator_config: "comparator/dynamics.json"
