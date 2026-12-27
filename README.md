@@ -166,6 +166,27 @@ control of the norms of those representatives as the segment grows.
   identity on the lift and [Retained](DeGregorio/Retained.lean) proves
   alternation and separation.
 
+## Ordered pairs and the logarithmic subtraction
+
+[ZeroSlopes](DeGregorio/ZeroSlopes.lean) charges a finite selection
+of root slopes to disjoint intervals by Rolle's theorem. The resulting
+sum bound holds for an arbitrary zero set. A downward slope contributes
+once per half-open period, even at its left endpoint.
+
+[CrossingStatement](DeGregorio/CrossingStatement.lean) proves the weighted
+cubic expansion with an explicit fourth-order error. For a derivative
+with Lipschitz constant $B$, separate slopes larger than $Br$ at distance
+$r$. The [window estimate](DeGregorio/WindowApproximation.lean) includes
+the part of each window that crosses the seam. All remaining pairs and
+the tail of the squared slopes contribute to the error.
+
+[OrderedPart](DeGregorio/OrderedPart.lean) justifies Fubini at every
+positive cutoff. Subtracting the logarithm with coefficient
+$\sum_a \gamma_a^2/6$ gives a finite limit with error bounded by a
+constant times the cutoff. [BoundaryFlux](DeGregorio/BoundaryFlux.lean)
+takes the limit of the boundary term with the full velocity difference.
+The dissipation inequality in Lemma 5.1 remains open here.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -240,7 +261,7 @@ order with the Lean kernel. CI runs leanchecker separately on each file.
 The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean) and
 [DynamicsChallenge](DynamicsChallenge.lean) import only Mathlib. Their
-twenty-three deliberate `sorry` markers are confined to the statements.
+twenty-six deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -252,8 +273,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
 The [first configuration](comparator.json) selects sixteen estimates.
 The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
-the travelling wave, two flat-label estimates, the finite reduction and
-the backward strain inequalities.
+the travelling wave, two flat-label estimates, the finite reduction,
+the backward strain inequalities and three statements on ordered pairs.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

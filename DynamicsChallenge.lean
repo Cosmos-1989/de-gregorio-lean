@@ -175,3 +175,52 @@ theorem past_strain {m a b : ℝ} (Q : ℝ → ℝ) (hab : a ≤ b)
     2 * log (1 + (b-a)*Q b/2) - m^2*(b-a)^2/4 ≤ ∫ t in a..b, Q t := by sorry
 
 end DeGregorio
+
+namespace DeGregorio.Flux
+
+/-- Section 5, weighted expansion at small separation. -/
+theorem crossing_expansion (f g : ℝ → ℝ) {B P : ℝ}
+    (hf : Differentiable ℝ f) (hp : Function.Periodic f (2*π))
+    (hb : 0 < B) (hl : ∀ x y, |deriv f x - deriv f y| ≤ B * |x-y|)
+    (hg : Continuous g) (gp : Function.Periodic g (2*π))
+    (gc : ∀ x, |g x| ≤ P) (gl : ∀ x y, |g x - g y| ≤ P * |x-y|) :
+    let s := fun a : ℝ =>
+      if a ∈ Ico 0 (2*π) ∧ f a = 0 then |deriv f a| else 0
+    let γ := fun a : ℝ =>
+      if a ∈ Ico 0 (2*π) ∧ f a = 0 then max (-deriv f a) 0 else 0
+    Summable s ∧ ∑' a, s a ≤ B * (2*π) ∧
+      Summable (fun a => g a * γ a ^ 2) ∧
+      ∀ r ∈ Ioc (0 : ℝ) (2*π),
+        |(∫ x in (0 : ℝ)..2*π, g x * (max (f x) 0 * max (-f (x+r)) 0)) -
+          ((∑' a, g a * γ a ^ 2)/6) * r^3| ≤
+          P * B^2 * (4*(2*π)+(4+2*π)*(2*π)/6) * r^4 := by sorry
+
+end DeGregorio.Flux
+
+namespace DeGregorio.Flux
+
+/-- Lemma 5.1, existence of the ordered finite part. -/
+theorem finite_part (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (hp : Function.Periodic f (2*π)) :
+    let γ := fun a : ℝ =>
+      if a ∈ Ico 0 (2*π) ∧ f a = 0 then max (-deriv f a) 0 else 0
+    Summable (fun a => γ a ^ 2) ∧ ∃ E : ℝ,
+      Tendsto (fun η => (∫ x in (0 : ℝ)..2*π,
+        max (f x) 0 * ∫ r in Ioi η, max (-f (x+r)) 0 / r^4) -
+        ((∑' a, γ a ^ 2)/6) * log (1/η)) (𝓝[>] 0) (𝓝 E) := by sorry
+
+end DeGregorio.Flux
+
+namespace DeGregorio.Flux
+
+/-- Section 5, limit of the moving boundary term. -/
+theorem moving_boundary (f u : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (hu : ContDiff ℝ ∞ u)
+    (pf : Function.Periodic f (2*π)) (pu : Function.Periodic u (2*π)) :
+    let γ := fun a : ℝ =>
+      if a ∈ Ico 0 (2*π) ∧ f a = 0 then max (-deriv f a) 0 else 0
+    Summable (fun a => deriv u a * γ a ^ 2) ∧
+    Tendsto (fun η : ℝ => ∫ x in (0 : ℝ)..2*π,
+      max (f x) 0 * max (-f (x+η)) 0 * (u (x+η) - u x) / η^4)
+      (𝓝[>] 0) (𝓝 ((∑' a, deriv u a * γ a ^ 2)/6)) := by sorry
+
+end DeGregorio.Flux

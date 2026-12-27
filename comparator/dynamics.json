@@ -8,7 +8,10 @@
     "DeGregorio.Flat.arc_estimate",
     "DeGregorio.Flat.flat_interval",
     "DeGregorio.finite_reduction",
-    "DeGregorio.past_strain"
+    "DeGregorio.past_strain",
+    "DeGregorio.Flux.crossing_expansion",
+    "DeGregorio.Flux.finite_part",
+    "DeGregorio.Flux.moving_boundary"
   ],
   "permitted_axioms": [
     "propext",

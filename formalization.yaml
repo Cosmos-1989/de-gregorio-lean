@@ -7,7 +7,8 @@ project:
     Flow identities give vorticity transport and conservation of slopes.
     We prove weighted
     curvature, Schwarzian, expansion and variation estimates, reduce
-    possible growth to finitely many isolated zeros, compare mixed
+    possible growth to finitely many isolated zeros, evaluate the
+    ordered finite part and moving boundary limit, compare mixed
     profiles on the circle and close the final scalar inequality.
   authors: ["Zhenyu Sun"]
   license: "MIT"
@@ -19,7 +20,7 @@ sources:
   - title: "Global regularity for the periodic De Gregorio equation"
     authors: ["Zhenyu Sun"]
     id: "https://doi.org/10.5281/zenodo.25487125"
-    location: "Version 1, Sections 1–4, 7, 9–11"
+    location: "Version 1, Sections 1–5, 7, 9–11"
     type: "preprint"
     relationship: "adapts"
     license: "CC-BY-4.0"
@@ -27,11 +28,12 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-three selected statements from Sections 1–4, 7, 9–11. Uniqueness is proved.
+    Twenty-six selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
     Lemma 4.1 is proved up to an open terminal time.
+    For Lemma 5.1 the ordered finite part and boundary limit are proved.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -59,7 +61,9 @@ fidelity:
     endpoint bounds, allowing the flat label anywhere in the closed arc.
     To exclude nonzero labels we use the decrease of (q²+w²+m²)/J
     while the strain is positive. Each compact time segment admits its
-    own smooth representative. Construction of a flow, transform identities
+    own smooth representative. Downward slopes are indexed by the real
+    line with zero weights outside a half-open period and at flat zeros.
+    Construction of a flow, transform identities
     for the dissipation, the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
 review:
@@ -190,4 +194,22 @@ alignment:
       module: "DeGregorio.PastStrain"
       status: "adapted"
       note: "Applies to any continuous scalar function satisfying the strain differential inequality. The trajectory specialization is proved for every regular earlier interval."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Section 5, weighted expansion at small separation"
+      lean: "DeGregorio.Flux.crossing_expansion"
+      module: "DeGregorio.CrossingStatement"
+      status: "adapted"
+      note: "The derivative may be Lipschitz. A threshold Br and the periodic copies of each window give an explicit uniform error."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Lemma 5.1, existence of the ordered finite part"
+      lean: "DeGregorio.Flux.finite_part"
+      module: "DeGregorio.OrderedPart"
+      status: "proved"
+      note: "The iterated integral has the order used in the paper. The half-open period counts each nonzero downward slope once."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Section 5, limit of the moving boundary term"
+      lean: "DeGregorio.Flux.moving_boundary"
+      module: "DeGregorio.BoundaryFlux"
+      status: "proved"
+      note: "The full velocity secant is used with an absolute error bounded linearly in the cutoff."
       comparator_config: "comparator/dynamics.json"

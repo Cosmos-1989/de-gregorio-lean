@@ -6,6 +6,7 @@ public import DeGregorio.FlatStatement
 public import DeGregorio.Retained
 public import DeGregorio.FiniteReduction
 public import DeGregorio.PastStrain
+public import DeGregorio.CrossingStatement
 public import DeGregorio.Multipliers
 public import DeGregorio.Kernel
 public import DeGregorio.ProfileComparison
