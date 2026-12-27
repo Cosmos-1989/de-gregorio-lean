@@ -27,8 +27,8 @@ theorem even_integral {H : ℝ → ℝ} (he : ∀ h, H (-h) = H h)
   rw [← intervalIntegral.integral_Iic_add_Ioi hj hi,integral_Iic_eq_integral_Iio, ← hk,two_mul]
 
 theorem Decay.abs {X : ℝ → ℝ} (x : Decay X) : Decay (fun t => |X t|) := by
-  obtain ⟨a,M,h₁,h₂⟩ := x.bounds
-  exact ⟨x.cont.abs, a,M, fun t ht => (abs_abs _).le.trans (h₁ t ht),
+  obtain ⟨a,M,q,hq,h₁,h₂⟩ := x.bounds
+  exact ⟨x.cont.abs, a,M,q,hq, fun t ht => (abs_abs _).le.trans (h₁ t ht),
     fun t ht => (abs_abs _).le.trans (h₂ t ht)⟩
 
 theorem kernel_integrable {X H : ℝ → ℝ} (x : Decay X) (h : Integrable H) :

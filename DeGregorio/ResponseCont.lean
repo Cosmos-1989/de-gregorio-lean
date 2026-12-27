@@ -8,7 +8,7 @@ noncomputable section
 open Real Set MeasureTheory Filter Topology
 namespace DeGregorio.Ray
 
-theorem response_cont {X H : ℝ → ℝ} (x : Decay X) (hl : UniformLip X)
+theorem response_cont {X H : ℝ → ℝ} (x : Decay X) (hl : RowControl X)
     (hm : Measurable H) (hi : Integrable H) : Continuous (response X H) := by
   obtain ⟨B,hb,he⟩ := uniform_bound x hl hi
   apply continuous_iff_continuousAt.mpr
@@ -24,7 +24,7 @@ theorem response_cont {X H : ℝ → ℝ} (x : Decay X) (hl : UniformLip X)
   exact hc.tendsto t
 
 theorem Correction.principal_cont {m : ℕ} {P n : ℝ → ℝ} (c : Correction m P)
-    (a : Admissible (index m) n) (hl : UniformLip (transformed (index m) n)) :
+    (a : Admissible (index m) n) (hl : RowControl (transformed (index m) n)) :
     ContinuousOn (principal m P n) (Ioi 0) := by
   intro r hr
   have hc := response_cont a.value hl c.directed_meas c.directed_int

@@ -52,20 +52,20 @@ structure Admissible (α : ℝ) (n : ℝ → ℝ) : Prop where
   value : Decay (transformed α n)
   derivative : Decay (gradient α n)
 
-theorem admissible_of_bounds {α M a : ℝ} {n : ℝ → ℝ} (hn : Continuous n)
+theorem admissible_of_bounds {α M a q : ℝ} {n : ℝ → ℝ} (hn : Continuous n) (hq : q < 0)
     (hl : ∀ t ≤ a, |profile α n t| ≤ M * exp ((1/2)*t) ∧
       |transformed α n t| ≤ M * exp ((1/2)*t))
-    (hr : ∀ t > a, |profile α n t| ≤ M * exp ((-3/2)*t) ∧
-      |transformed α n t| ≤ M * exp ((-3/2)*t)) : Admissible α n := by
+    (hr : ∀ t > a, |profile α n t| ≤ M * exp (q*t) ∧
+      |transformed α n t| ≤ M * exp (q*t)) : Admissible α n := by
   have he (t r : ℝ) (hh : |profile α n t| ≤ M*r ∧ |transformed α n t| ≤ M*r) :
       |gradient α n t| ≤ ((1+|α|)*M) * r := by
     refine (abs_sub _ _).trans ?_
     rw [abs_mul]
     refine (add_le_add hh.2 (mul_le_mul_of_nonneg_left hh.1 (abs_nonneg α))).trans_eq ?_
     ring
-  exact ⟨hn, ⟨profile_cont α hn, a,M,fun t ht => (hl t ht).1,fun t ht => (hr t ht).1⟩,
-    ⟨transformed_cont α hn,a,M,fun t ht => (hl t ht).2,fun t ht => (hr t ht).2⟩,
-    ⟨gradient_cont α hn,a,(1+|α|)*M,
+  exact ⟨hn, ⟨profile_cont α hn, a,M,q,hq,fun t ht => (hl t ht).1,fun t ht => (hr t ht).1⟩,
+    ⟨transformed_cont α hn,a,M,q,hq,fun t ht => (hl t ht).2,fun t ht => (hr t ht).2⟩,
+    ⟨gradient_cont α hn,a,(1+|α|)*M,q,hq,
       fun t ht => he t _ (hl t ht),fun t ht => he t _ (hr t ht)⟩⟩
 
 theorem Admissible.finite {α : ℝ} {n : ℝ → ℝ} (h : Admissible α n) :

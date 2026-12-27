@@ -24,7 +24,7 @@ def principal (m : ℕ) (P n : ℝ → ℝ) (r : ℝ) :=
 
 namespace Correction
 variable {m : ℕ} {P n : ℝ → ℝ} {K : ℝ → ℝ → ℝ} (c : Correction m P)
-  (a : Admissible (index m) n) (hl : UniformLip (transformed (index m) n))
+  (a : Admissible (index m) n) (hl : RowControl (transformed (index m) n))
 include c a hl
 
 theorem inner_exp (hk : Matches m P K) (t : ℝ) :

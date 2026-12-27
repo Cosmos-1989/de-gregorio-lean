@@ -33,9 +33,9 @@ theorem one_pv (n : ℝ → ℝ) {R L : ℝ} (hn : Continuous n)
   have hu := compact_lip a hR hz hL hl
   have he : index 1 = 3/2 := by norm_num [index]
   rw [← he] at a hu ⊢
-  refine ⟨a.finite,_,first_correction.principal_cont a hu,
-    fun _ hr => first_correction.inner a hu one_matches hr,?_⟩
-  simpa only [Nat.cast_one,neg_one_mul] using! first_correction.outer a hu
+  refine ⟨a.finite,_,first_correction.principal_cont a hu.rows,
+    fun _ hr => first_correction.inner a hu.rows one_matches hr,?_⟩
+  simpa only [Nat.cast_one,neg_one_mul] using! first_correction.outer a hu.rows
 
 theorem pair_pv (n : ℝ → ℝ) {d M L : ℝ} (hn : Continuous n)
     (hd : 0 < d) (hz : ∀ x ∈ Icc 0 d, n x = 0) (hb : ∀ x, |n x| ≤ M)
@@ -53,8 +53,8 @@ theorem pair_pv (n : ℝ → ℝ) {d M L : ℝ} (hn : Continuous n)
   have hu := gap_lip a hd hz hL hl
   have he : index 2 = 5/2 := by norm_num [index]
   rw [← he] at a hu ⊢
-  refine ⟨a.finite,_,second_correction.principal_cont a hu,
-    fun _ hr => second_correction.inner a hu pair_matches hr,?_⟩
-  simpa only [Nat.cast_ofNat] using! second_correction.outer a hu
+  refine ⟨a.finite,_,second_correction.principal_cont a hu.rows,
+    fun _ hr => second_correction.inner a hu.rows pair_matches hr,?_⟩
+  simpa only [Nat.cast_ofNat] using! second_correction.outer a hu.rows
 
 end DeGregorio.Ray

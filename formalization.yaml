@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Fifty-four selected statements from Sections 1–7, 9–11. Uniqueness is proved.
+    Fifty-six selected statements from Sections 1–7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -43,7 +43,9 @@ status:
     We prove continuity of the running maximum and differentiate the
     finite part for a material family. The two orders of the cubic
     interaction give the spatial term in the Fisher identity of Lemma 7.1.
-    We prove the signed moment limit and its material derivative.
+    We prove the signed moment limit and its material derivative,
+    the noncompact periodic principal value and the decomposition
+    into two energies and two opposite-ray terms.
     The logarithmic kernel has a rigorous diagonal subtraction, and
     both the symmetric forms and iterated principal values are
     identified with multiples of the ray energy. We recover the
@@ -105,6 +107,8 @@ fidelity:
     uniformly with a fixed family of weights. An odd correlation
     replaces Abel regularization. The signed moment subtracts the
     constant on both rays and removes the slope only up to radius one.
+    We keep the pole and its logarithmic primitive in one moving
+    window, so the periodic moment needs no compact approximation.
     Construction of a flow,
     the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
@@ -422,4 +426,16 @@ alignment:
       module: "DeGregorio.MomentStatement"
       status: "adapted"
       note: "The full real-line moment source is absolutely integrable. The base point may be a flat zero. The formula holds through both endpoints for the smooth extensions."
+      comparator_config: "comparator/moment.json"
+    - source: "Section 7, the unbounded periodic ray"
+      lean: "DeGregorio.Moment.periodic_ray_pv"
+      module: "DeGregorio.MomentExpansion"
+      status: "adapted"
+      note: "The logarithmic principal value uses physical symmetric cuts. Periodic bounded Lipschitz data have no outer support assumption."
+      comparator_config: "comparator/moment.json"
+    - source: "Lemma 7.1, decomposition of the moment source"
+      lean: "DeGregorio.Moment.moment_expansion"
+      module: "DeGregorio.MomentExpansion"
+      status: "adapted"
+      note: "The two same-ray energies and both opposite-ray kernels are identified directly for the periodic lift. All three mixed integrals are absolutely convergent."
       comparator_config: "comparator/moment.json"

@@ -21,7 +21,7 @@ theorem gap_profile {n : ℝ → ℝ} {d M : ℝ} (hn : Continuous n)
     (hd : 0 < d) (hz : ∀ x ∈ Icc 0 d, n x = 0) (hb : ∀ x, |n x| ≤ M) :
     Admissible (5/2) n := by
   have hm := (abs_nonneg _).trans (hb 0)
-  apply admissible_of_bounds (a := log d) (M := M) hn
+  apply admissible_of_bounds (a := log d) (M := M) hn (by norm_num : (-3/2:ℝ) < 0)
   · intro t ht
     have he := (le_log_iff_exp_le hd).mp ht
     have hi := profile_bound (α := 5/2) (n := n) (t := t) (M := 0)
@@ -38,7 +38,7 @@ theorem compact_profile {n : ℝ → ℝ} {R M : ℝ} (hn : Continuous n)
   let C := max M |∫ x in (0 : ℝ)..R, n x|
   have hc : M ≤ C := le_max_left _ _
   have hm : 0 ≤ C := (abs_nonneg _).trans (le_max_right _ _)
-  apply admissible_of_bounds (a := log R) (M := C) hn
+  apply admissible_of_bounds (a := log R) (M := C) hn (by norm_num : (-3/2:ℝ) < 0)
   · intro t _
     have he (x : ℝ) (hx : x ∈ Icc 0 (exp t)) : |n x| ≤ C * exp t :=
       (hb x hx.1).trans (mul_le_mul hc hx.2 hx.1 hm)

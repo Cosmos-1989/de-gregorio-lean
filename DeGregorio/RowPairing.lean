@@ -27,7 +27,7 @@ theorem col_eval {X : ℝ → ℝ} (x : Decay X) (H : ℝ → ℝ) (h : ℝ) :
     ((x.cross_integrable x 0).mul_const _),integral_mul_const,integral_mul_const]
   rfl
 
-theorem matched {X H : ℝ → ℝ} (x : Decay X) (hl : UniformLip X) (hm : Measurable H)
+theorem matched {X H : ℝ → ℝ} (x : Decay X) (hl : RowControl X) (hm : Measurable H)
     (hi : Integrable H) :
     Integrable (fun t => X t * response X H t) ∧
       2 * (∫ t, X t * response X H t) = ∫ h, (H h + H (-h)) * corr X X h := by
@@ -54,7 +54,7 @@ include c
 theorem directed_int : Integrable (directed m P) := c.oriented_int.const_mul _
 theorem directed_meas : Measurable (directed m P) := measurable_const.mul c.oriented_meas
 
-theorem paired (h : Admissible (index m) n) (hl : UniformLip (transformed (index m) n)) :
+theorem paired (h : Admissible (index m) n) (hl : RowControl (transformed (index m) n)) :
     let X := transformed (index m) n
     Integrable (fun t => X t * response X (directed m P) t) ∧
       2 * (∫ t, X t * response X (directed m P) t) =

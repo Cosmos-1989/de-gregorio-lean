@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "DeGregorio.Moment.signed_limit",
-    "DeGregorio.Moment.moment_identity"
+    "DeGregorio.Moment.moment_identity",
+    "DeGregorio.Moment.periodic_ray_pv",
+    "DeGregorio.Moment.moment_expansion"
   ],
   "permitted_axioms": [
     "propext",

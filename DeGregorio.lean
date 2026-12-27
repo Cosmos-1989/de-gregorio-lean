@@ -13,6 +13,7 @@ public import DeGregorio.FisherStatement
 public import DeGregorio.FlowBudgetStatement
 public import DeGregorio.FisherPairStatement
 public import DeGregorio.MomentStatement
+public import DeGregorio.MomentExpansion
 public import DeGregorio.ArcPartition
 public import DeGregorio.OneSidedIdentity
 public import DeGregorio.Multipliers

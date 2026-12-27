@@ -386,6 +386,31 @@ limit in the primitive by two separate estimates. The error in
 the transform is bounded by twice the Lipschitz constant times the
 cutoff, and the logarithmic potentials converge by domination.
 
+### Removing the outer support hypothesis
+
+For bounded Lipschitz data vanishing at the origin, the transformed
+value $X(t)=e^{-t/2}n(e^t)$ can oscillate rapidly at the right end.
+[BoundedRays](DeGregorio/BoundedRays.lean) proves
+$|X(t+h)-X(t)|\le 2P\sqrt{|h|}+P|h|$. This is enough for
+[absolute integrability after subtraction](DeGregorio/RootPole.lean).
+[MomentBridge](DeGregorio/MomentBridge.lean) keeps the cutoff of the
+pole and the cap of its primitive in the same window. Only a compact
+piece of the logarithm needs to be restored. The tails of the
+difference can be integrated separately on each ray.
+
+For $n(r)=w(z+r)$ and $g(s)=-w(z-s)$, write $F,G$ for their
+profiles at exponent $3/2$. The [result](DeGregorio/MomentExpansion.lean)
+for the periodic strain is
+
+$$
+\pi J_z^{\rm m}=\mathcal D(F)+\mathcal D(G)+
+2\iint n(r)g(s)(K(r,s)+K(s,r))\,dr\,ds.
+$$
+
+The two terms involving $K$ and the cubic interaction each converge
+absolutely. The [same majorant](DeGregorio/DensityKernels.lean)
+works at every nonnegative offset between the centers.
+
 ### The periodic Hilbert transform
 
 [PeriodicHilbert](DeGregorio/PeriodicHilbert.lean) proves the real-line
@@ -504,7 +529,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-fifty-four deliberate `sorry` markers are confined to the statements.
+fifty-six deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -527,7 +552,7 @@ the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
 The [fourth](comparator/fisher.json) checks ten results on root slopes, Fisher information and strain.
-The [fifth](comparator/moment.json) checks the signed moment limit and derivative.
+The [fifth](comparator/moment.json) checks the signed moment limit, derivative, noncompact principal value and energy decomposition.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

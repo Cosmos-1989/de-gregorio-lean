@@ -40,6 +40,16 @@ def response (X H : ℝ → ℝ) (t : ℝ) := ∫ h, row X H t h
 def UniformLip (X : ℝ → ℝ) : Prop :=
   ∃ L : ℝ, ∀ t h : ℝ, |X (t+h) - X t| ≤ L * |h|
 
+/-- A common integrable majorant suffices even when the density in log
+coordinates has no global Lipschitz constant. -/
+def RowControl (X : ℝ → ℝ) : Prop :=
+  ∃ E : ℝ → ℝ, Integrable E ∧ ∀ t h : ℝ, |X (t+h) - X t| * |primitive h| ≤ E h
+
+theorem UniformLip.rows {X : ℝ → ℝ} (hl : UniformLip X) : RowControl X := by
+  obtain ⟨L,hL⟩ := hl
+  exact ⟨_,pole_moment.const_mul L,fun t h =>
+    (mul_le_mul_of_nonneg_right (hL t h) (abs_nonneg _)).trans_eq (mul_assoc _ _ _)⟩
+
 theorem row_meas {X H : ℝ → ℝ} (hx : Measurable X) (hh : Measurable H) :
     Measurable (Function.uncurry (row X H)) := by
   have hm := hx.comp (measurable_fst.add measurable_snd)
@@ -50,24 +60,24 @@ theorem response_meas {X H : ℝ → ℝ} (hx : Measurable X) (hh : Measurable H
     Measurable (response X H) :=
   (row_meas hx hh).stronglyMeasurable.integral_prod_right'.measurable
 
-theorem uniform_bound {X H : ℝ → ℝ} (x : Decay X) (hl : UniformLip X) (hi : Integrable H) :
+theorem uniform_bound {X H : ℝ → ℝ} (x : Decay X) (hl : RowControl X) (hi : Integrable H) :
     ∃ B : ℝ → ℝ, Integrable B ∧ ∀ t h, |row X H t h| ≤ B h := by
   obtain ⟨M,hM⟩ := x.bounded
-  obtain ⟨L,hL⟩ := hl
-  refine ⟨_,(hi.abs.const_mul M).add (pole_moment.const_mul L),fun t h => ?_⟩
+  obtain ⟨E,hiE,hE⟩ := hl
+  refine ⟨_,(hi.abs.const_mul M).add hiE,fun t h => ?_⟩
   refine (abs_add_le _ _).trans ?_
   simp only [abs_mul,Pi.add_apply]
   exact add_le_add (mul_le_mul_of_nonneg_right (hM _) (abs_nonneg _))
-    ((mul_le_mul_of_nonneg_right (hL t h) (abs_nonneg _)).trans_eq (mul_assoc _ _ _))
+    (hE t h)
 
-theorem row_int {X H : ℝ → ℝ} (x : Decay X) (hl : UniformLip X) (hh : Measurable H)
+theorem row_int {X H : ℝ → ℝ} (x : Decay X) (hl : RowControl X) (hh : Measurable H)
     (hi : Integrable H) (t : ℝ) : Integrable (row X H t) := by
   obtain ⟨B,hb,he⟩ := uniform_bound x hl hi
   have hm : Measurable (row X H t) :=
     (row_meas x.cont.measurable hh).comp (measurable_const.prodMk measurable_id)
   exact hb.mono' hm.aestronglyMeasurable (Eventually.of_forall fun h => he t h)
 
-theorem rows_int {X H : ℝ → ℝ} (x : Decay X) (hl : UniformLip X) (hh : Measurable H)
+theorem rows_int {X H : ℝ → ℝ} (x : Decay X) (hl : RowControl X) (hh : Measurable H)
     (hi : Integrable H) :
     Integrable (Function.uncurry fun t h => X t * row X H t h) plane := by
   obtain ⟨B,hb,he⟩ := uniform_bound x hl hi

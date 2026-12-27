@@ -14,8 +14,8 @@ namespace DeGregorio.Ray
 
 structure Decay (F : ℝ → ℝ) : Prop where
   cont : Continuous F
-  bounds : ∃ a M : ℝ, (∀ t ≤ a, |F t| ≤ M * exp ((1/2)*t)) ∧
-    (∀ t > a, |F t| ≤ M * exp ((-3/2)*t))
+  bounds : ∃ a M q : ℝ, q < 0 ∧ (∀ t ≤ a, |F t| ≤ M * exp ((1/2)*t)) ∧
+    (∀ t > a, |F t| ≤ M * exp (q*t))
 
 theorem exp_bound_integrable {F : ℝ → ℝ} (hc : Continuous F)
     {c C p q : ℝ} (hp : 0 < p) (hq : q < 0)
@@ -39,12 +39,12 @@ variable {F : ℝ → ℝ} (h : Decay F)
 include h
 
 theorem integrable : Integrable F := by
-  obtain ⟨a,M,hl,hr⟩ := h.bounds
-  exact exp_bound_integrable h.cont (by norm_num) (by norm_num) hl hr
+  obtain ⟨a,M,q,hq,hl,hr⟩ := h.bounds
+  exact exp_bound_integrable h.cont (by norm_num) hq hl hr
 
-theorem square_exp {b : ℝ} (hl : -1 < b) (hr : b < 3) :
+theorem square_exp {a M b q : ℝ} (hl : -1 < b) (hr : b + 2*q < 0)
+    (h₁ : ∀ t ≤ a, |F t| ≤ M * exp ((1/2)*t)) (h₂ : ∀ t > a, |F t| ≤ M * exp (q*t)) :
     Integrable (fun t => exp (b*t) * F t^2) := by
-  obtain ⟨a,M,h₁,h₂⟩ := h.bounds
   have hc := h.cont
   have he (t x : ℝ) (hx : |F t| ≤ M * exp (x*t)) :
       |exp (b*t) * F t^2| ≤ M^2 * exp ((b + 2*x)*t) := by
@@ -55,25 +55,28 @@ theorem square_exp {b : ℝ} (hl : -1 < b) (hr : b < 3) :
     rw [add_mul,mul_assoc (2:ℝ), exp_add,two_mul,exp_add]
     ring
   exact exp_bound_integrable (by fun_prop) (by linarith : 0 < b+2*(1/2))
-    (by linarith : b+2*(-3/2) < 0)
+    hr
     (fun t ht => he t _ (h₁ t ht)) (fun t ht => he t _ (h₂ t ht))
 
 theorem square : Integrable (fun t => F t^2) := by
-  simpa using h.square_exp (b := 0) (by norm_num) (by norm_num)
+  obtain ⟨a,M,q,hq,h₁,h₂⟩ := h.bounds
+  simpa using h.square_exp (b := 0) (by norm_num) (by linarith : 0 + 2*q < 0) h₁ h₂
 
-theorem weight : Integrable (weighted F) := by
-  simpa using! h.square_exp (b := 1) (by norm_num) (by norm_num)
+theorem weight {a M q : ℝ} (hq : q < -1/2)
+    (h₁ : ∀ t ≤ a, |F t| ≤ M * exp ((1/2)*t)) (h₂ : ∀ t > a, |F t| ≤ M * exp (q*t)) :
+    Integrable (weighted F) := by
+  simpa using! h.square_exp (b := 1) (by norm_num) (by linarith : 1 + 2*q < 0) h₁ h₂
 
 theorem bounded : ∃ K : ℝ, ∀ t, |F t| ≤ K := by
-  obtain ⟨a,M,h₁,h₂⟩ := h.bounds
+  obtain ⟨a,M,q,hq,h₁,h₂⟩ := h.bounds
   have hm : 0 ≤ M := nonneg_of_mul_nonneg_left
     ((abs_nonneg _).trans (h₁ a le_rfl)) (exp_pos _)
-  refine ⟨max (M * exp ((1/2)*a)) (M * exp ((-3/2)*a)),fun t => ?_⟩
+  refine ⟨max (M * exp ((1/2)*a)) (M * exp (q*a)),fun t => ?_⟩
   rcases le_or_gt t a with ht|ht
   · exact (h₁ t ht).trans (le_max_of_le_left
       (mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by linarith)) hm))
   exact (h₂ t ht).trans (le_max_of_le_right
-    (mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by linarith)) hm))
+    (mul_le_mul_of_nonneg_left (exp_le_exp.mpr (mul_le_mul_of_nonpos_left ht.le hq.le)) hm))
 
 end Decay
 end DeGregorio.Ray
