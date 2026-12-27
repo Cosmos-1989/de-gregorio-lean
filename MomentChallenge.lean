@@ -216,3 +216,32 @@ theorem diagonal_estimate (f : ℝ → ℝ) {P : ℝ} (hf : Continuous f)
     (∫ z, Q z ∂volume.prod volume) / 2 ≤ 151 / (100*π) * (Ray.D F).toReal := by sorry
 
 end DeGregorio.Spectral
+
+namespace DeGregorio.Scale
+
+/-- Lemma 10.1, simultaneous mixed comparison with quantitative mass and separation hypotheses. -/
+theorem mixed_all {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (x : ι → ℝ) (f g : ι → ℝ → ℝ)
+    (hx : ∀ i, x i ∈ Icc 0 (2*π)) {R B A τ a T : ℝ}
+    (ht : 0 < τ) (hu : τ ≤ 1) (ha : 0 < a) (haT : a ≤ T) :
+    let μ := (volume.restrict (Ioi (0:ℝ))).prod (volume.restrict (Ioi (0:ℝ)))
+    let d := fun i j => min |x i-x j| (2*π-|x i-x j|)
+    let h := fun i j => if x i ≤ x j then x j-x i else 2*π+x j-x i
+    let K := fun r s : ℝ => (log (1+r/s)-r/(r+s))/r^3
+    let J := fun b r s => 8/(r+s+b)^3 - 2*(99/100)*(K r (s+b) + K s (r+b))
+    let valid := fun (v : ι → ℝ → ℝ) =>
+      (∀ i, Continuous (v i) ∧ (∀ r, 0 < r → 0 ≤ v i r) ∧ (∀ r, T < r → v i r = 0) ∧
+        (∃ P : ℝ, ∀ r, 0 ≤ r → |v i r| ≤ P*r) ∧
+        ∀ r ∈ Ioc 0 T, (∫ t in (0:ℝ)..r, v i t) ≤ min (R*r^2) (B*r*√r)) ∧
+      ∀ i j, i ≠ j → (∫ p : ℝ × ℝ, v i p.1 * v j p.2 / (p.1+p.2+d i j)^3 ∂μ) ≤ A
+    let D := fun (v : ι → ℝ → ℝ) => ∑ i, (Ray.D (Ray.profile (3/2) (v i))).toReal
+    let C := ∑ i, ∑ j, if h i j < 1 then
+      ∫ p : ℝ × ℝ, f i p.1 * g j p.2 * J (h i j) p.1 p.2 ∂μ else 0
+    let N : ℝ := Fintype.card ι
+    valid f → valid g →
+    (∀ i, Ray.D (Ray.profile (3/2) (f i)) ≠ ⊤ ∧ Ray.D (Ray.profile (3/2) (g i)) ≠ ⊤) ∧
+    (∀ i j, Integrable (fun p : ℝ × ℝ => f i p.1 * g j p.2 * J (h i j) p.1 p.2) μ) ∧
+    C ≤ 151/(100*π) * (D f + D g) + 44*N*(N-1) *
+      (4/τ^2*A + 2*(4*R^2*τ*a + 3*B^2*√τ*(1+3/2*log (T/a)))) := by sorry
+
+end DeGregorio.Scale

@@ -11,7 +11,8 @@
     "DeGregorio.Mixed.absolute_cost",
     "DeGregorio.Spectral.ray_spectrum",
     "DeGregorio.Moment.strict_moment",
-    "DeGregorio.Spectral.diagonal_estimate"
+    "DeGregorio.Spectral.diagonal_estimate",
+    "DeGregorio.Scale.mixed_all"
   ],
   "permitted_axioms": [
     "propext",

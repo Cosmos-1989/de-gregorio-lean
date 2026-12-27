@@ -527,6 +527,33 @@ $$
 At $c=99/100$ [half of the diagonal pairing](DeGregorio/SpectrumStatement.lean)
 costs at most $151\mathcal D(F)/(100\pi)$.
 
+### The simultaneous estimate
+
+[MultiStatement](DeGregorio/MultiStatement.lean) proves the estimate of
+Lemma 10.1 for two finite families at the same $N$ centers, given the
+mass and separation bounds from §§8–9. Write $m_v(t)=\int_0^t v(r)\,dr$.
+For support radius $T$, assume $m_v(t)\le\min(Rt^2,Bt^{3/2})$ up to
+$T$. Let $A$ bound the same-sign inverse cube integral for each pair
+of distinct indices. Then, for $0<a\le T$ and $0<\tau\le1$,
+
+$$
+\begin{aligned}
+\mathcal C &\le \frac{151}{100\pi}D_{\rm loc}+44N(N-1)E,\\
+E&=\frac{4A}{\tau^2}+8R^2\tau a+
+6 B^2\sqrt{\tau}\left(1+\frac32\log\frac{T}{a}\right).
+\end{aligned}
+$$
+
+[TotalCharge](DeGregorio/TotalCharge.lean) accounts for every diagonal
+exactly once. [ScaleSplit](DeGregorio/ScaleSplit.lean) treats $r\le\tau(s+h)$
+and $s\le\tau(r+h)$ separately. On the first region, integration over $r$
+uses the [weighted mass bound](DeGregorio/WeightedMass.lean)
+$\int_0^t v(r)/r\,dr\le\min(2Rt,3B\sqrt{t})$.
+The [outer integral](DeGregorio/ThinEnvelope.lean) uses the first estimate
+below $a$ and the second above it. The remaining region gives the
+inverse cube term. [ComparisonScales](DeGregorio/ComparisonScales.lean)
+substitutes $\tau=X^{-1/1000}$ and $a=X^{-4}$ for a running bound $X\ge1$.
+
 ## Scalar continuation
 
 [Continuation](DeGregorio/Continuation.lean) absorbs the term with
@@ -545,7 +572,8 @@ relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
-the distortion and localization arguments, and the summation of scales.
+the distortion and localization arguments, and the geometric estimate
+for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
 
 ## Reproduce
@@ -572,7 +600,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-sixty-two deliberate `sorry` markers are confined to the statements.
+sixty-three deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -596,7 +624,7 @@ and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
 The [fourth](comparator/fisher.json) checks ten results on root slopes, Fisher information and strain.
 The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
-the signed gap, the spectral and mixed estimates.
+the signed gap, the spectral estimates and the simultaneous comparison.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

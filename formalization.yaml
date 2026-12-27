@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Sixty-two selected statements from Sections 1–7, 9–11. Uniqueness is proved.
+    Sixty-three selected statements from Sections 1–7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -57,6 +57,8 @@ status:
     We transfer the mixed density to logarithmic derivatives,
     with equality in the signed case at three quarters, and bound
     the two off-diagonal Laplace costs by a physical integral.
+    The simultaneous estimate in Lemma 10.1 is proved given the two
+    mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -116,8 +118,11 @@ fidelity:
     window, so the periodic moment needs no compact approximation.
     We work in logarithmic coordinates throughout the transfer and
     estimate the off-diagonal cost directly by an adjoint inequality.
-    Flow construction, the spectral identification of the diagonal
-    form and the summation of spatial scales remain outside this selection.
+    The half-integer sum is evaluated by cotangent partial fractions.
+    The beta integral gives the diagonal transform. We integrate the
+    two mass estimates continuously in place of dyadic summation.
+    The construction of the flow and the derivation of the hypotheses
+    on the localized profiles remain outside this selection.
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex (GPT-6)"]
@@ -480,4 +485,10 @@ alignment:
       module: "DeGregorio.SpectrumStatement"
       status: "adapted"
       note: "The real logarithmic pairing has the coefficient 151 divided by 100 pi. No positivity of the density is required."
+      comparator_config: "comparator/moment.json"
+    - source: "Lemma 10.1, simultaneous mixed comparison with quantitative mass and separation hypotheses"
+      lean: "DeGregorio.Scale.mixed_all"
+      module: "DeGregorio.MultiStatement"
+      status: "adapted"
+      note: "The two mass bounds and the inverse-cube estimate for distinct indices are inputs from Sections 8 and 9. We give the remainder for all radii and cutoff scales."
       comparator_config: "comparator/moment.json"

@@ -16,6 +16,8 @@ public import DeGregorio.MomentStatement
 public import DeGregorio.MomentExpansion
 public import DeGregorio.StrictMoment
 public import DeGregorio.SpectrumStatement
+public import DeGregorio.MultiStatement
+public import DeGregorio.ComparisonScales
 public import DeGregorio.MixedStatement
 public import DeGregorio.ArcPartition
 public import DeGregorio.OneSidedIdentity
