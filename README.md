@@ -224,6 +224,22 @@ profile already suffice. Pointwise finiteness of the profiles still
 leaves the integral in the outer variable to be justified. The source
 decomposition and the differential inequality are also outstanding.
 
+### Two logarithmic identities
+
+[DensityIdentities](DeGregorio/DensityIdentities.lean) proves absolute
+integrability on the positive quadrant and evaluates the symmetric forms
+as $-\mathcal D(F)$ and $-2\mathcal D(F)$, respectively. The exponent
+in the definition of $F$ is $m+1/2$ for $m=1,2$.
+
+In the logarithmic variable the profile satisfies $F'=X-(m+1/2)F$.
+Differentiating the [autocorrelation](DeGregorio/CorrelationODE.lean)
+twice puts just one derivative on each factor. The two
+[corrected logarithms](DeGregorio/CorrectedKernel.lean) solve the same
+first-order system with different coefficients.
+[RayCurrent](DeGregorio/RayCurrent.lean) combines these identities into
+a total derivative. Its boundary terms vanish at zero and infinity.
+This calculation works even when the original density has corners.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -271,9 +287,8 @@ relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
-the integration by parts identifying the ray form, remaining singular
-integral limits, Fisher
-and moment estimates, the integration by parts connecting the mixed kernels
+the iterated principal values and remaining singular integral limits,
+Fisher and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
 
@@ -300,7 +315,7 @@ The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean) and [RayChallenge](RayChallenge.lean)
 import only Mathlib. Their
-thirty-four deliberate `sorry` markers are confined to the statements.
+thirty-six deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -316,7 +331,7 @@ The [first configuration](comparator.json) selects sixteen estimates.
 The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
 the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities and five statements on ordered pairs.
-The [third](comparator/ray.json) checks six results on the ray energy and mass.
+The [third](comparator/ray.json) checks eight results on ray energy, mass and the two kernels.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

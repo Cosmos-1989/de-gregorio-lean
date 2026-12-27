@@ -101,3 +101,34 @@ theorem cubic_mass (M : ℝ) (hM : 0 ≤ M) :
       (1 + (∫ x in (0 : ℝ)..2*π, |v x|))^3 ≤ C * (1+(dissipation v).toReal) := by sorry
 
 end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 4, symmetric one-sided quadratic identity. -/
+theorem one_quadratic (n : ℝ → ℝ) {R M : ℝ} (hn : Continuous n)
+    (hR : 0 < R) (hz : ∀ x, R ≤ x → n x = 0) (hb : ∀ x, 0 ≤ x → |n x| ≤ M*x) :
+    let μ := (volume.restrict (Ioi (0 : ℝ))).prod (volume.restrict (Ioi (0 : ℝ)))
+    let W := fun z : ℝ × ℝ =>
+      let r := z.1
+      let s := z.2
+      n r * n s * ((r+s)/(r^2*s^2) + log (|r-s|/s)/r^3 + log (|r-s|/r)/s^3)
+    D (profile (3/2) n) ≠ ⊤ ∧ Integrable W μ ∧
+      (∫ z, W z ∂μ) = -(D (profile (3/2) n)).toReal := by sorry
+
+end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 5, symmetric ordered quadratic identity. -/
+theorem pair_quadratic (n : ℝ → ℝ) {d M : ℝ} (hn : Continuous n)
+    (hd : 0 < d) (hz : ∀ x ∈ Icc 0 d, n x = 0) (hb : ∀ x, |n x| ≤ M) :
+    let μ := (volume.restrict (Ioi (0 : ℝ))).prod (volume.restrict (Ioi (0 : ℝ)))
+    let W := fun z : ℝ × ℝ =>
+      let r := z.1
+      let s := z.2
+      n r * n s * ((1/r^4-1/s^4)/(s-r) + 1/r^4/s + 1/s^4/r -
+        2/r^5 * log (s/|r-s|) - 2/s^5 * log (r/|r-s|))
+    D (profile (5/2) n) ≠ ⊤ ∧ Integrable W μ ∧
+      (∫ z, W z ∂μ) = -2 * (D (profile (5/2) n)).toReal := by sorry
+
+end DeGregorio.Ray

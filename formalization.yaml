@@ -8,7 +8,8 @@ project:
     We prove weighted
     curvature, Schwarzian, expansion and variation estimates, reduce
     possible growth to finitely many isolated zeros, evaluate the
-    ordered finite part and moving boundary limit, compare mixed
+    ordered finite part and moving boundary limit, identify both symmetric logarithmic
+    kernels with ray energies, compare mixed
     profiles on the circle and close the final scalar inequality.
   authors: ["Zhenyu Sun"]
   license: "MIT"
@@ -28,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-four selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
+    Thirty-six selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -36,7 +37,8 @@ status:
     For Lemma 5.1 we prove the ordered finite part, its derivative and
     the full strain identity before the decomposition into sources.
     The logarithmic kernel has a rigorous diagonal subtraction, and
-    the nonnegative dissipation controls the cube of the mass.
+    two symmetric forms equal negative multiples of the ray energy.
+    The nonnegative dissipation controls the cube of the mass.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -69,6 +71,8 @@ fidelity:
     An Eulerian regularization and a uniform limit on reciprocal bands
     replace the moving-domain differentiation. Existence of both limits
     forces the total squared slope coefficient to be conserved.
+    We differentiate autocorrelations in the log displacement to identify
+    both symmetric densities, using only first derivatives of the profiles.
     Ray dissipation uses extended nonnegative integrals, so the real
     cubic mass estimate explicitly requires finite dissipation.
     Construction of a flow, transform identities
@@ -268,4 +272,16 @@ alignment:
       module: "DeGregorio.MassCoercivity"
       status: "proved"
       note: "The nonnegative dissipation is defined as an extended integral. Its finiteness is explicit when taking real values."
+      comparator_config: "comparator/ray.json"
+    - source: "Section 4, symmetric one-sided quadratic identity"
+      lean: "DeGregorio.Ray.one_quadratic"
+      module: "DeGregorio.DensityIdentities"
+      status: "adapted"
+      note: "The compact profile may have a corner at the origin. The symmetric kernel is absolutely integrable."
+      comparator_config: "comparator/ray.json"
+    - source: "Section 5, symmetric ordered quadratic identity"
+      lean: "DeGregorio.Ray.pair_quadratic"
+      module: "DeGregorio.DensityIdentities"
+      status: "adapted"
+      note: "A bounded continuous profile with a gap at the origin suffices. The double integral equals minus twice the ray energy."
       comparator_config: "comparator/ray.json"

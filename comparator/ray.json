@@ -7,7 +7,9 @@
     "DeGregorio.Ray.sobolev_control",
     "DeGregorio.Ray.one_sided_profile",
     "DeGregorio.Ray.both_profiles",
-    "DeGregorio.Ray.cubic_mass"
+    "DeGregorio.Ray.cubic_mass",
+    "DeGregorio.Ray.one_quadratic",
+    "DeGregorio.Ray.pair_quadratic"
   ],
   "permitted_axioms": [
     "propext",
