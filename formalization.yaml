@@ -26,10 +26,10 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Nineteen selected statements from Sections 1–3, 7, 9–11. Uniqueness is proved.
+    Twenty-one selected statements from Sections 1–3, 7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
-    The weighted particle estimate takes its dynamical hypotheses as input.
+    Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -53,8 +53,9 @@ fidelity:
     We work directly in reverse particle time on a compact interval.
     Derivatives are two-sided at both endpoints, appropriate for trajectories
     with smooth extensions. We use k equal to half the absolute mean and
-    bound the phase by one. The result does not construct a flow or prove
-    the hypotheses for a smooth solution of the equation. Transform identities
+    bound the phase by one. A first-contact argument propagates the
+    endpoint bounds, allowing the flat label anywhere in the closed arc.
+    The construction of the flow is still required. Transform identities
     for the dissipation, the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
 review:
@@ -161,4 +162,16 @@ alignment:
       module: "DeGregorio.TravellingWave"
       status: "adapted"
       note: "A special case of existence with arbitrary offset, phase, amplitude and positive integer frequency."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Section 3, the differential inequality and estimates on the moving arc"
+      lean: "DeGregorio.Flat.arc_estimate"
+      module: "DeGregorio.ArcEstimate"
+      status: "adapted"
+      note: "Uses the field equations and smooth particle flow. This intermediate bound assumes large strain and small vorticity on the whole arc."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Lemma 3.1, expansion at a flat label"
+      lean: "DeGregorio.Flat.flat_interval"
+      module: "DeGregorio.FlatStatement"
+      status: "proved"
+      note: "Only endpoint strain is assumed along the moving arc. The radius and bound depend on initial vorticity and strain, before selecting the time and arc."
       comparator_config: "comparator/dynamics.json"

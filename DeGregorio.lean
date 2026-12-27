@@ -1,9 +1,8 @@
 module
 public import DeGregorio.Gluing
 public import DeGregorio.TravellingWave
-public import DeGregorio.Lagrangian
-public import DeGregorio.Oscillator
-public import DeGregorio.Variation
+public import DeGregorio.ArcEstimate
+public import DeGregorio.FlatStatement
 public import DeGregorio.Multipliers
 public import DeGregorio.Kernel
 public import DeGregorio.ProfileComparison

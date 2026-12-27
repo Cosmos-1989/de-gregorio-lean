@@ -1,6 +1,8 @@
 module
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
@@ -71,3 +73,62 @@ theorem travelling_wave {n : ℕ} (hn : 0 < n) (m A θ : ℝ) :
       ∀ x, deriv (fun s => w s x) t + u t x * deriv (w t) x = deriv (u t) x * w t x := by sorry
 
 end DeGregorio
+
+namespace DeGregorio.Flat
+
+/-- Section 3, the differential inequality and estimates on the moving arc. -/
+theorem arc_estimate {a b T C M : ℝ} (hab : a < b) (hl : b - a ≤ 1) (ht : 0 ≤ T)
+    (hc : 0 ≤ C) (hm : 0 ≤ M) (w u X : ℝ → ℝ → ℝ)
+    (hw : ContDiff ℝ ∞ (Function.uncurry w)) (hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (hx : ContDiff ℝ ∞ (Function.uncurry X))
+    (pw : ∀ t, Function.Periodic (w t) (2 * π)) (pu : ∀ t, Function.Periodic (u t) (2 * π))
+    (h₀ : ∀ x, X 0 x = x)
+    (he : ∀ t ∈ Icc 0 T, ∀ y, deriv (fun s => w s y) t + u t y * deriv (w t) y =
+      deriv (u t) y * w t y)
+    (hf : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x))
+    (hh : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+        (fun y => ((deriv (u s) y : ℝ) : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun y => (w s y : ℂ)) n) :
+    let m := 1 / (2 * π) * ∫ x in (0 : ℝ)..(2 * π), w 0 x
+    let q := fun s => deriv (u s)
+    let J := fun s => deriv (X s)
+    T ≤ 1 / (100 * (1 + m ^ 2)) →
+    (∀ x ∈ Icc a b, 6 * deriv (deriv (q 0)) x ^ 2 ≤ C ∧
+      deriv (w 0) x ^ 2 / 2 - w 0 x * deriv (deriv (w 0)) x ≤ 1 / 100 ∧
+      |w 0 x| ≤ M * (b - a) ^ 300) →
+    (∀ s ∈ Icc 0 T, ∀ x ∈ Icc a b, 10 * (1 + |m|) ≤ q s (X s x) ∧ |w s (X s x)| ≤ 1) →
+    let R := 4 * (1 + C) * (2 * π)
+    (∀ x ∈ Icc a b, deriv (deriv (fun y => log (J T y))) x ≤
+        C + 93 / 100 * deriv (fun y => log (J T y)) x ^ 2 ∧
+      (b - a) ^ 50 * J T x ≤ R ^ 50 ∧ |w T (X T x)| ≤ M * R ^ 50 * (b - a) ^ 250) ∧
+    (b - a) ^ 99 * (∫ x in a..b, |deriv (J T) x|) ≤ 4 * (1 + 2 * C) * R ^ 99 := by sorry
+
+end DeGregorio.Flat
+
+namespace DeGregorio.Flat
+
+/-- Lemma 3.1, expansion at a flat label. -/
+theorem flat_interval (f q₀ : ℝ → ℝ) :
+    let m := 1 / (2 * π) * ∫ x in (0 : ℝ)..(2 * π), f x
+    let k := 10 * (1 + |m|)
+    ∃ L ∈ Ioc (0 : ℝ) 1, ∃ B > 0,
+    ∀ (w u X : ℝ → ℝ → ℝ) (T a b z : ℝ),
+      ContDiff ℝ ∞ (Function.uncurry w) → ContDiff ℝ ∞ (Function.uncurry u) →
+      ContDiff ℝ ∞ (Function.uncurry X) →
+      (∀ t, Function.Periodic (w t) (2 * π)) → (∀ t, Function.Periodic (u t) (2 * π)) →
+      w 0 = f → deriv (u 0) = q₀ → (∀ x, X 0 x = x) →
+      0 ≤ T → T ≤ 1 / (100 * (1 + m ^ 2)) →
+      (∀ t ∈ Icc 0 T, ∀ y, deriv (fun s => w s y) t + u t y * deriv (w t) y =
+        deriv (u t) y * w t y) →
+      (∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x)) →
+      (∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+          (fun y => ((deriv (u s) y : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun y => (w s y : ℂ)) n) →
+      a < b → b - a ≤ L → z ∈ Icc a b → (∀ n : ℕ, iteratedDeriv n f z = 0) →
+      (∀ t ∈ Icc 0 T, 2 * k ≤ deriv (u t) (X t a) ∧ 2 * k ≤ deriv (u t) (X t b)) →
+      ∀ t ∈ Icc 0 T, ∀ x ∈ Icc a b, k ≤ deriv (u t) (X t x) ∧
+        (b-a)^50 * deriv (X t) x ≤ B ∧ |w t (X t x)| ≤ B * (b-a)^250 := by sorry
+
+end DeGregorio.Flat

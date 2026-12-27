@@ -4,7 +4,9 @@
   "theorem_names": [
     "DeGregorio.uniqueness",
     "DeGregorio.Pressure.strain_evolution",
-    "DeGregorio.travelling_wave"
+    "DeGregorio.travelling_wave",
+    "DeGregorio.Flat.arc_estimate",
+    "DeGregorio.Flat.flat_interval"
   ],
   "permitted_axioms": [
     "propext",

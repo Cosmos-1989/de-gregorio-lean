@@ -111,6 +111,36 @@ interval toward a test point and proves the exponent 50.
 [Variation](DeGregorio/Variation.lean) splits the interval at a minimizer
 of the convex function and proves (3.4) with exponent 99.
 
+### Propagation from the endpoints
+
+[Lemma 3.1](DeGregorio/FlatStatement.lean) is proved for a smooth flow on
+a regular time interval. Fix its initial vorticity and strain. The radius
+and constant can be chosen simultaneously for all flat labels, all
+short arcs containing one of them, and all times up to the stated horizon.
+If the strain at both endpoints stays above $2K$, the strain throughout
+the arc stays above $K$ and
+$$
+\ell^{50} J \le B,\qquad |w(t,X(t,\alpha))|\le B\ell^{250}.
+$$
+
+* [LabelJets](DeGregorio/LabelJets.lean), [JetRates](DeGregorio/JetRates.lean)
+  and [ParticleForcing](DeGregorio/ParticleForcing.lean) derive the
+  forced oscillator from spatial derivatives at fixed physical time.
+  [ReverseClock](DeGregorio/ReverseClock.lean) constructs a differentiable
+  inverse clock including the endpoints. [PhysicalSchwarz](DeGregorio/PhysicalSchwarz.lean)
+  applies the weighted comparison. The length bound follows from
+  [uniqueness of trajectories and the winding of the lift](DeGregorio/Lift.lean).
+* [GradientBarrier](DeGregorio/GradientBarrier.lean) retains the negative
+  energy term. [Correction](DeGregorio/Correction.lean) differentiates
+  the squared error multiplied by $1-t$ to control both its components.
+  [ThetaCost](DeGregorio/ThetaCost.lean) bounds the integrated physical
+  error by a constant times $\ell^{451}$.
+* [HeightBarrier](DeGregorio/HeightBarrier.lean) chooses the endpoint for
+  comparison from the sign of the corrected slope.
+  [FlatData](DeGregorio/FlatData.lean) iterates the mean value theorem to
+  order 300, and [EndpointPropagation](DeGregorio/EndpointPropagation.lean)
+  rules out first contact with either bootstrap threshold.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -151,14 +181,13 @@ finite endpoint. Deriving (11.1) from the PDE remains a separate step.
 
 ## Scope
 
-The hypotheses in [Challenge.lean](Challenge.lean) specify the particle
-equations and pointwise curvature bound explicitly. The solution has to be
-smooth enough for two-sided derivatives at both endpoints. The translation
-from a smooth periodic flow to these data remains to be proved. See the
-[statement map](formalization.yaml) for the exact scope of each result.
+The [statement map](formalization.yaml) distinguishes the intermediate
+estimates from their applications to the periodic equation. For the flow
+estimates the fields are smooth extensions and the Hilbert and flow
+relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed for the paper includes the local theory and continuation
-criterion, the rest of the flat-label argument,
+Work still needed includes construction of a smooth flow, local existence
+and the continuation criterion, the pressure trace bound,
 the reduction to a finite exceptional set, singular integral limits, Fisher
 and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
@@ -178,13 +207,16 @@ The command retrieves the required Mathlib cache, builds the entry points,
 definitions, replays proof modules with leanchecker and
 checks the project declarations, including private helpers. Only
 `propext`, `Classical.choice` and `Quot.sound` are allowed.
-Omit `--cache` on subsequent runs.
+Omit `--cache` on subsequent runs. For a faster local audit, add
+`--shared`. This [variant](scripts/shared-replay.sh) loads the union of
+external imports once and replays the project modules in dependency
+order with the Lean kernel. CI runs leanchecker separately on each file.
 
 The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean) and
 [DynamicsChallenge](DynamicsChallenge.lean) import only Mathlib. Their
-nineteen deliberate `sorry` markers are confined to the statements. The proof library has none and imports no
-Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
+twenty-one deliberate `sorry` markers are confined to the statements.
+The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
 ```sh
@@ -194,8 +226,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
-The [second](comparator/dynamics.json) selects uniqueness, strain evolution
-and the travelling wave.
+The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
+the travelling wave and two results on expansion near flat labels.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

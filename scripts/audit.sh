@@ -1,17 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ ${1:-} == --cache ]]; then ./scripts/cache.sh; fi
+shared=false
+for arg in "$@"; do
+  case "$arg" in
+    --cache) ./scripts/cache.sh ;;
+    --shared) shared=true ;;
+    *) echo "Usage: $0 [--cache] [--shared]" >&2; exit 2 ;;
+  esac
+done
 python3 scripts/check-layout.py
 lake build
 ./scripts/interface.sh
-# Each replay loads its transitive Mathlib imports. Keep at most one live.
-lake env bash -euc '
-  for src in DeGregorio/*.lean Solution.lean; do
-    mod=${src%.lean}
-    leanchecker --verbose "${mod//\//.}"
-  done
-'
+if "$shared"; then
+  ./scripts/shared-replay.sh
+else
+  # Each replay loads its transitive Mathlib imports. Keep at most one live.
+  lake env bash -euc '
+    for src in DeGregorio/*.lean Solution.lean; do
+      mod=${src%.lean}
+      leanchecker --verbose "${mod//\//.}"
+    done
+  '
+fi
 lake env lean --stdin <<'LEAN'
 import Lean
 import Solution
