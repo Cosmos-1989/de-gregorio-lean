@@ -30,9 +30,6 @@ theorem slope_log {d B s : ℝ} (hd : 0 < d) (h : d ≤ 2*π)
   rw [entropy,mul_left_comm, mul_add (logCost B),mul_one]
   exact mul_le_mul_of_nonneg_left (hh.trans (add_le_add_right hv _)) hs
 
-def information (f : ℝ → ℝ) (c : ℝ) :=
-  ∑' z : Arcs f c, part f z.val.1 z.val.2
-
 end Fisher
 open Fisher
 

@@ -51,23 +51,32 @@ theorem pair_periodic (x : ℝ) : Function.Periodic (accumulated f x) (2*π) := 
     ((h.pair_cont x).intervalIntegrable 0 b) ((h.pair_cont x).intervalIntegrable b _),he,
     add_zero]
 
-theorem accumulated_bound (x b : ℝ) : |accumulated f x b| ≤ 2*P*(2*π) := by
+theorem accumulated_of_bound {W : ℝ} (hw : ∀ u, |f u| ≤ W) (x b : ℝ) :
+    |accumulated f x b| ≤ 2*W*(2*π) := by
   obtain ⟨n,hn,_⟩ := existsUnique_sub_zsmul_mem_Ico two_pi_pos b 0
   rw [zero_add] at hn
   rw [← (h.pair_periodic x).sub_zsmul_eq n,accumulated,← norm_eq_abs]
-  have hl : 0 ≤ 2*P := mul_nonneg two_pos.le h.nonneg
-  refine (intervalIntegral.norm_integral_le_of_norm_le_const (C := 2*P)
+  have hl : 0 ≤ 2*W := mul_nonneg two_pos.le ((abs_nonneg _).trans (hw x))
+  refine (intervalIntegral.norm_integral_le_of_norm_le_const (C := 2*W)
     (fun t _ => ?_)).trans (mul_le_mul_of_nonneg_left ?_ hl)
   · rw [norm_eq_abs,diffPair,two_mul]
-    exact (abs_sub _ _).trans (add_le_add (h.bound _) (h.bound _))
+    exact (abs_sub _ _).trans (add_le_add (hw _) (hw _))
   rw [sub_zero,abs_of_nonneg hn.1]
   exact hn.2.le
 
-theorem band_tail (x : ℝ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
-    |band f b x - band f a x| ≤ tailCost P / a := by
+theorem accumulated_bound (x b : ℝ) : |accumulated f x b| ≤ 2*P*(2*π) :=
+  h.accumulated_of_bound h.bound x b
+
+theorem band_of_bound {W : ℝ} (hw : ∀ u, |f u| ≤ W) (x : ℝ) {a b : ℝ}
+    (ha : 0 < a) (hab : a ≤ b) :
+    |band f b x - band f a x| ≤ tailCost W / a := by
   rw [band,band,← intervalIntegral.integral_add_adjacent_intervals
     (h.regular.delta_int x 0 a) (h.regular.delta_int x a b),add_sub_cancel_left]
-  exact primitive_tail (h.pair_cont x) (h.pair_deriv x) (h.accumulated_bound x) ha hab
+  exact primitive_tail (h.pair_cont x) (h.pair_deriv x) (h.accumulated_of_bound hw x) ha hab
+
+theorem band_tail (x : ℝ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+    |band f b x - band f a x| ≤ tailCost P / a :=
+  h.band_of_bound h.bound x ha hab
 
 theorem transform_limit (x : ℝ) :
     Tendsto (fun b => band f b x) atTop (𝓝 (transform f x)) := by
@@ -81,11 +90,15 @@ theorem transform_limit (x : ℝ) :
     (ht.eventually (gt_mem_nhds hε))).exists
   exact ⟨a,fun b hb => by rw [Real.dist_eq]; exact (h.band_tail x ha hb).trans_lt hh⟩
 
-theorem approximation (x : ℝ) {a : ℝ} (ha : 0 < a) :
-    |transform f x - band f a x| ≤ tailCost P / a := by
+theorem approx_of_bound {W : ℝ} (hw : ∀ u, |f u| ≤ W) (x : ℝ) {a : ℝ} (ha : 0 < a) :
+    |transform f x - band f a x| ≤ tailCost W / a := by
   refine le_of_tendsto (((h.transform_limit x).sub_const (band f a x)).abs) ?_
   filter_upwards [eventually_ge_atTop a] with b hb
-  exact h.band_tail x ha hb
+  exact h.band_of_bound hw x ha hb
+
+theorem approximation (x : ℝ) {a : ℝ} (ha : 0 < a) :
+    |transform f x - band f a x| ≤ tailCost P / a :=
+  h.approx_of_bound h.bound x ha
 
 end Flux.Test
 end DeGregorio

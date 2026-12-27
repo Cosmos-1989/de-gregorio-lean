@@ -223,6 +223,27 @@ splits the integral of any integrable function vanishing on the zero
 set into a sum over the arcs when the period starts at a zero.
 The zero set may have positive measure.
 
+[BudgetEstimate](DeGregorio/BudgetEstimate.lean) proves both groups of
+estimates in Lemma 6.1 when there is a root. Cap the density at $4B$ and
+the two poles at $8B$. Integrating a capped pole costs its finite part
+plus $s(1-\log s+\log(8B))$. If the density exceeds its cap, a descent
+step reaches a root with slope at least half the current absolute
+derivative. This proves the [gradient bounds](DeGregorio/CappedGradient.lean).
+Take $B=1+3\|w\|_{H^3}$ with just orders zero and three in the norm,
+and choose the logarithmic coefficient from the endpoint entropy and
+a bound for root slopes. The [resulting level](DeGregorio/FisherLevel.lean)
+controls linear growth and the local energy around any zero.
+
+For the strain we start from its Fourier multiplier identity.
+[InnerBand](DeGregorio/InnerBand.lean) bounds symmetric differences by
+the local energy. At distance $r$ from a zero, the difference of the
+outer integrands is bounded, up to a fixed multiple, by
+$rY/((r+t)(1+t))$, where $t$ is distance from the rightmost center.
+[OuterModulus](DeGregorio/OuterModulus.lean) integrates this majorant
+on a common window. This gives the logarithmic modulus at the zero.
+A [separate split](DeGregorio/LogarithmicStrain.lean) at radius $R^{-2}$
+gives the global strain estimate.
+
 ## Quadratic forms on a ray
 
 [RayForms](DeGregorio/RayForms.lean) defines the logarithmic energy
@@ -387,7 +408,7 @@ relations hold near the endpoints. This permits two-sided derivatives.
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
 remaining singular integral limits,
-the remaining Fisher and moment estimates, the integration by parts connecting the mixed kernels
+the evolution of Fisher information and the moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
 
@@ -415,7 +436,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean)
 and [FisherChallenge](FisherChallenge.lean)
 import only Mathlib. Their
-forty-six deliberate `sorry` markers are confined to the statements.
+forty-eight deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -435,7 +456,7 @@ the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
-The [fourth](comparator/fisher.json) checks four results on root slopes and the Fisher finite part.
+The [fourth](comparator/fisher.json) checks six results on root slopes, Fisher information and strain.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

@@ -1,4 +1,5 @@
 module
+public import DeGregorio.FisherForms
 public import DeGregorio.LobeEstimates
 public import DeGregorio.EndpointSigns
 
@@ -15,11 +16,6 @@ noncomputable section
 open Real Set
 namespace DeGregorio
 namespace Fisher
-
-def density (f : ℝ → ℝ) (x : ℝ) := (deriv f x)^2 / |f x|
-
-def remainder (f : ℝ → ℝ) (l r x : ℝ) :=
-  density f x - |deriv f l|/(x-l) - |deriv f r|/(r-x)
 
 theorem density_nonneg (f : ℝ → ℝ) (x : ℝ) : 0 ≤ density f x :=
   div_nonneg (sq_nonneg _) (abs_nonneg _)

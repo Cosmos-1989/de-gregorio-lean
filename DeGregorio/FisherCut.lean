@@ -19,9 +19,6 @@ namespace Fisher
 def cut (f : ℝ → ℝ) (l r x y : ℝ) :=
   (∫ t in x..y, density f t) + |deriv f l| * log (x-l) + |deriv f r| * log (r-y)
 
-def part (f : ℝ → ℝ) (l r : ℝ) :=
-  (∫ t in l..r, remainder f l r t) + (|deriv f l|+|deriv f r|)*log (r-l)
-
 theorem pole_left {l x y : ℝ} (hx : l < x) (hy : l < y) (s : ℝ) :
     IntervalIntegrable (fun t => s/(t-l)) volume x y ∧
     (∫ t in x..y, s/(t-l)) = s * (log (y-l)-log (x-l)) := by

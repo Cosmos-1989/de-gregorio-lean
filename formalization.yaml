@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Forty-six selected statements from Sections 1–7, 9–11. Uniqueness is proved.
+    Forty-eight selected statements from Sections 1–7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -38,6 +38,8 @@ status:
     the full differential inequality with independent source. The two
     directional contributions to the dissipation are separately finite.
     The Fisher finite parts form an absolutely summable family.
+    We give explicit coefficients and constants in the norm and modulus
+    estimates of Lemma 6.1, for any cut at a root.
     The logarithmic kernel has a rigorous diagonal subtraction, and
     both the symmetric forms and iterated principal values are
     identified with multiples of the ray energy. We recover the
@@ -90,6 +92,9 @@ fidelity:
     We bound the difference of the Fisher density and its two
     endpoint poles on the whole sign arc by four times the Lipschitz
     constant of the derivative. The arc lengths have finite sum.
+    A cap on the density replaces the deletion of separate strips.
+    A single integrable estimate for two displaced truncated poles
+    yields the logarithmic modulus without an outer cutoff error.
     Construction of a flow,
     the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
@@ -359,4 +364,16 @@ alignment:
       module: "DeGregorio.FisherStatement"
       status: "adapted"
       note: "Left endpoints lie in a half-open period. The deleted integral has the prescribed symmetric counterterm."
+      comparator_config: "comparator/fisher.json"
+    - source: "Lemma 6.1, norms and growth from any root"
+      lean: "DeGregorio.Fisher.fisher_budget"
+      module: "DeGregorio.BudgetEstimate"
+      status: "adapted"
+      note: "The Sobolev term uses orders zero and three. The estimates include local energy on every interval of length at most a period that contains a root."
+      comparator_config: "comparator/fisher.json"
+    - source: "Lemma 6.1, global strain bound and logarithmic modulus at zeros"
+      lean: "DeGregorio.Fisher.strain_budget"
+      module: "DeGregorio.BudgetEstimate"
+      status: "adapted"
+      note: "The relation between the fields is the Fourier multiplier identity including the zero mode. All constants are explicit."
       comparator_config: "comparator/fisher.json"

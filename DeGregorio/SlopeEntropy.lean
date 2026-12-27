@@ -1,4 +1,5 @@
 module
+public import DeGregorio.FisherForms
 public import DeGregorio.SquareRootCharge
 
 /-!
@@ -16,8 +17,6 @@ namespace DeGregorio.Fisher
 
 def weight (f : ℝ → ℝ) (S : Set ℝ) (x : ℝ) :=
   if x ∈ S ∧ f x = 0 then |deriv f x| else 0
-
-def entropy (s : ℝ) := s * (1 + |log s|)
 
 theorem weight_nonneg (f : ℝ → ℝ) (S : Set ℝ) (x : ℝ) : 0 ≤ weight f S x := by
   unfold weight

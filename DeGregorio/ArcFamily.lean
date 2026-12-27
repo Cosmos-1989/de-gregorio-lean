@@ -16,9 +16,6 @@ noncomputable section
 open Real Set MeasureTheory
 namespace DeGregorio.Fisher
 
-abbrev Arcs (f : ℝ → ℝ) (c : ℝ) :=
-  {z : ℝ × ℝ // SignArc f z.1 z.2 ∧ z.1 ∈ Ico c (c+2*π)}
-
 variable {f : ℝ → ℝ} {c : ℝ}
 
 theorem left_inj : Function.Injective (fun z : Arcs f c => z.val.1) := by

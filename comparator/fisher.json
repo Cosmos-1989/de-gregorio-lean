@@ -5,7 +5,9 @@
     "DeGregorio.Fisher.divided_difference",
     "DeGregorio.Fisher.slope_sums",
     "DeGregorio.Fisher.two_poles",
-    "DeGregorio.Fisher.family_finite"
+    "DeGregorio.Fisher.family_finite",
+    "DeGregorio.Fisher.fisher_budget",
+    "DeGregorio.Fisher.strain_budget"
   ],
   "permitted_axioms": [
     "propext",
