@@ -29,13 +29,14 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Forty selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
+    Forty-two selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
     Lemma 4.1 is proved up to an open terminal time.
     For Lemma 5.1 we prove the ordered finite part, its derivative and
-    the full strain identity before the decomposition into sources.
+    the full differential inequality with independent source. The two
+    directional contributions to the dissipation are separately finite.
     The logarithmic kernel has a rigorous diagonal subtraction, and
     both the symmetric forms and iterated principal values are
     identified with multiples of the ray energy. We recover the
@@ -81,9 +82,11 @@ fidelity:
     costs at most four times the relative cutoff.
     The periodic Hilbert formula follows by computing the finite-band
     multiplier and evaluating the sine integral via a Laplace parameter.
-    Ray dissipation uses extended nonnegative integrals, so the real
-    cubic mass estimate explicitly requires finite dissipation.
-    Construction of a flow, the ordered source decomposition,
+    The unfavorable part of the pole is bounded before taking limits.
+    Integration of the full bracket controls the outer variable with no
+    common gap. The mass estimate accepts continuous data with finite
+    dissipation. We prove finiteness for smooth periodic data.
+    Construction of a flow,
     the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
 review:
@@ -317,3 +320,15 @@ alignment:
       status: "adapted"
       note: "The full Fourier multiplier including its zero mode is equivalent to a symmetric integral limit, with a uniform tail estimate and a half-Hölder bound."
       comparator_config: "comparator/dynamics.json"
+    - source: "Lemma 5.1, the sign and finiteness of the interior term"
+      lean: "DeGregorio.Flux.interior_dissipation"
+      module: "DeGregorio.OrderedEstimate"
+      status: "adapted"
+      note: "The strain is specified by every Fourier coefficient. Both contributions to the ordered dissipation are finite with no assumption on the zero set."
+      comparator_config: "comparator/ray.json"
+    - source: "Lemma 5.1, differential inequality including the independent source"
+      lean: "DeGregorio.Flux.ordered_dissipation"
+      module: "DeGregorio.OrderedEstimate"
+      status: "adapted"
+      note: "The transported scalar may differ from the source of the velocity. Only the interior strain is split. The error density is absolutely integrable."
+      comparator_config: "comparator/ray.json"

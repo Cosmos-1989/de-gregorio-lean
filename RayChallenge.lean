@@ -2,6 +2,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 /-!
 # Nonnegative quadratic forms in logarithmic coordinates
@@ -13,7 +15,7 @@ has been proved. A zero outer weight contributes zero even then.
 @[expose] public section
 noncomputable section
 open Real Set MeasureTheory Filter Topology
-open scoped ENNReal
+open scoped ENNReal ContDiff
 namespace DeGregorio.Ray
 
 def k (h : ℝ) := cosh (h/2) / (4 * sinh (h/2)^2)
@@ -187,3 +189,54 @@ theorem one_sided_identity (n : ℝ → ℝ) {R L : ℝ} (hn : Continuous n)
       2 * π * (∫ x in Ioi (0:ℝ), W g x) = -(D (profile (3/2) n)).toReal := by sorry
 
 end DeGregorio.Ray
+
+namespace DeGregorio.Flux
+
+/-- Lemma 5.1, the sign and finiteness of the interior term. -/
+theorem interior_dissipation (f Q : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (hp : Function.Periodic f (2*π)) (hc : Continuous Q) (hq : Function.Periodic Q (2*π))
+    (hh : ∀ k : ℤ, AddCircle.fourierCoeffOn two_pi_pos (fun x => (Q x : ℂ)) k =
+      (if 0 < k then -Complex.I else if k < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (f x : ℂ)) k) :
+    let W := fun x r : ℝ =>
+      (Q x + Q (x+r) - 2/r * (∫ b in x..x+r, Q b)) *
+        (max (f x) 0 * max (-f (x+r)) 0) / r^4
+    Ray.dissipation f ≠ ⊤ ∧
+    Integrable (Function.uncurry W)
+      ((volume.restrict (Ioc (0:ℝ) (2*π))).prod (volume.restrict (Ioi 0))) ∧
+    (∫ x in (0:ℝ)..2*π, ∫ r in Ioi (0:ℝ), W x r) + π⁻¹ * (Ray.dissipation f).toReal ≤ 0 := by sorry
+
+end DeGregorio.Flux
+
+namespace DeGregorio.Flux
+
+/-- Lemma 5.1, differential inequality including the independent source. -/
+theorem ordered_dissipation (v u w : ℝ → ℝ → ℝ) {s t : ℝ} (hst : s ≤ t)
+    (hv : ContDiff ℝ ∞ (Function.uncurry v)) (hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (pv : ∀ τ, Function.Periodic (v τ) (2*π)) (pu : ∀ τ, Function.Periodic (u τ) (2*π))
+    (hd : ∀ τ ∈ Icc s t, ∀ x, deriv (fun z => v z x) τ + u τ x * deriv (v τ) x =
+      deriv (u τ) x * v τ x) (hw : ∀ τ ∈ Ioo s t, Continuous (w τ))
+    (hq : ∀ τ ∈ Ioo s t, ∀ k : ℤ,
+      AddCircle.fourierCoeffOn two_pi_pos (fun x => (↑(deriv (u τ) x) : ℂ)) k =
+      (if 0 < k then -Complex.I else if k < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w τ x : ℂ)) k) :
+    let γ := fun τ a : ℝ => if a ∈ Ico 0 (2*π) ∧ v τ a = 0 then max (-deriv (v τ) a) 0 else 0
+    let W := fun τ (Q : ℝ → ℝ) (x r : ℝ) =>
+      (Q x + Q (x+r) - 2/r * (∫ b in x..x+r, Q b)) *
+        (max (v τ x) 0 * max (-v τ (x+r)) 0) / r^4
+    ∃ E : ℝ → ℝ, (∀ τ ∈ Icc s t, Summable (fun a => γ τ a ^ 2) ∧
+      Tendsto (fun η => (∫ x in (0:ℝ)..2*π, max (v τ x) 0 *
+        ∫ r in Ioi η, max (-v τ (x+r)) 0 / r^4) -
+        ((∑' a, γ τ a ^ 2)/6) * log (1/η)) (𝓝[>] 0) (𝓝 (E τ))) ∧
+      ∀ τ ∈ Ioo s t, ∃ Q : ℝ → ℝ, Continuous Q ∧ Function.Periodic Q (2*π) ∧
+        (∀ k : ℤ, AddCircle.fourierCoeffOn two_pi_pos (fun x => (Q x : ℂ)) k =
+          (if 0 < k then -Complex.I else if k < 0 then Complex.I else 0) *
+            AddCircle.fourierCoeffOn two_pi_pos (fun x => (↑(w τ x-v τ x) : ℂ)) k) ∧
+        Integrable (Function.uncurry (W τ Q))
+          ((volume.restrict (Ioc (0:ℝ) (2*π))).prod (volume.restrict (Ioi 0))) ∧
+        Summable (fun a => deriv (u τ) a * γ τ a ^ 2) ∧ Ray.dissipation (v τ) ≠ ⊤ ∧
+        DifferentiableAt ℝ E τ ∧ deriv E τ + 2/π * (Ray.dissipation (v τ)).toReal ≤
+          (∑' a, deriv (u τ) a * γ τ a ^ 2)/6 +
+          2 * (∫ x in (0:ℝ)..2*π, ∫ r in Ioi (0:ℝ), W τ Q x r) := by sorry
+
+end DeGregorio.Flux

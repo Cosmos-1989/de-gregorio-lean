@@ -220,9 +220,7 @@ weight is positive.
 [MassCoercivity](DeGregorio/MassCoercivity.lean) proves the cubic
 mass estimate in Lemma 5.1 for a continuous periodic scalar with bounded
 mean and finite dissipation. Two disjoint windows in the incoming
-profile already suffice. Pointwise finiteness of the profiles still
-leaves the integral in the outer variable to be justified. The source
-decomposition and the differential inequality are also outstanding.
+profile already suffice. The proof of finiteness for smooth data is below.
 
 ### Two logarithmic identities
 
@@ -295,6 +293,29 @@ before taking the limit. Its normalization comes from
 [Dirichlet's integral](DeGregorio/SineLimit.lean), proved by introducing
 a Laplace parameter on finite intervals.
 
+### The ordered differential inequality
+
+[OrderedEstimate](DeGregorio/OrderedEstimate.lean) proves the
+differential inequality in Lemma 5.1, including the case where the
+transported scalar $v$ differs from the source $w$ of the velocity.
+The boundary term uses the full strain. The error in the interior
+uses $H(w-v)$ with the same Fourier normalization.
+
+For fixed $y$ with $v(y)<0$, write $s=y-z$ for the source coordinate.
+A [finite-cutoff sign estimate](DeGregorio/BracketSign.lean) removes
+both the exterior $s<0$ and the deleted strip around $s=r$.
+[SourceComparison](DeGregorio/SourceComparison.lean) first enlarges
+the source interval, then shrinks the pole deletion. The pairing in
+$r$ gives a negative energy for this fixed $y$.
+
+[EndpointShift](DeGregorio/EndpointShift.lean) proves integrability
+after the change from the left to the right endpoint.
+[IntegratedCost](DeGregorio/IntegratedCost.lean) bounds the integral
+of the energy in $y$ by that of the full bracket. The gap around
+each $y$ may shrink arbitrarily. Reflection gives the second direction.
+Both nonnegative integrals are finite before their sum enters the
+real-valued inequality with coefficient $2/\pi$.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -342,7 +363,7 @@ relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
-the ordered source decomposition and remaining singular integral limits,
+remaining singular integral limits,
 Fisher and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
@@ -370,7 +391,7 @@ The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean) and [RayChallenge](RayChallenge.lean)
 import only Mathlib. Their
-forty deliberate `sorry` markers are confined to the statements.
+forty-two deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -387,7 +408,7 @@ The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
 the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
-The [third](comparator/ray.json) checks eleven results on ray energy, mass and the two kernels.
+The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
