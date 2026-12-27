@@ -257,6 +257,25 @@ subtraction. [Reflection](DeGregorio/RowPairing.lean) then recovers
 the symmetric form. For the ordered pair the gap may depend on the
 outer point $y$. This proof concerns fixed $y$.
 
+### The one-sided strain identity
+
+For a compact Lipschitz source $n$ extended by zero on the negative
+ray, [OneSidedIdentity](DeGregorio/OneSidedIdentity.lean) constructs
+the continuous principal value $g=H_{\mathbb R}(-n)$ and proves
+
+$$
+2\pi\int_0^\infty \frac{n(x)}{x^2}
+\left(g(x)-\frac{1}{x}\int_0^x g(b)\,db\right)\,dx
+= -\mathcal D(F).
+$$
+
+At finite cutoff the primitive of the truncated reciprocal is the
+logarithm held constant on the deleted interval.
+[CompactPotential](DeGregorio/CompactPotential.lean) justifies the
+limit in the primitive by two separate estimates. The error in
+the transform is bounded by twice the Lipschitz constant times the
+cutoff, and the logarithmic potentials converge by domination.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -332,7 +351,7 @@ The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean) and [RayChallenge](RayChallenge.lean)
 import only Mathlib. Their
-thirty-eight deliberate `sorry` markers are confined to the statements.
+thirty-nine deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -348,7 +367,7 @@ The [first configuration](comparator.json) selects sixteen estimates.
 The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
 the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities and five statements on ordered pairs.
-The [third](comparator/ray.json) checks ten results on ray energy, mass and the two kernels.
+The [third](comparator/ray.json) checks eleven results on ray energy, mass and the two kernels.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

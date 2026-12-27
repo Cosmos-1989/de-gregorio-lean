@@ -168,3 +168,22 @@ theorem pair_pv (n : ℝ → ℝ) {d M L : ℝ} (hn : Continuous n)
       2 * (∫ r in Ioi (0:ℝ), n r * g r) = -2 * (D (profile (5/2) n)).toReal := by sorry
 
 end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 4, one-sided Hilbert identity. -/
+theorem one_sided_identity (n : ℝ → ℝ) {R L : ℝ} (hn : Continuous n)
+    (hR : 0 < R) (h₀ : ∀ x : ℝ, x ≤ 0 → n x = 0) (hz : ∀ x : ℝ, R ≤ x → n x = 0)
+    (hL : 0 ≤ L) (hl : ∀ x y : ℝ, |n x - n y| ≤ L * |x-y|) :
+    let U := fun x a : ℝ => Ioi 0 ∩ {s : ℝ | a < |s-x|}
+    let W := fun (g : ℝ → ℝ) (x : ℝ) =>
+      n x / x^2 * (g x - (∫ b in (0:ℝ)..x, g b) / x)
+    D (profile (3/2) n) ≠ ⊤ ∧
+    ∃ g : ℝ → ℝ, Continuous g ∧
+      (∀ x : ℝ,
+        (∀ᶠ a in 𝓝[>] (0:ℝ), IntegrableOn (fun s => -n s / (π*(x-s))) (U x a)) ∧
+        Tendsto (fun a => ∫ s in U x a, -n s / (π*(x-s))) (𝓝[>] 0) (𝓝 (g x))) ∧
+      IntegrableOn (W g) (Ioi 0) ∧
+      2 * π * (∫ x in Ioi (0:ℝ), W g x) = -(D (profile (3/2) n)).toReal := by sorry
+
+end DeGregorio.Ray

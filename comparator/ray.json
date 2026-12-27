@@ -11,7 +11,8 @@
     "DeGregorio.Ray.one_quadratic",
     "DeGregorio.Ray.pair_quadratic",
     "DeGregorio.Ray.one_pv",
-    "DeGregorio.Ray.pair_pv"
+    "DeGregorio.Ray.pair_pv",
+    "DeGregorio.Ray.one_sided_identity"
   ],
   "permitted_axioms": [
     "propext",

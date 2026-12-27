@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-eight selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
+    Thirty-nine selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -38,7 +38,8 @@ status:
     the full strain identity before the decomposition into sources.
     The logarithmic kernel has a rigorous diagonal subtraction, and
     both the symmetric forms and iterated principal values are
-    identified with multiples of the ray energy.
+    identified with multiples of the ray energy. We recover the
+    one-sided identity with the actual Hilbert transform on the line.
     The nonnegative dissipation controls the cube of the mass.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
@@ -300,4 +301,10 @@ alignment:
       module: "DeGregorio.IteratedPV"
       status: "adapted"
       note: "For a bounded Lipschitz function with a gap the physical principal value exists in every row. Its pairing with the density gives minus the energy."
+      comparator_config: "comparator/ray.json"
+    - source: "Section 4, one-sided Hilbert identity"
+      lean: "DeGregorio.Ray.one_sided_identity"
+      module: "DeGregorio.OneSidedIdentity"
+      status: "adapted"
+      note: "The source is extended by zero to the negative ray. The transform is continuous and the physical principal value exists at every point."
       comparator_config: "comparator/ray.json"
