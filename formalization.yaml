@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Seventy-four selected statements from Sections 1–11. Uniqueness is proved.
+    Seventy-five selected statements from Sections 1–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -66,6 +66,9 @@ status:
     bound both normalized pressure costs and prove the two time gains
     conditional on spatial bounds and time budgets. For a material zero we
     derive the spatial split from the tested mass and one cover on each ray.
+    The ordered dissipation bounds the tested mass of both signs given a
+    local linear core. We deduce the seventh power of the strain directly
+    from the Hilbert integral and a pointwise estimate for removed mass.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -570,3 +573,9 @@ alignment:
       status: "adapted"
       note: "The source is the unscaled integral of the positive product. Inputs are time budgets, linear bounds, a cover, and the tested sign masses. No spatial split estimate is assumed."
       comparator_config: "comparator/distortion.json"
+    - source: "Section 6, tested mass and strain at a crossing"
+      lean: "DeGregorio.Tube.tube_strain"
+      module: "DeGregorio.TubeStatement"
+      status: "adapted"
+      note: "The actual ordered dissipation controls both tested masses. A local core and a pointwise loss estimate imply the seventh-power bound with the slope weight."
+      comparator_config: "comparator/ray.json"

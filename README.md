@@ -506,6 +506,33 @@ $$\max\left\{|B_z|,\int_{|x|>k}\frac{|f(z+x)|}{x^2}\,dx\right\}
 where $S$ bounds the absolute slopes at the zeros. The proof includes
 the existence of the signed limit and absolute integrability even for $k=0$.
 
+### Testing a crossing
+
+Suppose $v(z+\sigma r)\ge\gamma r$ and $v(z-\sigma r)\le-\gamma r$
+for $0\le r\le4a$ with $\sigma=\pm1$. A strip between $2a$ and
+$3a$ sees no opposite mass up to distance $a$. The
+[sliding window argument](DeGregorio/TubeTest.lean) bounds the mass
+visible at distance $2\ell$ by the square root of its ray energy.
+[TubeStrip](DeGregorio/TubeStrip.lean) then integrates over a
+translated strip on the circle. [TubeMass](DeGregorio/TubeMass.lean)
+does this for both directions with the actual ordered dissipation
+$\mathcal B(v)$.
+
+[TubeTransfer](DeGregorio/TubeTransfer.lean) permits insertions which
+reinforce sign and losses controlled pointwise by $K|x-z|/R$. For the
+positive contribution to the strain, the signed primitive
+$\int_0^s(w(z-t)-w(z+t))\,dt$ is bounded above by the two tested masses.
+An [integration by parts](DeGregorio/TubeBand.lean) and the periodic
+tail bound $4M/b$ allow a direct choice $b=4M/Q$. Under the stated
+lower bounds on $Q$ and on the gap length,
+[TubeStatement](DeGregorio/TubeStatement.lean) gives
+
+$$\gamma Q^7\le 256 K^2 R^2 M^3\mathcal B(v).$$
+
+This route does not require a dyadic choice of annulus. Constructing the
+auxiliary profile and proving its uniform core and loss bounds remain
+separate steps.
+
 ### Averaging at the strain time scale
 
 [StrainTime](DeGregorio/StrainTime.lean) obtains
@@ -711,7 +738,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-seventy-four deliberate `sorry` markers are confined to the statements.
+seventy-five deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -734,7 +761,7 @@ The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
 the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
-The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
+The [third](comparator/ray.json) checks fourteen results on ray energy, mass, the two kernels, dissipation and strain.
 The [fourth](comparator/fisher.json) checks twelve results on root slopes, Fisher information, strain and Hardy estimates.
 The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
 the signed gap, the spectral estimates and the simultaneous comparison.

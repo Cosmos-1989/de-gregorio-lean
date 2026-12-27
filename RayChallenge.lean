@@ -240,3 +240,32 @@ theorem ordered_dissipation (v u w : ℝ → ℝ → ℝ) {s t : ℝ} (hst : s �
           2 * (∫ x in (0:ℝ)..2*π, ∫ r in Ioi (0:ℝ), W τ Q x r) := by sorry
 
 end DeGregorio.Flux
+
+namespace DeGregorio.Tube
+
+/-- Section 6, tested mass and strain at a crossing. -/
+theorem tube_strain {w v q : ℝ → ℝ} {z K R a γ σ : ℝ}
+    (hw : ContDiff ℝ ∞ w) (pw : Function.Periodic w (2*π))
+    (hv : Continuous v) (pv : Function.Periodic v (2*π))
+    (hq : Continuous q) (pq : Function.Periodic q (2*π))
+    (hh : ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos (fun x => (q x : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w x : ℂ)) n)
+    (he : Ray.dissipation v ≠ ⊤) (ha : 0 < a) (hs : a ≤ 2*π) (hg : 0 < γ)
+    (ho : σ = 1 ∨ σ = -1) (hk : 1 ≤ K) (hr : 1 ≤ R)
+    (hu : ∀ r ∈ Icc 0 (4*a), γ*r ≤ v (z+σ*r) ∧ v (z+ -(σ*r)) ≤ -(γ*r))
+    (hb : ∀ x, |x-z| ≤ 3*a → |w x| ≤ |x-z| * K)
+    (hl : ∀ x, |x-z| ≤ 2 → min (|w x|) (|w x-v x|) ≤ K * |x-z| / R ∨
+      (max (w x) 0 ≤ max (v x) 0 ∧ max (-w x) 0 ≤ max (-v x) 0)) :
+    let M := 1 + ∫ x in (0:ℝ)..2*π, |w x|
+    let D := (Ray.dissipation v).toReal
+    let n := ⌈log 4+1-log a⌉₊
+    let C := (2*exp 1)^(5/2:ℝ)*(3*exp 1*((n:ℝ)+1))
+    ((R^4)⁻¹ ≤ a → (n:ℝ) ≤ 5+4*log R) ∧
+    (∀ l ∈ Icc (3*a) 2,
+      (∫ r in (0:ℝ)..l, max (-w (z+r)) 0) + (∫ r in (0:ℝ)..l, max (w (z-r)) 0) ≤
+      2*C/(a*√γ)*√D*l^2*√l + K*(l^2/R)) ∧
+    (4*M ≤ q z → 4*K ≤ q z → 2*C*q z ≤ K*R*a →
+      γ*(q z)^7 ≤ 256*K^2*R^2*M^3*D) := by sorry
+
+end DeGregorio.Tube

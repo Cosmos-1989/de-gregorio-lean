@@ -14,7 +14,8 @@
     "DeGregorio.Ray.pair_pv",
     "DeGregorio.Ray.one_sided_identity",
     "DeGregorio.Flux.interior_dissipation",
-    "DeGregorio.Flux.ordered_dissipation"
+    "DeGregorio.Flux.ordered_dissipation",
+    "DeGregorio.Tube.tube_strain"
   ],
   "permitted_axioms": [
     "propext",
