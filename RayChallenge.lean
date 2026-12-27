@@ -1,0 +1,103 @@
+module
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.Prod
+
+/-!
+# Nonnegative quadratic forms in logarithmic coordinates
+
+The dissipation may take the value infinity until its finiteness
+has been proved. A zero outer weight contributes zero even then.
+-/
+
+@[expose] public section
+noncomputable section
+open Real Set MeasureTheory Filter Topology
+open scoped ENNReal
+namespace DeGregorio.Ray
+
+def k (h : ℝ) := cosh (h/2) / (4 * sinh (h/2)^2)
+
+def D (F : ℝ → ℝ) : ℝ≥0∞ :=
+  ∫⁻ t : ℝ, ∫⁻ v : ℝ, ENNReal.ofReal ((F t - F v)^2 * k (t-v))
+
+def profile (α : ℝ) (n : ℝ → ℝ) (t : ℝ) :=
+  (∫ b in (0 : ℝ)..exp t, n b) / (exp t)^α
+
+def incoming (v : ℝ → ℝ) (y : ℝ) :=
+  profile (5/2) (fun b => max (v (y-b)) 0)
+
+def outgoing (v : ℝ → ℝ) (x : ℝ) :=
+  profile (5/2) (fun b => max (-v (x+b)) 0)
+
+def dissipation (v : ℝ → ℝ) : ℝ≥0∞ :=
+  (∫⁻ y in Ioc (0 : ℝ) (2*π), ENNReal.ofReal (max (-v y) 0) * D (incoming v y)) +
+  (∫⁻ x in Ioc (0 : ℝ) (2*π), ENNReal.ofReal (max (v x) 0) * D (outgoing v x))
+
+end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 4, exact row of the truncated logarithmic kernel. -/
+theorem physical_row {r : ℝ} (hr : 0 < r) :
+    let B := fun a => (∫ v in {v : ℝ | a < |r-exp v|}, k (log r - v)) - 2*r/a
+    (∀ a : ℝ, 0 < a → IntegrableOn (fun v => k (log r - v)) {v | a < |r-exp v|} ∧
+      B a = √(r*(r-a))/a + √(r*(r+a))/a - 2*r/a ∧ |B a| ≤ 2*min 1 (a/r)) ∧
+    Tendsto B (𝓝[>] 0) (𝓝 0) := by sorry
+
+end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 4, diagonal subtraction and polarization. -/
+theorem ray_finite_part (F : ℝ → ℝ) (hf : Measurable F)
+    (hi : Integrable (fun t => F t^2)) (hw : Integrable (fun t => exp t * F t^2))
+    (hd : D F ≠ ⊤) :
+    let B := fun a (z : ℝ × ℝ) => 2 * F z.1 * F z.2 *
+      (if a < |exp z.1 - exp z.2| then k (z.1-z.2) else 0)
+    let μ := (volume : Measure ℝ).prod (volume : Measure ℝ)
+    (∀ a : ℝ, 0 < a → Integrable (B a) μ) ∧
+      Tendsto (fun a => (∫ z, B a z ∂μ) - 4/a * ∫ t, exp t * F t^2)
+        (𝓝[>] 0) (𝓝 (-(D F).toReal)) := by sorry
+
+end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 4, continuity estimate for the logarithmic energy. -/
+theorem sobolev_control (F G : ℝ → ℝ) (hi : Integrable (fun x => F x ^ 2))
+    (hg : Continuous G) (hj : Integrable (fun x => G x ^ 2))
+    (hd : ∀ x, HasDerivAt F (G x) x) :
+    D F ≠ ⊤ ∧ (D F).toReal ≤ 2 * cosh 1 * (∫ x, G x^2) +
+      8 * (2 * sinh (1/2))⁻¹ * (∫ x, F x^2) := by sorry
+
+end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 4, finiteness for compact one-sided densities. -/
+theorem one_sided_profile (n : ℝ → ℝ) {R M : ℝ} (hn : Continuous n)
+    (hR : 0 < R) (hz : ∀ x, R ≤ x → n x = 0) (hb : ∀ x, 0 ≤ x → |n x| ≤ M*x) :
+    let F := profile (3/2) n
+    Integrable (fun t => F t^2) ∧ Integrable (fun t => deriv F t ^ 2) ∧ D F ≠ ⊤ := by sorry
+
+end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Section 5, finiteness at every point of positive outer weight. -/
+theorem both_profiles (v : ℝ → ℝ) (hv : Continuous v) (hp : Function.Periodic v (2*π)) :
+    (∀ y, v y < 0 → D (incoming v y) ≠ ⊤) ∧
+    (∀ x, 0 < v x → D (outgoing v x) ≠ ⊤) := by sorry
+
+end DeGregorio.Ray
+
+namespace DeGregorio.Ray
+
+/-- Lemma 5.1, coercive mass bound. -/
+theorem cubic_mass (M : ℝ) (hM : 0 ≤ M) :
+    ∃ C : ℝ, 0 < C ∧ ∀ v : ℝ → ℝ, Continuous v → Function.Periodic v (2*π) →
+      |(1/(2*π)) * (∫ x in (0 : ℝ)..2*π, v x)| ≤ M → dissipation v ≠ ⊤ →
+      (1 + (∫ x in (0 : ℝ)..2*π, |v x|))^3 ≤ C * (1+(dissipation v).toReal) := by sorry
+
+end DeGregorio.Ray

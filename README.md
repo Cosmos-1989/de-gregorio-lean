@@ -200,8 +200,29 @@ fixed band, then let its two endpoints tend to zero and infinity.
 [OrderedChange](DeGregorio/OrderedChange.lean) proves uniform convergence
 in time and deduces conservation of the logarithmic coefficient.
 
-The signed source decomposition, dissipation inequality and coercive
-mass bound in Lemma 5.1 remain open here.
+## Quadratic forms on a ray
+
+[RayForms](DeGregorio/RayForms.lean) defines the logarithmic energy
+$\mathcal D$ and the ordered dissipation as nonnegative extended integrals.
+[RayPart](DeGregorio/RayPart.lean) calculates the finite part with the
+physical cutoff $|e^t-e^v|>\eta$. The row remainder after subtracting
+$2e^t/\eta$ is bounded by $2\min(1,\eta e^{-t})$. Polarizing the
+truncated form and passing to the limit gives $-\mathcal D(F)$.
+
+[TranslationEnergy](DeGregorio/TranslationEnergy.lean) proves both
+translation estimates by integration over moving windows. The
+[displacement formula](DeGregorio/ShiftFormula.lean) gives an explicit
+bound by the first Sobolev norm in [RayBound](DeGregorio/RayBound.lean).
+[RayClasses](DeGregorio/RayClasses.lean) proves finiteness of the
+one-sided energy and of both ordered profiles wherever the outer
+weight is positive.
+
+[MassCoercivity](DeGregorio/MassCoercivity.lean) proves the cubic
+mass estimate in Lemma 5.1 for a continuous periodic scalar with bounded
+mean and finite dissipation. Two disjoint windows in the incoming
+profile already suffice. Pointwise finiteness of the profiles still
+leaves the integral in the outer variable to be justified. The source
+decomposition and the differential inequality are also outstanding.
 
 ## Comparing many profiles
 
@@ -250,7 +271,8 @@ relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
-the ray identity, singular integral limits, Fisher
+the integration by parts identifying the ray form, remaining singular
+integral limits, Fisher
 and moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
@@ -275,9 +297,10 @@ external imports once and replays the project modules in dependency
 order with the Lean kernel. CI runs leanchecker separately on each file.
 
 The independent [Palomar](https://palomar-registry.org/how-to-submit)
-statement files [Challenge](Challenge.lean) and
-[DynamicsChallenge](DynamicsChallenge.lean) import only Mathlib. Their
-twenty-eight deliberate `sorry` markers are confined to the statements.
+statement files [Challenge](Challenge.lean),
+[DynamicsChallenge](DynamicsChallenge.lean) and [RayChallenge](RayChallenge.lean)
+import only Mathlib. Their
+thirty-four deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -285,12 +308,15 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh
 # In a separate fresh checkout
 ./scripts/compare.sh comparator/dynamics.json
+# In a third fresh checkout
+./scripts/compare.sh comparator/ray.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
 The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
 the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities and five statements on ordered pairs.
+The [third](comparator/ray.json) checks six results on the ray energy and mass.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

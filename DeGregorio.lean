@@ -8,6 +8,8 @@ public import DeGregorio.FiniteReduction
 public import DeGregorio.PastStrain
 public import DeGregorio.CrossingStatement
 public import DeGregorio.OrderedDerivative
+public import DeGregorio.MassCoercivity
+public import DeGregorio.RayClasses
 public import DeGregorio.Multipliers
 public import DeGregorio.Kernel
 public import DeGregorio.ProfileComparison

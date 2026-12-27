@@ -28,13 +28,15 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-eight selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
+    Thirty-four selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
     Lemma 4.1 is proved up to an open terminal time.
     For Lemma 5.1 we prove the ordered finite part, its derivative and
     the full strain identity before the decomposition into sources.
+    The logarithmic kernel has a rigorous diagonal subtraction, and
+    the nonnegative dissipation controls the cube of the mass.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -67,6 +69,8 @@ fidelity:
     An Eulerian regularization and a uniform limit on reciprocal bands
     replace the moving-domain differentiation. Existence of both limits
     forces the total squared slope coefficient to be conserved.
+    Ray dissipation uses extended nonnegative integrals, so the real
+    cubic mass estimate explicitly requires finite dissipation.
     Construction of a flow, transform identities
     for the dissipation, the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
@@ -229,3 +233,39 @@ alignment:
       status: "adapted"
       note: "Smooth velocity and transported scalar suffice. A regularization of the two signs and a reciprocal pair of cutoffs justify the limits. The PDE determines the conserved logarithmic coefficient."
       comparator_config: "comparator/dynamics.json"
+    - source: "Section 4, exact row of the truncated logarithmic kernel"
+      lean: "DeGregorio.Ray.physical_row"
+      module: "DeGregorio.RayPart"
+      status: "proved"
+      note: "The real square root is zero at negative arguments. The row remainder is bounded explicitly and tends to zero."
+      comparator_config: "comparator/ray.json"
+    - source: "Section 4, diagonal subtraction and polarization"
+      lean: "DeGregorio.Ray.ray_finite_part"
+      module: "DeGregorio.RayPart"
+      status: "proved"
+      note: "We assume a measurable profile of finite energy with both stated square integrals finite. The cutoff is in physical radii, not log distance."
+      comparator_config: "comparator/ray.json"
+    - source: "Section 4, continuity estimate for the logarithmic energy"
+      lean: "DeGregorio.Ray.sobolev_control"
+      module: "DeGregorio.RayBound"
+      status: "proved"
+      note: "Both translation bounds give an explicit estimate for continuously differentiable profiles."
+      comparator_config: "comparator/ray.json"
+    - source: "Section 4, finiteness for compact one-sided densities"
+      lean: "DeGregorio.Ray.one_sided_profile"
+      module: "DeGregorio.RayClasses"
+      status: "adapted"
+      note: "Continuity, a linear bound at the origin and bounded support on the positive ray are sufficient."
+      comparator_config: "comparator/ray.json"
+    - source: "Section 5, finiteness at every point of positive outer weight"
+      lean: "DeGregorio.Ray.both_profiles"
+      module: "DeGregorio.RayClasses"
+      status: "proved"
+      note: "The gap on the incoming or outgoing ray may depend on the point. This does not assert integrability in the outer coordinate."
+      comparator_config: "comparator/ray.json"
+    - source: "Lemma 5.1, coercive mass bound"
+      lean: "DeGregorio.Ray.cubic_mass"
+      module: "DeGregorio.MassCoercivity"
+      status: "proved"
+      note: "The nonnegative dissipation is defined as an extended integral. Its finiteness is explicit when taking real values."
+      comparator_config: "comparator/ray.json"

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RayChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Ray.physical_row",
+    "DeGregorio.Ray.ray_finite_part",
+    "DeGregorio.Ray.sobolev_control",
+    "DeGregorio.Ray.one_sided_profile",
+    "DeGregorio.Ray.both_profiles",
+    "DeGregorio.Ray.cubic_mass"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,6 +1,6 @@
 name = "de-gregorio-lean"
-version = "0.8.0"
-defaultTargets = ["DeGregorio", "Solution", "Challenge", "DynamicsChallenge"]
+version = "0.9.0"
+defaultTargets = ["DeGregorio", "Solution", "Challenge", "DynamicsChallenge", "RayChallenge"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,6 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "DynamicsChallenge"
+
+[[lean_lib]]
+name = "RayChallenge"
