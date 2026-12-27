@@ -15,6 +15,8 @@ public import DeGregorio.FisherPairStatement
 public import DeGregorio.MomentStatement
 public import DeGregorio.MomentExpansion
 public import DeGregorio.StrictMoment
+public import DeGregorio.TraceStatement
+public import DeGregorio.CenterStatement
 public import DeGregorio.SpectrumStatement
 public import DeGregorio.MultiStatement
 public import DeGregorio.ComparisonScales

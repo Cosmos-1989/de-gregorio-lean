@@ -21,7 +21,7 @@ sources:
   - title: "Global regularity for the periodic De Gregorio equation"
     authors: ["Zhenyu Sun"]
     id: "https://doi.org/10.5281/zenodo.25487125"
-    location: "Version 1, Sections 1–7, 9–11"
+    location: "Version 1, Sections 1–11"
     type: "preprint"
     relationship: "adapts"
     license: "CC-BY-4.0"
@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Sixty-three selected statements from Sections 1–7, 9–11. Uniqueness is proved.
+    Sixty-seven selected statements from Sections 1–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -57,6 +57,9 @@ status:
     We transfer the mixed density to logarithmic derivatives,
     with equality in the signed case at three quarters, and bound
     the two off-diagonal Laplace costs by a physical integral.
+    The pressure trace has a logarithmic interval average bound. We prove
+    both estimates on signed primitives, and the corresponding bounds on
+    absolute mass for any finite cover up to omitted points in Section 8.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -118,6 +121,9 @@ fidelity:
     window, so the periodic moment needs no compact approximation.
     We work in logarithmic coordinates throughout the transfer and
     estimate the off-diagonal cost directly by an adjoint inequality.
+    We evaluate the pressure trace on real displacements by summing
+    unit frequency cells. A telescoping logarithmic weight bounds the
+    average directly. We do not construct a complex analytic extension.
     The half-integer sum is evaluated by cotangent partial fractions.
     The beta integral gives the diagonal transform. We integrate the
     two mass estimates continuously in place of dyadic summation.
@@ -492,3 +498,27 @@ alignment:
       status: "adapted"
       note: "The two mass bounds and the inverse-cube estimate for distinct indices are inputs from Sections 8 and 9. We give the remainder for all radii and cutoff scales."
       comparator_config: "comparator/moment.json"
+    - source: "Sections 2 and 8, pressure trace and primitive"
+      lean: "DeGregorio.Trace.pressure_trace"
+      module: "DeGregorio.TraceStatement"
+      status: "adapted"
+      note: "Unit cells of angular frequencies give the continuous trace, the logarithmic average inequality and the bound on the signed primitive without a lower cutoff."
+      comparator_config: "comparator/distortion.json"
+    - source: "Section 8, control by the ray dissipation"
+      lean: "DeGregorio.Window.primitive_growth"
+      module: "DeGregorio.PrimitiveGrowth"
+      status: "adapted"
+      note: "The estimate holds at every positive radius. The number of unit translations also controls the number of halvings."
+      comparator_config: "comparator/distortion.json"
+    - source: "Section 8, passage from signed to absolute primitives"
+      lean: "DeGregorio.Pieces.absolute_mass"
+      module: "DeGregorio.PrincipalPieces"
+      status: "adapted"
+      note: "A finite family of sign intervals covers the set on which the omitted bound fails. The complementary set need not have finitely many components."
+      comparator_config: "comparator/distortion.json"
+    - source: "Section 8, two absolute mass estimates near a zero"
+      lean: "DeGregorio.Pieces.two_masses"
+      module: "DeGregorio.CenterStatement"
+      status: "adapted"
+      note: "Both orientations and all radii are allowed given a linear growth bound and a finite cover by sign intervals up to the omitted part."
+      comparator_config: "comparator/distortion.json"

@@ -453,6 +453,35 @@ each $y$ may shrink arbitrarily. Reflection gives the second direction.
 Both nonnegative integrals are finite before their sum enters the
 real-valued inequality with coefficient $2/\pi$.
 
+## Mass near a center
+
+[TraceStatement](DeGregorio/TraceStatement.lean) recovers the pressure
+trace on the real line, including its value at zero, from the same
+odd-weight series that defines $P$. For any interval of length $\ell>0$,
+
+$$
+\left|\int_a^{a+\ell} L_x(t)\,dt\right|^2
+\le 2P(x)\ell^2\left(1+2\log(1+2/\ell)\right).
+$$
+
+[TraceSum](DeGregorio/TraceSum.lean) justifies the exchange of frequency
+cells and modes using one frequency weight.
+[TraceLog](DeGregorio/TraceLog.lean) telescopes first differences of
+$\log(1+2/(k\ell))$ for $k>0$. The real-variable proof of the average
+bound does not use a complex extension. Under $|w(s)|\le R|s-x|$,
+[TraceSlope](DeGregorio/TraceSlope.lean) gives a $2R$ Lipschitz bound
+on the imaginary part. Averaging on length $1/R$ recovers a bound for
+the [signed primitive](DeGregorio/PressureMass.lean) at all radii.
+
+The other estimate uses $\mathcal D$.
+[WindowLower](DeGregorio/WindowLower.lean) controls the difference of
+means on adjacent intervals. [WindowChain](DeGregorio/WindowChain.lean)
+moves a unit interval toward the left and halves a second one with
+fixed right endpoint. At radius $y$, at most $1+2\log(1+R\sqrt y)$
+steps of each type suffice. [CenterStatement](DeGregorio/CenterStatement.lean)
+gives both absolute mass estimates. It only requires finitely many
+sign intervals covering the points above the omitted bound.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -571,7 +600,7 @@ estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
-and the continuation criterion, the pressure trace bound,
+and the continuation criterion,
 the distortion and localization arguments, and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
@@ -600,7 +629,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-sixty-three deliberate `sorry` markers are confined to the statements.
+sixty-seven deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -614,6 +643,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh comparator/fisher.json
 # In a fifth fresh checkout
 ./scripts/compare.sh comparator/moment.json
+# In a sixth fresh checkout
+./scripts/compare.sh comparator/distortion.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
@@ -625,6 +656,7 @@ The [third](comparator/ray.json) checks thirteen results on ray energy, mass, th
 The [fourth](comparator/fisher.json) checks ten results on root slopes, Fisher information and strain.
 The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
 the signed gap, the spectral estimates and the simultaneous comparison.
+The [sixth](comparator/distortion.json) checks the trace and both mass estimates.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

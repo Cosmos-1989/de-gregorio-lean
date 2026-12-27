@@ -1,0 +1,15 @@
+{
+  "challenge_module": "DistortionChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Trace.pressure_trace",
+    "DeGregorio.Window.primitive_growth",
+    "DeGregorio.Pieces.absolute_mass",
+    "DeGregorio.Pieces.two_masses"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
