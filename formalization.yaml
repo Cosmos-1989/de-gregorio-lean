@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Fifty selected statements from Sections 1–7, 9–11. Uniqueness is proved.
+    Fifty-two selected statements from Sections 1–7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -41,8 +41,8 @@ status:
     We give explicit coefficients and constants in the norm and modulus
     estimates of Lemma 6.1, for any cut at a root.
     We prove continuity of the running maximum and differentiate the
-    finite part for a material family. The bulk term uses the second
-    spatial derivative of the strain.
+    finite part for a material family. The two orders of the cubic
+    interaction give the spatial term in the Fisher identity of Lemma 7.1.
     The logarithmic kernel has a rigorous diagonal subtraction, and
     both the symmetric forms and iterated principal values are
     identified with multiples of the ray energy. We recover the
@@ -395,4 +395,16 @@ alignment:
       module: "DeGregorio.FlowBudgetStatement"
       status: "adapted"
       note: "We obtain the endpoint sum and the bulk term in the form minus twice the integral of the absolute vorticity times the second derivative of strain."
+      comparator_config: "comparator/fisher.json"
+    - source: "Lemma 7.1, the two orders in the spatial source"
+      lean: "DeGregorio.Fisher.spatial_fisher"
+      module: "DeGregorio.FisherPairStatement"
+      status: "adapted"
+      note: "Both orders are absolutely integrable on a period times the positive half-line. Differentiating the correlation avoids differentiation of an absolute value."
+      comparator_config: "comparator/fisher.json"
+    - source: "Lemma 7.1, the Fisher identity"
+      lean: "DeGregorio.Fisher.fisher_identity"
+      module: "DeGregorio.FisherPairStatement"
+      status: "adapted"
+      note: "The cut follows any material root. The derivative is the sum over zeros plus the directed pair integral with coefficient eight over pi."
       comparator_config: "comparator/fisher.json"

@@ -9,7 +9,9 @@
     "DeGregorio.Fisher.fisher_budget",
     "DeGregorio.Fisher.strain_budget",
     "DeGregorio.Fisher.uniform_budget",
-    "DeGregorio.Fisher.material_fisher"
+    "DeGregorio.Fisher.material_fisher",
+    "DeGregorio.Fisher.spatial_fisher",
+    "DeGregorio.Fisher.fisher_identity"
   ],
   "permitted_axioms": [
     "propext",

@@ -276,6 +276,21 @@ Both terms are continuous on the closed time interval. The derivative
 is relative to the interval at its endpoints. The cut moves with any
 chosen root.
 
+The spatial term also has a formula in terms of $p=w_+$ and $n=w_-$.
+[OddCorrelation](DeGregorio/OddCorrelation.lean) puts both derivatives
+on the smooth factor in $A(r)=\int |w(x)|(w(x+r)-w(x-r))\,dx$.
+Periodicity gives $A(r)=2\int (n(x)p(x+r)-p(x)n(x+r))\,dx$.
+Each order has [finite absolute integral](DeGregorio/PairCubic.lean)
+against $dr/r^3$. The primitive $A'/r+A/r^2$ has derivative
+$A''/r-2A/r^3$ and vanishes at both ends. With the periodic multiplier
+this proves the [directed identity](DeGregorio/FisherPairStatement.lean)
+
+$$
+-2\int_{\mathbb T}|w|q_{xx}=
+\frac{8}{\pi}\int_{\mathbb T}\int_0^\infty
+\frac{n(x)p(x+r)-p(x)n(x+r)}{r^3}\,dr\,dx.
+$$
+
 ## Quadratic forms on a ray
 
 [RayForms](DeGregorio/RayForms.lean) defines the logarithmic energy
@@ -440,7 +455,7 @@ relations hold near the endpoints. This permits two-sided derivatives.
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
 remaining singular integral limits,
-the signed pair formula for the Fisher derivative and the moment estimates, the integration by parts connecting the mixed kernels
+the signed moment estimates, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
 
@@ -468,7 +483,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean)
 and [FisherChallenge](FisherChallenge.lean)
 import only Mathlib. Their
-fifty deliberate `sorry` markers are confined to the statements.
+fifty-two deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -488,7 +503,7 @@ the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
-The [fourth](comparator/fisher.json) checks eight results on root slopes, Fisher information and strain.
+The [fourth](comparator/fisher.json) checks ten results on root slopes, Fisher information and strain.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
