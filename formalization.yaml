@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Fifty-six selected statements from Sections 1–7, 9–11. Uniqueness is proved.
+    Fifty-nine selected statements from Sections 1–7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -52,6 +52,9 @@ status:
     one-sided identity with the actual Hilbert transform on the line.
     We prove the Fourier multiplier formula for the periodic lift.
     The nonnegative dissipation controls the cube of the mass.
+    We transfer the mixed density to logarithmic derivatives,
+    with equality in the signed case at three quarters, and bound
+    the two off-diagonal Laplace costs by a physical integral.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -109,9 +112,10 @@ fidelity:
     constant on both rays and removes the slope only up to radius one.
     We keep the pole and its logarithmic primitive in one moving
     window, so the periodic moment needs no compact approximation.
-    Construction of a flow,
-    the intervening singular integral estimates and the
-    off-diagonal cost bound are outside the selected results.
+    We work in logarithmic coordinates throughout the transfer and
+    estimate the off-diagonal cost directly by an adjoint inequality.
+    Flow construction, the spectral identification of the diagonal
+    form and the summation of spatial scales remain outside this selection.
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex (GPT-6)"]
@@ -438,4 +442,22 @@ alignment:
       module: "DeGregorio.MomentExpansion"
       status: "adapted"
       note: "The two same-ray energies and both opposite-ray kernels are identified directly for the periodic lift. All three mixed integrals are absolutely convergent."
+      comparator_config: "comparator/moment.json"
+    - source: "Section 7, signed interaction transferred to logarithmic derivatives"
+      lean: "DeGregorio.Mixed.signed_identity"
+      module: "DeGregorio.MixedStatement"
+      status: "adapted"
+      note: "Two integrations by parts in each direction identify the signed kernel at three quarters exactly, without positivity of the densities."
+      comparator_config: "comparator/moment.json"
+    - source: "Section 10, comparison on two separated profiles"
+      lean: "DeGregorio.Mixed.shifted_bound"
+      module: "DeGregorio.MixedStatement"
+      status: "adapted"
+      note: "The actual physical density is bounded by a logarithmic derivative pairing for every nonnegative separation. Both integrands belong to L1."
+      comparator_config: "comparator/moment.json"
+    - source: "Section 10, the off-diagonal integral estimate"
+      lean: "DeGregorio.Mixed.absolute_cost"
+      module: "DeGregorio.MixedStatement"
+      status: "adapted"
+      note: "Both powers are included with their coefficients. An adjoint estimate for the first power gives a uniform constant of 44."
       comparator_config: "comparator/moment.json"

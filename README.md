@@ -461,6 +461,17 @@ computes the mixed logarithmic derivative of the comparison kernel.
 [Kernel](DeGregorio/Kernel.lean) proves the strict pointwise comparison
 (10.2), including zero shift, via the [positive remainder](DeGregorio/Majorant.lean).
 
+[Transfer](DeGregorio/Transfer.lean) applies integration by parts to
+$X=F'+\alpha F$ on each ray. With $\alpha=3/2$ it passes from
+the densities to the primitives. With $\alpha=0$ it moves both
+derivatives back onto the profiles. Every kernel at the intermediate
+stage is bounded in the logarithmic variables. In particular, at
+zero separation [the difference](DeGregorio/MixedTransfer.lean)
+between the two kernels on primitives is exactly $(3c-9/4)W$.
+It vanishes for $c=3/4$, where the densities can have either sign.
+For $c=99/100$ we use the pointwise inequality against nonnegative
+primitives, before passing to their derivatives.
+
 The next step must work with signed derivatives and count each diagonal
 only once. The proof uses three facts.
 
@@ -477,6 +488,14 @@ only once. The proof uses three facts.
    sum over all short directed pairs by the two same-sign costs, each
    with factor one half. Absolute values are taken after transformation.
    Every diagonal entry returns to the original bilinear form.
+
+For distinct centers [the estimate](DeGregorio/OffDiagonal.lean)
+has the explicit constant $44$. Indeed $(3/2-\partial_y)W$ equals
+$W(1+s/(r+s+h))$ for $y=\log s$. Hence replacing $|F'|$ by the
+transformed nonnegative density inside the first-power pairing
+costs at most $5/2$ on either side. Since $W^3\le W/4$, the combined
+constant is $(5/2)^2(8/4+9-4\cdot 99/100)=44$. This gives the
+integral bound in §10 before summation over spatial scales.
 
 [Multipliers](DeGregorio/Multipliers.lean) proves the two pointwise
 bounds in §§7 and 10 and the strict gaps used for absorption. Identification
@@ -500,9 +519,8 @@ relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
-remaining singular integral limits,
-the strict signed comparison, the integration by parts connecting the mixed kernels
-to the profiles, and the off-diagonal cost bound.
+the strict signed comparison, the diagonal spectral estimate,
+the distortion and localization arguments, and the summation of scales.
 No project axiom supplies any missing result.
 
 ## Reproduce
@@ -529,7 +547,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-fifty-six deliberate `sorry` markers are confined to the statements.
+fifty-nine deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -552,7 +570,7 @@ the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
 The [fourth](comparator/fisher.json) checks ten results on root slopes, Fisher information and strain.
-The [fifth](comparator/moment.json) checks the signed moment limit, derivative, noncompact principal value and energy decomposition.
+The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition and three mixed estimates.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

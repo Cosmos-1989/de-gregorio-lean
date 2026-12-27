@@ -14,8 +14,8 @@ differentiation on the positive quadrant before adding them.
 open Real Filter Topology
 namespace DeGregorio.Mixed
 
-private noncomputable def Ky (r y : ℝ) := -1 / (r * y * (r + y) ^ 2)
-private noncomputable def Kx (r y : ℝ) :=
+noncomputable def Ky (r y : ℝ) := -1 / (r * y * (r + y) ^ 2)
+noncomputable def Kx (r y : ℝ) :=
   1 / (r ^ 2 * (r + y) ^ 2) - 3 * (log (1 + r / y) - r / (r + y)) / r ^ 4
 
 noncomputable def Kxy (r y : ℝ) := (3 * r + y) / (r ^ 2 * y * (r + y) ^ 3)
@@ -33,13 +33,13 @@ private theorem primitive_y (hr : 0 < r) (hy : 0 < y) :
   field_simp
   ring
 
-private theorem K_right (hr : 0 < r) (hy : 0 < y) :
+theorem K_right (hr : 0 < r) (hy : 0 < y) :
     HasDerivAt (fun v => K r v) (Ky r y) y := by
   unfold K Ky
   convert (primitive_y hr hy).div_const (r ^ 3) using 1
   field_simp
 
-private theorem K_left (hr : 0 < r) (hy : 0 < y) :
+theorem K_left (hr : 0 < r) (hy : 0 < y) :
     HasDerivAt (fun x => K x y) (Kx r y) r := by
   have d := hasDerivAt_id' r
   have h₁ := ((d.div_const y).const_add 1).log (show (1 + r / y) ≠ 0 by positivity)
@@ -53,7 +53,7 @@ private theorem K_left (hr : 0 < r) (hy : 0 < y) :
   norm_num
   field_simp
 
-private theorem Ky_left (hr : 0 < r) (hy : 0 < y) :
+theorem Ky_left (hr : 0 < r) (hy : 0 < y) :
     HasDerivAt (fun x => Ky x y) (Kxy r y) r := by
   have d := hasDerivAt_id' r
   have dn := (d.mul_const y).fun_mul ((d.add_const y).fun_pow 2)
@@ -64,7 +64,7 @@ private theorem Ky_left (hr : 0 < r) (hy : 0 < y) :
   field_simp
   ring
 
-private theorem Kx_right (hr : 0 < r) (hy : 0 < y) :
+theorem Kx_right (hr : 0 < r) (hy : 0 < y) :
     HasDerivAt (fun v => Kx r v) (Kxy r y) y := by
   have d := hasDerivAt_id' y
   have h₁ := (hasDerivAt_const y (1 : ℝ)).fun_div

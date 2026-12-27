@@ -5,7 +5,10 @@
     "DeGregorio.Moment.signed_limit",
     "DeGregorio.Moment.moment_identity",
     "DeGregorio.Moment.periodic_ray_pv",
-    "DeGregorio.Moment.moment_expansion"
+    "DeGregorio.Moment.moment_expansion",
+    "DeGregorio.Mixed.signed_identity",
+    "DeGregorio.Mixed.shifted_bound",
+    "DeGregorio.Mixed.absolute_cost"
   ],
   "permitted_axioms": [
     "propext",
