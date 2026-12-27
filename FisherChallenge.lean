@@ -1,4 +1,5 @@
 module
+public import Mathlib.Basic.Real.Sign
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -241,5 +242,34 @@ theorem fisher_identity (w u X : ℝ → ℝ → ℝ) {T c : ℝ} (hT : 0 ≤ T)
         then |deriv (w t) x| else 0) * deriv (u t) x) +
         8/π * ∫ x in (0:ℝ)..2*π, ∫ r in Ioi (0:ℝ),
           (n t x * p t (x+r) - p t x * n t (x+r))/r^3) t := by sorry
+
+end DeGregorio.Fisher
+
+namespace DeGregorio.Fisher
+
+/-- Section 8, Hardy estimate with unit coefficient. -/
+theorem hardy_endpoint {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
+    (hp : Function.Periodic f (2*π)) {B b : ℝ} (hB : 0 < B)
+    (hl : ∀ x y, |deriv f x-deriv f y| ≤ B*|x-y|) (hz : f 0 = 0)
+    (hb : 0 < b) (he : f b = 0) :
+    let s := |deriv f 0|
+    IntervalIntegrable (fun t => |f t| / t^2) volume (s/B) b ∧
+    (∫ t in (s/B)..b, |f t| / t^2) ≤ (∫ t in (0:ℝ)..b, min (density f t) (4*B)) + 4*s := by sorry
+
+end DeGregorio.Fisher
+
+namespace DeGregorio.Fisher
+
+/-- Section 8, absolute and signed Hardy estimates at any zero. -/
+theorem hardy_absolute {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
+    (hp : Function.Periodic f (2*π)) {c S K₀ K₁ : ℝ} (hc : f c = 0)
+    (hs : ∀ z, f z = 0 → |deriv f z| ≤ S)
+    (hk : exp 1 ≤ K₀) (ht : coefficient f c S ≤ K₁) {z : ℝ} (hz : f z = 0) :
+    let k := min 1 |deriv f z| / (K₀+norm3 f)^4
+    let A := fun x => |f (z+x)| / x^2
+    let B := fun a : ℝ => (∫ x in {x | a < |x|}, Real.sign x * f (z+x) / x^2) -
+      2*deriv f z*log (1/a)
+    IntegrableOn A {x | k < |x|} ∧ ∃ v : ℝ, Tendsto B (𝓝[>] 0) (𝓝 v) ∧
+      max |v| (∫ x in {x | k < |x|}, A x) ≤ (7 + 2*S^2 + 68*S)*level f c K₀ K₁ := by sorry
 
 end DeGregorio.Fisher

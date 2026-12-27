@@ -11,7 +11,9 @@
     "DeGregorio.Fisher.uniform_budget",
     "DeGregorio.Fisher.material_fisher",
     "DeGregorio.Fisher.spatial_fisher",
-    "DeGregorio.Fisher.fisher_identity"
+    "DeGregorio.Fisher.fisher_identity",
+    "DeGregorio.Fisher.hardy_endpoint",
+    "DeGregorio.Fisher.hardy_absolute"
   ],
   "permitted_axioms": [
     "propext",

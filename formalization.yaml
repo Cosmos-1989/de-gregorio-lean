@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Sixty-seven selected statements from Sections 1–11. Uniqueness is proved.
+    Sixty-nine selected statements from Sections 1–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -60,6 +60,8 @@ status:
     The pressure trace has a logarithmic interval average bound. We prove
     both estimates on signed primitives, and the corresponding bounds on
     absolute mass for any finite cover up to omitted points in Section 8.
+    At every root we bound the signed finite part and the truncated
+    absolute integral with the Sobolev cutoff by the instantaneous level.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -522,3 +524,15 @@ alignment:
       status: "adapted"
       note: "Both orientations and all radii are allowed given a linear growth bound and a finite cover by sign intervals up to the omitted part."
       comparator_config: "comparator/distortion.json"
+    - source: "Section 8, Hardy estimate with unit coefficient"
+      lean: "DeGregorio.Fisher.hardy_endpoint"
+      module: "DeGregorio.HardyStatement"
+      status: "adapted"
+      note: "Uses integrated variation on the whole interval and the capped density, without a sign restriction or a finiteness assumption on interior zeros."
+      comparator_config: "comparator/fisher.json"
+    - source: "Section 8, absolute and signed Hardy estimates at any zero"
+      lean: "DeGregorio.Fisher.hardy_absolute"
+      module: "DeGregorio.HardyStatement"
+      status: "adapted"
+      note: "Uses the specified Sobolev cutoff, the signed finite-part limit, and an explicit constant independent of the root."
+      comparator_config: "comparator/fisher.json"

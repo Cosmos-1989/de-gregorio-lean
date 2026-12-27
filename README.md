@@ -482,6 +482,30 @@ steps of each type suffice. [CenterStatement](DeGregorio/CenterStatement.lean)
 gives both absolute mass estimates. It only requires finitely many
 sign intervals covering the points above the omitted bound.
 
+### The Hardy bound
+
+Fix any root $z$ and put $s=|f'(z)|$. On a ray from $z$, set
+$V(t)=\int_0^t |f'(z+r)|\,dr$. If $B$ bounds the Lipschitz constant
+of $f'$, then for almost every $t\ge s/B$ we have
+
+$$\frac{|f(z+t)|}{t^2}+2\left(\frac{V(t)}{t}\right)'
+\le \min\left(\frac{|f'(z+t)|^2}{|f(z+t)|},4B\right).$$
+
+This [differential inequality](DeGregorio/HardyWindow.lean) retains
+coefficient one on the right. It uses $|f|\le V$ along the ray.
+The possible exceptional simple zeros form a null set. For a flat
+root [the boundary term vanishes](DeGregorio/HardyEndpoint.lean).
+The [inner strip](DeGregorio/HardyPole.lean) gives the logarithmic
+subtraction with its sign. The two rays use just one period of capped
+density in total. With $\mathcal H=K_0+\|f\|_3$ and
+$k=\mathcal H^{-4}\min(1,s)$, [the result](DeGregorio/HardyStatement.lean) is
+
+$$\max\left\{|B_z|,\int_{|x|>k}\frac{|f(z+x)|}{x^2}\,dx\right\}
+\le (7+2S^2+68S)Y,$$
+
+where $S$ bounds the absolute slopes at the zeros. The proof includes
+the existence of the signed limit and absolute integrability even for $k=0$.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -629,7 +653,7 @@ statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-sixty-seven deliberate `sorry` markers are confined to the statements.
+sixty-nine deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -653,7 +677,7 @@ the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
-The [fourth](comparator/fisher.json) checks ten results on root slopes, Fisher information and strain.
+The [fourth](comparator/fisher.json) checks twelve results on root slopes, Fisher information, strain and Hardy estimates.
 The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
 the signed gap, the spectral estimates and the simultaneous comparison.
 The [sixth](comparator/distortion.json) checks the trace and both mass estimates.
