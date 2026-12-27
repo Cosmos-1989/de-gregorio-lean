@@ -224,3 +224,44 @@ theorem moving_boundary (f u : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (hu : Cont
       (𝓝[>] 0) (𝓝 ((∑' a, deriv u a * γ a ^ 2)/6)) := by sorry
 
 end DeGregorio.Flux
+
+namespace DeGregorio.Flux
+
+/-- Section 5, absolute convergence of the interior integral. -/
+theorem bracket_integral (f Q : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (hp : Function.Periodic f (2*π)) (hc : Continuous Q) {P : ℝ}
+    (hb : ∀ x, |Q x| ≤ P)
+    (hh : ∀ x y, |x-y| ≤ 1 → |Q x - Q y| ≤ P * √|x-y|) :
+    let D := fun x r : ℝ =>
+      (Q x + Q (x+r) - 2/r * (∫ b in x..x+r, Q b)) *
+        (max (f x) 0 * max (-f (x+r)) 0) / r^4
+    Integrable (Function.uncurry D)
+      ((volume.restrict (Ioc (0 : ℝ) (2*π))).prod (volume.restrict (Ioi 0))) ∧
+    Tendsto (fun a => ∫ x in (0 : ℝ)..2*π, ∫ r in Ioi a, D x r) (𝓝[>] 0)
+      (𝓝 (∫ x in (0 : ℝ)..2*π, ∫ r in Ioi (0 : ℝ), D x r)) := by sorry
+
+end DeGregorio.Flux
+
+namespace DeGregorio.Flux
+
+/-- Lemma 5.1, transport identity before the sign decomposition. -/
+theorem ordered_transport (v u : ℝ → ℝ → ℝ) {s t : ℝ} (hst : s ≤ t)
+    (hv : ContDiff ℝ ∞ (Function.uncurry v)) (hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (pv : ∀ τ, Function.Periodic (v τ) (2*π)) (pu : ∀ τ, Function.Periodic (u τ) (2*π))
+    (hd : ∀ τ ∈ Icc s t, ∀ x, deriv (fun z => v z x) τ + u τ x * deriv (v τ) x =
+      deriv (u τ) x * v τ x) :
+    let γ := fun τ a : ℝ => if a ∈ Ico 0 (2*π) ∧ v τ a = 0 then max (-deriv (v τ) a) 0 else 0
+    let q := fun τ => deriv (u τ)
+    let D := fun τ x r : ℝ =>
+      (q τ x + q τ (x+r) - 2/r * (∫ b in x..x+r, q τ b)) *
+        (max (v τ x) 0 * max (-v τ (x+r)) 0) / r^4
+    let L := (∑' a, γ s a ^ 2)/6
+    let R := fun τ => 2 * (∫ x in (0 : ℝ)..2*π, ∫ r in Ioi (0 : ℝ), D τ x r) +
+      (∑' a, q τ a * γ τ a ^ 2)/6
+    ∃ E : ℝ → ℝ, (∀ τ ∈ Icc s t, (∑' a, γ τ a ^ 2)/6 = L ∧
+      Tendsto (fun η => (∫ x in (0 : ℝ)..2*π, max (v τ x) 0 *
+        ∫ r in Ioi η, max (-v τ (x+r)) 0 / r^4) - L * log (1/η)) (𝓝[>] 0) (𝓝 (E τ))) ∧
+      ContinuousOn R (Icc s t) ∧ E t - E s = (∫ τ in s..t, R τ) ∧
+      ∀ τ ∈ Ioo s t, HasDerivAt E (R τ) τ := by sorry
+
+end DeGregorio.Flux

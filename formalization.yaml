@@ -28,12 +28,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-six selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
+    Twenty-eight selected statements from Sections 1–5, 7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
     Lemma 4.1 is proved up to an open terminal time.
-    For Lemma 5.1 the ordered finite part and boundary limit are proved.
+    For Lemma 5.1 we prove the ordered finite part, its derivative and
+    the full strain identity before the decomposition into sources.
     The scalar continuation result starts at (11.1).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -63,6 +64,9 @@ fidelity:
     while the strain is positive. Each compact time segment admits its
     own smooth representative. Downward slopes are indexed by the real
     line with zero weights outside a half-open period and at flat zeros.
+    An Eulerian regularization and a uniform limit on reciprocal bands
+    replace the moving-domain differentiation. Existence of both limits
+    forces the total squared slope coefficient to be conserved.
     Construction of a flow, transform identities
     for the dissipation, the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
@@ -212,4 +216,16 @@ alignment:
       module: "DeGregorio.BoundaryFlux"
       status: "proved"
       note: "The full velocity secant is used with an absolute error bounded linearly in the cutoff."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Section 5, absolute convergence of the interior integral"
+      lean: "DeGregorio.Flux.bracket_integral"
+      module: "DeGregorio.OrderedDerivative"
+      status: "proved"
+      note: "The strain is any bounded continuous function with a uniform local half-Hölder modulus."
+      comparator_config: "comparator/dynamics.json"
+    - source: "Lemma 5.1, transport identity before the sign decomposition"
+      lean: "DeGregorio.Flux.ordered_transport"
+      module: "DeGregorio.OrderedDerivative"
+      status: "adapted"
+      note: "Smooth velocity and transported scalar suffice. A regularization of the two signs and a reciprocal pair of cutoffs justify the limits. The PDE determines the conserved logarithmic coefficient."
       comparator_config: "comparator/dynamics.json"

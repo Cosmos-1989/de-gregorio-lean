@@ -11,7 +11,9 @@
     "DeGregorio.past_strain",
     "DeGregorio.Flux.crossing_expansion",
     "DeGregorio.Flux.finite_part",
-    "DeGregorio.Flux.moving_boundary"
+    "DeGregorio.Flux.moving_boundary",
+    "DeGregorio.Flux.bracket_integral",
+    "DeGregorio.Flux.ordered_transport"
   ],
   "permitted_axioms": [
     "propext",

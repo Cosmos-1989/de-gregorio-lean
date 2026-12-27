@@ -185,7 +185,23 @@ positive cutoff. Subtracting the logarithm with coefficient
 $\sum_a \gamma_a^2/6$ gives a finite limit with error bounded by a
 constant times the cutoff. [BoundaryFlux](DeGregorio/BoundaryFlux.lean)
 takes the limit of the boundary term with the full velocity difference.
-The dissipation inequality in Lemma 5.1 remains open here.
+
+[Interior](DeGregorio/Interior.lean) proves absolute integrability on
+the product space for any bounded half-Hölder strain. The error from
+discarding separations up to $\eta$ is $O(\sqrt{\eta})$.
+
+[OrderedDerivative](DeGregorio/OrderedDerivative.lean) gives the time
+derivative and integrated identity for a transported scalar independent
+of the choice of velocity. The proof works in Eulerian coordinates.
+[SmoothParts](DeGregorio/SmoothParts.lean) controls the loss of homogeneity
+when both signs are smoothed. [RowBalance](DeGregorio/RowBalance.lean)
+uses periodic integration by parts. First remove the smoothing on a
+fixed band, then let its two endpoints tend to zero and infinity.
+[OrderedChange](DeGregorio/OrderedChange.lean) proves uniform convergence
+in time and deduces conservation of the logarithmic coefficient.
+
+The signed source decomposition, dissipation inequality and coercive
+mass bound in Lemma 5.1 remain open here.
 
 ## Comparing many profiles
 
@@ -261,7 +277,7 @@ order with the Lean kernel. CI runs leanchecker separately on each file.
 The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean) and
 [DynamicsChallenge](DynamicsChallenge.lean) import only Mathlib. Their
-twenty-six deliberate `sorry` markers are confined to the statements.
+twenty-eight deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -274,7 +290,7 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 The [first configuration](comparator.json) selects sixteen estimates.
 The [second](comparator/dynamics.json) selects uniqueness, strain evolution,
 the travelling wave, two flat-label estimates, the finite reduction,
-the backward strain inequalities and three statements on ordered pairs.
+the backward strain inequalities and five statements on ordered pairs.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
