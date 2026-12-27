@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Fifty-two selected statements from Sections 1–7, 9–11. Uniqueness is proved.
+    Fifty-four selected statements from Sections 1–7, 9–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
@@ -43,6 +43,7 @@ status:
     We prove continuity of the running maximum and differentiate the
     finite part for a material family. The two orders of the cubic
     interaction give the spatial term in the Fisher identity of Lemma 7.1.
+    We prove the signed moment limit and its material derivative.
     The logarithmic kernel has a rigorous diagonal subtraction, and
     both the symmetric forms and iterated principal values are
     identified with multiples of the ray energy. We recover the
@@ -101,7 +102,9 @@ fidelity:
     We transport both cuts in label coordinates. An exact derivative
     leaves a Schwarzian term, so the bulk integrand is continuous
     across any root. The endpoint series is differentiated locally
-    uniformly with a fixed family of weights.
+    uniformly with a fixed family of weights. An odd correlation
+    replaces Abel regularization. The signed moment subtracts the
+    constant on both rays and removes the slope only up to radius one.
     Construction of a flow,
     the intervening singular integral estimates and the
     off-diagonal cost bound are outside the selected results.
@@ -408,3 +411,15 @@ alignment:
       status: "adapted"
       note: "The cut follows any material root. The derivative is the sum over zeros plus the directed pair integral with coefficient eight over pi."
       comparator_config: "comparator/fisher.json"
+    - source: "Section 7, the signed finite part"
+      lean: "DeGregorio.Moment.signed_limit"
+      module: "DeGregorio.MomentStatement"
+      status: "adapted"
+      note: "The symmetric exclusion converges after subtracting twice the signed derivative times the logarithm, even away from a zero."
+      comparator_config: "comparator/moment.json"
+    - source: "Lemma 7.1, the material moment identity"
+      lean: "DeGregorio.Moment.moment_identity"
+      module: "DeGregorio.MomentStatement"
+      status: "adapted"
+      note: "The full real-line moment source is absolutely integrable. The base point may be a flat zero. The formula holds through both endpoints for the smooth extensions."
+      comparator_config: "comparator/moment.json"

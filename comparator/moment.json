@@ -1,0 +1,13 @@
+{
+  "challenge_module": "MomentChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Moment.signed_limit",
+    "DeGregorio.Moment.moment_identity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

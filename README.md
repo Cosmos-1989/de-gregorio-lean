@@ -291,6 +291,27 @@ $$
 \frac{n(x)p(x+r)-p(x)n(x+r)}{r^3}\,dr\,dx.
 $$
 
+## Signed moment at a material zero
+
+For $f(r)=\varepsilon w(b+\varepsilon r)$ with $\varepsilon=\pm1$,
+[subtract](DeGregorio/MomentPart.lean) $f(0)$ everywhere and $rf'(0)$
+up to radius one. The constants cancel between the two orientations.
+Their slopes agree, so the [full-line subtraction](DeGregorio/MomentValue.lean)
+is $2w_x(b)\log(1/\eta)$, including its sign.
+
+The relative velocity $U(r)=\varepsilon(u(b+\varepsilon r)-u(b))$
+vanishes at zero. In the moving frame $\dot f=U'f-Uf'$ has both
+value and derivative zero at the origin. [Integration by parts](DeGregorio/MomentTransport.lean)
+uses the primitive $Uf/r^2$, whose limit at zero is $w_x(b)q_b$.
+[Combining the two rays](DeGregorio/MomentStatement.lean) gives
+
+$$
+B_b'=2w_x(b)q_b+2\int_{\mathbb R}\frac{\operatorname{sgn}(x)w(b+x)}{x^2}
+\left(q(b+x)-\frac{u(b+x)-u(b)}x\right)\,dx.
+$$
+
+This last integral converges absolutely, also at a flat zero.
+
 ## Quadratic forms on a ray
 
 [RayForms](DeGregorio/RayForms.lean) defines the logarithmic energy
@@ -455,7 +476,7 @@ relations hold near the endpoints. This permits two-sided derivatives.
 Work still needed includes construction of a smooth flow, local existence
 and the continuation criterion, the pressure trace bound,
 remaining singular integral limits,
-the signed moment estimates, the integration by parts connecting the mixed kernels
+the strict signed comparison, the integration by parts connecting the mixed kernels
 to the profiles, and the off-diagonal cost bound.
 No project axiom supplies any missing result.
 
@@ -480,10 +501,10 @@ order with the Lean kernel. CI runs leanchecker separately on each file.
 
 The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
-[DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean)
-and [FisherChallenge](FisherChallenge.lean)
+[DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
+[FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
 import only Mathlib. Their
-fifty-two deliberate `sorry` markers are confined to the statements.
+fifty-four deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -495,6 +516,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh comparator/ray.json
 # In a fourth fresh checkout
 ./scripts/compare.sh comparator/fisher.json
+# In a fifth fresh checkout
+./scripts/compare.sh comparator/moment.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
@@ -504,6 +527,7 @@ the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks thirteen results on ray energy, mass, the two kernels and dissipation.
 The [fourth](comparator/fisher.json) checks ten results on root slopes, Fisher information and strain.
+The [fifth](comparator/moment.json) checks the signed moment limit and derivative.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
