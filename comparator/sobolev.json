@@ -1,0 +1,14 @@
+{
+  "challenge_module": "SobolevChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Sobolev.product_estimate",
+    "DeGregorio.Sobolev.third_order",
+    "DeGregorio.Sobolev.vorticity_criterion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -29,9 +29,10 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Seventy-five selected statements from Sections 1–11. Uniqueness is proved.
+    Seventy-eight selected statements from Sections 1–11. Uniqueness is proved.
     General existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
+    The third-order energy and logarithmic vorticity estimates are proved.
     Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
     Lemma 4.1 is proved up to an open terminal time.
     For Lemma 5.1 we prove the ordered finite part, its derivative and
@@ -579,3 +580,21 @@ alignment:
       status: "adapted"
       note: "The actual ordered dissipation controls both tested masses. A local core and a pointwise loss estimate imply the seventh-power bound with the slope weight."
       comparator_config: "comparator/ray.json"
+    - source: "Sections 1 and 6, third-order interpolation"
+      lean: "DeGregorio.Sobolev.product_estimate"
+      module: "DeGregorio.Interpolation"
+      status: "adapted"
+      note: "Two arbitrary periodic functions. A periodic primitive and squares give the bound without Lp estimates for singular integrals."
+      comparator_config: "comparator/sobolev.json"
+    - source: "Sections 1 and 6, Sobolev energy at order three"
+      lean: "DeGregorio.Sobolev.third_order"
+      module: "DeGregorio.SobolevStatement"
+      status: "adapted"
+      note: "The full time derivative at a regular slice and the constant 62 with a common majorant for vorticity and strain."
+      comparator_config: "comparator/sobolev.json"
+    - source: "Section 6, logarithmic estimate for continuation"
+      lean: "DeGregorio.Sobolev.vorticity_criterion"
+      module: "DeGregorio.SobolevStatement"
+      status: "adapted"
+      note: "Integrated double logarithm of one plus the squared norm. No existence hypothesis beyond the given interval."
+      comparator_config: "comparator/sobolev.json"

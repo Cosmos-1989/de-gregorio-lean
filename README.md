@@ -69,6 +69,39 @@ patches. Time reversal supplies the negative half-line.
 solutions with vorticity $m+A\cos(nx+\theta-mt)$ and velocity
 $-(A/n)\cos(nx+\theta-mt)$, for every positive integer $n$.
 
+## The endpoint Sobolev estimate
+
+Write $E=\|w\|_2^2+\|w'''\|_2^2$ and bound $|w|,|q|$ by $M$.
+[ThirdJet](DeGregorio/ThirdJet.lean) gives the identity
+
+$$
+D_t w'''=w q'''+2 w' q''-2 q w'''.
+$$
+
+[Interpolation](DeGregorio/Interpolation.lean) handles the middle term.
+For arbitrary smooth periodic $f,g$ bounded by $M>0$, it gives
+
+$$
+\|f'g''\|_2^2\le100M^2(\|f'''\|_2^2+\|g'''\|_2^2).
+$$
+
+The proof combines two integrations by parts into the derivative of
+$2f(f')^5+250M^3 f'f''|f''|$. The signed square has derivative zero
+at the origin. [InterpolationPoint](DeGregorio/InterpolationPoint.lean)
+completes the squares before integration. Thus the only operator
+bound needed for this step is the Hilbert contraction on $L^2$.
+
+[SobolevStatement](DeGregorio/SobolevStatement.lean) proves
+$|E'|\le 62ME$ and, with $W=\|w\|_\infty$,
+
+$$
+\log(1+\log(1+E(T)))\le\log(1+\log(1+E(0)))+
+2232\left(T+\int_0^T W(t)\,dt\right).
+$$
+
+This applies to any smooth solution on the interval. Both statements
+include the zero solution. They require no information about the zeros.
+
 ## Expansion near a flat label
 
 Near a zero of infinite order, a power bound on particle expansion would
@@ -736,9 +769,10 @@ order with the Lean kernel. CI runs leanchecker separately on each file.
 The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
-[FisherChallenge](FisherChallenge.lean) and [MomentChallenge](MomentChallenge.lean)
+[FisherChallenge](FisherChallenge.lean), [MomentChallenge](MomentChallenge.lean),
+[DistortionChallenge](DistortionChallenge.lean) and [SobolevChallenge](SobolevChallenge.lean)
 import only Mathlib. Their
-seventy-five deliberate `sorry` markers are confined to the statements.
+seventy-eight deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -754,6 +788,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh comparator/moment.json
 # In a sixth fresh checkout
 ./scripts/compare.sh comparator/distortion.json
+# In a seventh fresh checkout
+./scripts/compare.sh comparator/sobolev.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
@@ -766,6 +802,7 @@ The [fourth](comparator/fisher.json) checks twelve results on root slopes, Fishe
 The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
 the signed gap, the spectral estimates and the simultaneous comparison.
 The [sixth](comparator/distortion.json) checks the trace, mass estimates, strain-time averaging and same-sign interactions.
+The [seventh](comparator/sobolev.json) checks interpolation, the third-order energy and the vorticity criterion.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

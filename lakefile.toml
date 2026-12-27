@@ -1,6 +1,6 @@
 name = "de-gregorio-lean"
-version = "0.28.0"
-defaultTargets = ["DeGregorio", "Solution", "Challenge", "DynamicsChallenge", "RayChallenge", "FisherChallenge", "MomentChallenge", "DistortionChallenge"]
+version = "0.29.0"
+defaultTargets = ["DeGregorio", "Solution", "Challenge", "DynamicsChallenge", "RayChallenge", "FisherChallenge", "MomentChallenge", "DistortionChallenge", "SobolevChallenge"]
 
 [[require]]
 name = "mathlib"
@@ -30,3 +30,6 @@ name = "MomentChallenge"
 
 [[lean_lib]]
 name = "DistortionChallenge"
+
+[[lean_lib]]
+name = "SobolevChallenge"
