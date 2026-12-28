@@ -741,6 +741,34 @@ recovers the negative flux uniformly in the insertion radius,
 even when that radius is smaller than the cutoff used to estimate
 the finite part. Only Taylor bounds near downward crossings enter.
 
+### Changes of the auxiliary profile
+
+[ShortStatement](DeGregorio/ShortStatement.lean) bounds the mass
+of ordered pairs at separation $r$ by a constant times $r^3$.
+The proof uses a linear bound on each sign interval with a
+summable coefficient. [JumpStatement](DeGregorio/JumpStatement.lean)
+compares successive radii $2\ell$ and $\ell$. Within a distance
+$J\ell/2$, a pair affected by the change cannot occur in the new
+order. For the other pairs we integrate the gain of each sign
+separately. The increase costs at most $17160 M(4096 B\ell)$,
+where $M$ is a linear bound from the moving zero and $B$ bounds
+the initial curvature. The constant applies to every positive
+cutoff and to the ordered finite part.
+
+[InsertAccuracy](DeGregorio/InsertAccuracy.lean) proves the
+amplitude, half-Hölder and cubic pair bounds at a fixed radius
+from the distortion and Fisher estimates. [ErrorStatement](DeGregorio/ErrorStatement.lean)
+and [ErrorRate](DeGregorio/ErrorRate.lean) bound the error and
+the rate of the ordered finite part. For differences of the
+transformed correction we use a quarter power. This suffices
+with $\epsilon=R^{-20}$, since $R^3\epsilon^{1/4}\le1$.
+
+[PiecewiseGrowth](DeGregorio/PiecewiseGrowth.lean) proves the
+scalar integration step. The index is monotone and may skip
+arbitrarily many integers at the same instant. A last-contact
+argument avoids any differentiability assumption on the selected
+radius.
+
 ### Averaging at the strain time scale
 
 [StrainTime](DeGregorio/StrainTime.lean) obtains
@@ -916,7 +944,7 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed includes the costs of updating and transporting the auxiliary profiles,
+Work still needed includes the time integration over the changing auxiliary profiles,
 the improved distortion and localization arguments, and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
@@ -949,7 +977,7 @@ statement files [Challenge](Challenge.lean),
 [DistortionChallenge](DistortionChallenge.lean), [SobolevChallenge](SobolevChallenge.lean)
 and [AuxiliaryChallenge](AuxiliaryChallenge.lean)
 import only Mathlib. Their
-eighty-eight deliberate `sorry` markers are confined to the statements.
+ninety-two deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -969,6 +997,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh comparator/sobolev.json
 # In an eighth fresh checkout
 ./scripts/compare.sh comparator/auxiliary.json
+# In a ninth fresh checkout
+./scripts/compare.sh comparator/switching.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
@@ -985,7 +1015,8 @@ The [seventh](comparator/sobolev.json) checks interpolation, the third-order ene
 the vorticity criterion, the approximations, smooth local existence, continuation,
 the characteristic lift, global regularity for data with only flat zeros,
 material intervals and the sum of the positive crossing flux.
-The [eighth](comparator/auxiliary.json) checks the negative flux, the two-fifths estimate and the linear insertion.
+The [eighth](comparator/auxiliary.json) checks the negative flux, the two-fifths estimate, the linear insertion and the source error.
+The [ninth](comparator/switching.json) checks the dyadic update and integration across jumps.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

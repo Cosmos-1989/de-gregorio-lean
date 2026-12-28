@@ -13,7 +13,8 @@
     "DeGregorio.Fisher.spatial_fisher",
     "DeGregorio.Fisher.fisher_identity",
     "DeGregorio.Fisher.hardy_endpoint",
-    "DeGregorio.Fisher.hardy_absolute"
+    "DeGregorio.Fisher.hardy_absolute",
+    "DeGregorio.Fisher.cubic_pairs"
   ],
   "permitted_axioms": [
     "propext",

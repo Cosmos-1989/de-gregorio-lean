@@ -135,3 +135,27 @@ theorem artificial_tube (w u X : ℝ → ℝ → ℝ) (T : ℝ) (hT : 0 ≤ T)
          |x-X t z| ≤ 16*(J*l) ∧ |w t x| ≤ K*|x-X t z| / R)) := by sorry
 
 end DeGregorio.Material
+
+namespace DeGregorio.Material
+
+/-- Section 6, error from the independent source. -/
+theorem source_error (w v Q : ℝ → ℝ) (hw : ContDiff ℝ ∞ w)
+    (pw : Function.Periodic w (2*π)) (hv : ContDiff ℝ ∞ v)
+    (pv : Function.Periodic v (2*π)) (hq : Continuous Q) (pq : Function.Periodic Q (2*π))
+    (hh : ∀ k : ℤ, AddCircle.fourierCoeffOn two_pi_pos (fun x => (Q x : ℂ)) k =
+      (if 0 < k then -Complex.I else if k < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => ((w x - v x : ℝ) : ℂ)) k)
+    (K R : ℝ) (hk : 1 ≤ K) (hr : 1024 ≤ R)
+    (hm : ∀ r ∈ Ioc (0:ℝ) 1,
+      (∫ x in (0:ℝ)..2*π, max (v x) 0 * max (-v (x+r)) 0) ≤ K*R^2*r^3)
+    (ha : ∀ x, |w x-v x| * (1+log R) ≤ K)
+    (he : ∀ x y, |x-y| ≤ 1 → |(w x-v x)-(w y-v y)| ≤ K*R*√|x-y|) :
+    let ε := ((R^10)⁻¹)^2
+    let W := fun x r => (Q x+Q (x+r)-2/r*(∫ b in x..x+r, Q b)) *
+      (max (v x) 0 * max (-v (x+r)) 0)/r^4
+    let P := ∫ x in (0:ℝ)..2*π, max (v x) 0 * ∫ r in Ioi ε, max (-v (x+r)) 0 / r^4
+    Integrable (Function.uncurry W)
+      ((volume.restrict (Ioc (0:ℝ) (2*π))).prod (volume.restrict (Ioi 0))) ∧
+    |∫ x in (0:ℝ)..2*π, ∫ r in Ioi (0:ℝ), W x r| ≤ 640*K^2 + 160*K*P := by sorry
+
+end DeGregorio.Material

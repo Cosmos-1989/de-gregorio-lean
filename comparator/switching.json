@@ -1,0 +1,13 @@
+{
+  "challenge_module": "SwitchingChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Material.dyadic_step",
+    "DeGregorio.Material.controlled_switches"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

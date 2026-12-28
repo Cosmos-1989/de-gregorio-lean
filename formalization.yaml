@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Eighty-eight selected statements from Sections 1–11. Uniqueness is proved.
+    Ninety-two selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -83,6 +83,8 @@ status:
     at the two-fifths scale with a cubic logarithmic loss.
     A transported insertion at a single degenerate zero preserves all
     downward slopes and supplies a linear core on a material interval.
+    Its jump bound holds before and after subtraction. The Hilbert error
+    is proved with a quarter power and a smaller inner cutoff.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -672,3 +674,27 @@ alignment:
       status: "adapted"
       note: "A single upward insertion with a gap on both sides suffices for the test at one zero. The solution is smooth in space and time, with exactly the original downward weights."
       comparator_config: "comparator/auxiliary.json"
+    - source: "Section 6, cubic separation estimate on the true solution"
+      lean: "DeGregorio.Fisher.cubic_pairs"
+      module: "DeGregorio.ShortStatement"
+      status: "adapted"
+      note: "Sum the local gradient budgets over all positive arcs, with endpoint entropy controlling the poles."
+      comparator_config: "comparator/fisher.json"
+    - source: "Section 6, change of the ordered integral at a halving"
+      lean: "DeGregorio.Material.dyadic_step"
+      module: "DeGregorio.JumpStatement"
+      status: "adapted"
+      note: "Bounds the truncated integral for every positive cutoff and passes to finite parts with identical logarithmic subtractions."
+      comparator_config: "comparator/switching.json"
+    - source: "Section 6, error from the independent source"
+      lean: "DeGregorio.Material.source_error"
+      module: "DeGregorio.ErrorStatement"
+      status: "adapted"
+      note: "A quarter-power bound on differences of the periodic Hilbert transform works with a fixed cutoff R to the power minus twenty."
+      comparator_config: "comparator/auxiliary.json"
+    - source: "Section 6, integration across profile updates"
+      lean: "DeGregorio.Material.controlled_switches"
+      module: "DeGregorio.PiecewiseGrowth"
+      status: "adapted"
+      note: "Uses the last time a bound holds to allow coincident switches. A continuous function is required for each fixed profile only."
+      comparator_config: "comparator/switching.json"

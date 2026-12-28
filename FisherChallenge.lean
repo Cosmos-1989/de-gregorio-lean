@@ -273,3 +273,14 @@ theorem hardy_absolute {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
       max |v| (∫ x in {x | k < |x|}, A x) ≤ (7 + 2*S^2 + 68*S)*level f c K₀ K₁ := by sorry
 
 end DeGregorio.Fisher
+
+namespace DeGregorio.Fisher
+
+/-- Section 6, cubic separation estimate on the true solution. -/
+theorem cubic_pairs {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f (2*π))
+    {c S K₀ K₁ r : ℝ} (hc : f c = 0) (hs : ∀ z, f z = 0 → |deriv f z| ≤ S)
+    (hk : exp 1 ≤ K₀) (ht : coefficient f c S ≤ K₁) (hr : r ∈ Ioc (0:ℝ) 1) :
+    (∫ x in (0:ℝ)..2*π, max (f x) 0 * max (-f (x+r)) 0) ≤
+      (level f c K₀ K₁ + 4*chargeSum f c)*level f c K₀ K₁*r^3 := by sorry
+
+end DeGregorio.Fisher
