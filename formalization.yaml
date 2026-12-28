@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Eighty-three selected statements from Sections 1–11. Uniqueness is proved.
+    Eighty-five selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -73,6 +73,10 @@ status:
     The ordered dissipation bounds the tested mass of both signs given a
     local linear core. We deduce the seventh power of the strain directly
     from the Hilbert integral and a pointwise estimate for removed mass.
+    On an expanding trajectory we construct nested material intervals
+    with the coarse lower bound. For the true solution we derive the
+    linear test at simple zeros and sum the positive flux, allowing
+    arbitrarily small slopes.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -631,4 +635,16 @@ alignment:
       module: "DeGregorio.FlatGlobalStatement"
       status: "adapted"
       note: "Full smooth existence, uniqueness, normalization and finite-strip bounds in both time directions. Every zero must be of infinite order."
+      comparator_config: "comparator/sobolev.json"
+    - source: "Section 6, material intervals and the first distortion scale"
+      lean: "DeGregorio.Material.dyadic_intervals"
+      module: "DeGregorio.MaterialStatement"
+      status: "adapted"
+      note: "A first contact in label radius gives a nested dyadic schedule with a finite range, uniform past estimates, lower size and physical coverage."
+      comparator_config: "comparator/sobolev.json"
+    - source: "Section 6, sum over the simple downward crossings"
+      lean: "DeGregorio.Material.positive_flux"
+      module: "DeGregorio.PriceStatement"
+      status: "adapted"
+      note: "The unmodified solution supplies a test strip when the slope is at least the reciprocal level. The smaller slopes have a summable direct bound. No minimum slope is assumed."
       comparator_config: "comparator/sobolev.json"

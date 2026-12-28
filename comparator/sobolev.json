@@ -9,7 +9,9 @@
     "DeGregorio.Galerkin.local_existence",
     "DeGregorio.Patch.continuation",
     "DeGregorio.Characteristics.characteristic_lift",
-    "DeGregorio.global_flat_zeros"
+    "DeGregorio.global_flat_zeros",
+    "DeGregorio.Material.dyadic_intervals",
+    "DeGregorio.Material.positive_flux"
   ],
   "permitted_axioms": [
     "propext",

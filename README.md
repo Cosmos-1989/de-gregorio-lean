@@ -654,9 +654,32 @@ lower bounds on $Q$ and on the gap length,
 
 $$\gamma Q^7\le 256 K^2 R^2 M^3\mathcal B(v).$$
 
-This route does not require a dyadic choice of annulus. Constructing the
-auxiliary profile and proving its uniform core and loss bounds remain
-separate steps.
+### A common choice of material intervals
+
+[Stretching](DeGregorio/Stretching.lean) bounds the central Jacobian by
+$J(T)\ge Q(T)^2/(2Q(0)^2)$ and gives
+$J(t)(1+(T-t)Q(T)/2)^2\le 2J(T)$. Expand the initial label interval
+until the maximum of $J(t,y)-2J(t,z)$ over the label band and the
+whole past first reaches zero. [ExpandBand](DeGregorio/ExpandBand.lean)
+rules this out if the strain variation integrates to at most $1/8$.
+[CoarseDistortion](DeGregorio/CoarseDistortion.lean) checks this condition
+directly with the modulus from the running level.
+
+[MaterialStatement](DeGregorio/MaterialStatement.lean) selects the
+largest admissible dyadic radius. Its index is nondecreasing with
+finite range. At each time the physical scale $d$ satisfies
+$Q/(CR(1+\log R)^2)\le 64d$, and the image contains the interval
+of radius $16d$. Both Jacobian bounds hold throughout the past.
+
+For the true vorticity, a slope of magnitude $s\ge1/R$ supplies
+a [linear strip](DeGregorio/SimpleCore.lean) of slope $s/8$ at
+sufficiently high strain. [SimpleStrain](DeGregorio/SimpleStrain.lean)
+therefore controls $sQ^7$. If $s<1/R$, use $Q^+\le48R$ directly.
+[PriceStatement](DeGregorio/PriceStatement.lean) bounds the sum
+of $s^2Q^+$ by a multiple of the two-fifths scale and an arbitrarily
+small multiple of $M^3+\mathcal B(w)$. This argument includes
+infinitely many simple zeros. A degenerate zero has zero weight
+in this sum. Testing there still requires a separate argument.
 
 ### Averaging at the strain time scale
 
@@ -834,7 +857,7 @@ estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
 Work still needed includes the auxiliary transport estimates,
-the distortion and localization arguments, and the geometric estimate
+the improved distortion and localization arguments, and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
 
@@ -865,7 +888,7 @@ statement files [Challenge](Challenge.lean),
 [FisherChallenge](FisherChallenge.lean), [MomentChallenge](MomentChallenge.lean),
 [DistortionChallenge](DistortionChallenge.lean) and [SobolevChallenge](SobolevChallenge.lean)
 import only Mathlib. Their
-eighty-three deliberate `sorry` markers are confined to the statements.
+eighty-five deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -897,7 +920,8 @@ the signed gap, the spectral estimates and the simultaneous comparison.
 The [sixth](comparator/distortion.json) checks the trace, mass estimates, strain-time averaging and same-sign interactions.
 The [seventh](comparator/sobolev.json) checks interpolation, the third-order energy,
 the vorticity criterion, the approximations, smooth local existence, continuation,
-the characteristic lift and global regularity for data with only flat zeros.
+the characteristic lift, global regularity for data with only flat zeros,
+material intervals and the sum of the positive crossing flux.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
