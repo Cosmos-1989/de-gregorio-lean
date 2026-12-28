@@ -1,5 +1,6 @@
 """Check that the library, statement declarations and metadata cover the same selection."""
 from pathlib import Path
+from graphlib import CycleError, TopologicalSorter
 import json
 import re
 import sys
@@ -18,6 +19,14 @@ def imports(name):
     return re.findall(r"^(?:public )?import (\S+)", sources[name].read_text(), re.M)
 
 
+# An incremental build can otherwise read an old interface through a cycle.
+graph = {name: tuple(m for m in imports(name) if m in sources) for name in sources}
+try:
+    TopologicalSorter(graph).prepare()
+except CycleError as exc:
+    sys.exit("Import cycle: " + " -> ".join(exc.args[1]))
+
+
 def closure(name):
     seen = set()
     queue = [name]
@@ -26,7 +35,7 @@ def closure(name):
         if here in seen:
             continue
         seen.add(here)
-        queue.extend(m for m in imports(here) if m in sources)
+        queue.extend(graph[here])
     return seen
 
 

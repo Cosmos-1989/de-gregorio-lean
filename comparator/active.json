@@ -4,7 +4,9 @@
   "theorem_names": [
     "DeGregorio.Material.active_strip",
     "DeGregorio.Material.sublinear_height",
-    "DeGregorio.Material.growing_strain"
+    "DeGregorio.Material.growing_strain",
+    "DeGregorio.rough_same_sign",
+    "DeGregorio.norm_from_saving"
   ],
   "permitted_axioms": [
     "propext",

@@ -867,6 +867,22 @@ growth bounds, the tested mass estimate and the time budgets. The
 pressure is obtained from the periodic velocity. [ShellFlow](DeGregorio/ShellFlow.lean)
 also proves measurability and time integrability of the moving interaction.
 
+### The first estimate at an exceptional label
+
+[PrincipalCover](DeGregorio/PrincipalCover.lean) counts a finite
+family of sign arcs on the label interval $[z-8\pi,z+8\pi]$.
+The flow maps the endpoints to $X(t,z)\pm8\pi$. At each regular
+time we intersect the transported intervals with the two oriented
+rays. The same count suffices for every test radius up to $8\pi$
+and all times before the open endpoint. The omitted part has a
+single bound by the reduction in §4.
+
+[RoughStatement](DeGregorio/RoughStatement.lean) now gives
+$\int_0^t A_z(s)\,ds\le C R(t)^{16/15}(1+\log R(t))^{18}$
+for the physical same-sign integral at each exceptional label,
+once $R(t)$ exceeds a fixed threshold. No cover or time budget
+appears as an assumption in this result.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -975,7 +991,12 @@ power 1999/2000 in (11.1) for any nonnegative real power of the logarithm.
 [Osgood](DeGregorio/Osgood.lean) differentiates an integral majorant.
 It requires only continuity of the running quantity on each compact
 subinterval. The resulting double exponential bound is uniform up to the
-finite endpoint. Deriving (11.1) from the PDE remains a separate step.
+finite endpoint. [OpenScale](DeGregorio/OpenScale.lean) applies this
+argument on each regular prefix of the actual solution.
+[TerminalSaving](DeGregorio/TerminalSaving.lean) proves that (11.1)
+above a fixed threshold suffices to rule out a finite obstruction.
+The theorem `regularity_of_saving` is conditional. Deriving (11.1)
+from the PDE remains a separate step.
 
 ## Scope
 
@@ -1017,7 +1038,7 @@ statement files [Challenge](Challenge.lean),
 [AuxiliaryChallenge](AuxiliaryChallenge.lean), [SwitchingChallenge](SwitchingChallenge.lean)
 and [ActiveChallenge](ActiveChallenge.lean)
 import only Mathlib. Their
-ninety-five deliberate `sorry` markers are confined to the statements.
+ninety-seven deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -1059,7 +1080,7 @@ the characteristic lift, global regularity for data with only flat zeros,
 material intervals and the sum of the positive crossing flux.
 The [eighth](comparator/auxiliary.json) checks the negative flux, the two-fifths estimate, the linear insertion and the source error.
 The [ninth](comparator/switching.json) checks the dyadic update and integration across jumps.
-The [tenth](comparator/active.json) checks the active test, the height bound and the strain and pressure moments.
+The [tenth](comparator/active.json) checks the active test, height, strain and pressure moments, the first same-sign gain and the large-level criterion.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

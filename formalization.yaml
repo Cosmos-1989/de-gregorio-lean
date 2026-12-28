@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Ninety-five selected statements from Sections 1–11. Uniqueness is proved.
+    Ninety-seven selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -93,7 +93,11 @@ status:
     moments of strain and pressure at an isolated expanding zero.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
-    The scalar continuation result starts at (11.1).
+    We obtain the first same-sign estimate on the half-open interval
+    directly from the flow at each exceptional label. The improved
+    estimate still uses additional hypotheses.
+    A proof of (11.1) at sufficiently large levels would give global
+    regularity. Deriving that inequality remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -721,4 +725,16 @@ alignment:
       module: "DeGregorio.PaymentStatement"
       status: "adapted"
       note: "The first, second and seven-halves strain moments and three pressure integrals follow from the actual running maximum."
+      comparator_config: "comparator/active.json"
+    - source: "Section 8, the first same-sign estimate"
+      lean: "DeGregorio.rough_same_sign"
+      module: "DeGregorio.RoughStatement"
+      status: "adapted"
+      note: "All spatial tests and time budgets are proved. The expanding label is specified by failure of local boundedness up to the open terminal time."
+      comparator_config: "comparator/active.json"
+    - source: "Section 11, boundedness from the large-level inequality"
+      lean: "DeGregorio.norm_from_saving"
+      module: "DeGregorio.SavingStatement"
+      status: "adapted"
+      note: "The bound is needed only above a fixed threshold. The level and endpoint norm are those of the actual solution."
       comparator_config: "comparator/active.json"

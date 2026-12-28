@@ -38,6 +38,8 @@ public import DeGregorio.PiecewiseGrowth
 public import DeGregorio.ErrorStatement
 public import DeGregorio.ActiveStatement
 public import DeGregorio.PaymentStatement
+public import DeGregorio.RoughStatement
+public import DeGregorio.SavingStatement
 public import DeGregorio.HeightStatement
 public import DeGregorio.SpectrumStatement
 public import DeGregorio.MultiStatement
