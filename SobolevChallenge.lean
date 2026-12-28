@@ -4,6 +4,7 @@ public import Mathlib.Basic.Real.Sign
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 
@@ -136,3 +137,42 @@ theorem continuation (f : ℝ → ℝ) {T B : ℝ} (_hT : 0 < T) :
     ∃ w u a b, P w u a b ∧ T < b := by sorry
 
 end DeGregorio.Patch
+
+namespace DeGregorio.Characteristics
+
+/-- Sections 1 and 2, existence and uniqueness of the characteristic lift. -/
+theorem characteristic_lift (u : ℝ → ℝ → ℝ)
+    (hu : ContDiff ℝ ∞ (Function.uncurry u)) (pu : ∀ t, Function.Periodic (u t) (2*π))
+    {T : ℝ} (hT : 0 ≤ T) :
+    ∃ X : ℝ → ℝ → ℝ, ContDiff ℝ ∞ (Function.uncurry X) ∧ (∀ a, X 0 a = a) ∧
+      (∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ a, deriv (fun r => X r a) s = u s (X s a)) ∧
+      (∀ t ∈ Icc 0 T, ∀ a, deriv (X t) a =
+        exp (∫ s in (0:ℝ)..t, deriv (u s) (X s a))) ∧
+      ∀ a (Y : ℝ → ℝ), Y 0 = a → (∀ s ∈ Icc 0 T, HasDerivAt Y (u s (Y s)) s) →
+        ∀ t ∈ Icc 0 T, Y t = X t a := by sorry
+
+end DeGregorio.Characteristics
+
+namespace DeGregorio
+
+/-- Theorem 1.1 for data with only flat zeros. -/
+theorem global_flat_zeros (f : ℝ → ℝ)
+    (hf : ContDiff ℝ ∞ f) (pf : Function.Periodic f (2*π))
+    (hz : ∀ x, f x = 0 → ∀ j : ℕ, iteratedDeriv j f x = 0) :
+    let solves := fun (w u : ℝ → ℝ → ℝ) =>
+      ContDiff ℝ ∞ (Function.uncurry w) ∧ ContDiff ℝ ∞ (Function.uncurry u) ∧
+      (∀ t, Function.Periodic (w t) (2*π)) ∧ (∀ t, Function.Periodic (u t) (2*π)) ∧
+      w 0 = f ∧ (∀ t, (∫ x in (0:ℝ)..2*π, u t x) = 0) ∧
+      (∀ t (n : ℤ), AddCircle.fourierCoeffOn two_pi_pos
+          (fun x => ((deriv (u t) x : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun x => (w t x : ℂ)) n) ∧
+      ∀ t x, deriv (fun s => w s x) t + u t x*deriv (w t) x = deriv (u t) x*w t x
+    ∃ w u, solves w u ∧ (∀ v r, solves v r → v = w ∧ r = u) ∧
+      ∀ T : ℝ, 0 < T →
+        let Q := fun s => sSup ((fun x => |deriv (u s) x|) '' Icc 0 (2*π))
+        IntervalIntegrable Q volume (-T) T ∧ ∃ C : ℝ, ∀ s ∈ Icc (-T) T,
+          √(∑ j ∈ Finset.range 4, ∫ x in (0:ℝ)..2*π, iteratedDeriv j (w s) x ^ 2) +
+            (∫ t in -T..T, Q t) ≤ C := by sorry
+
+end DeGregorio

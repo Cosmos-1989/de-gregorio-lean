@@ -29,9 +29,10 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Eighty-one selected statements from Sections 1–11. Uniqueness is proved.
+    Eighty-three selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
+    We prove global regularity when every zero has infinite order.
     The third-order energy and logarithmic vorticity estimates are proved.
     We construct the Galerkin approximations on a common interval and
     prove smoothness and the equation for their limit.
@@ -139,8 +140,9 @@ fidelity:
     The half-integer sum is evaluated by cotangent partial fractions.
     The beta integral gives the diagonal transform. We integrate the
     two mass estimates continuously in place of dyadic summation.
-    The construction of the flow and the derivation of the hypotheses
-    on the localized profiles remain outside this selection.
+    The flow is constructed by Picard iteration, exact secant identities
+    and a smoothness argument. The derivation of the local profile
+    hypotheses from the general evolution remains open.
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex (GPT-6)"]
@@ -617,4 +619,16 @@ alignment:
       module: "DeGregorio.EndpointContinuation"
       status: "adapted"
       note: "Even a uniform bound along a sequence of regular times tending to the endpoint suffices. The fields are smooth extensions with the equation required on the stated open interval."
+      comparator_config: "comparator/sobolev.json"
+    - source: "Sections 1 and 2, existence and uniqueness of the characteristic lift"
+      lean: "DeGregorio.Characteristics.characteristic_lift"
+      module: "DeGregorio.MotionStatement"
+      status: "adapted"
+      note: "Arbitrary smooth periodic velocities on a compact interval. Includes the Jacobian and uniqueness for individual trajectories."
+      comparator_config: "comparator/sobolev.json"
+    - source: "Theorem 1.1 for data with only flat zeros"
+      lean: "DeGregorio.global_flat_zeros"
+      module: "DeGregorio.FlatGlobalStatement"
+      status: "adapted"
+      note: "Full smooth existence, uniqueness, normalization and finite-strip bounds in both time directions. Every zero must be of infinite order."
       comparator_config: "comparator/sobolev.json"

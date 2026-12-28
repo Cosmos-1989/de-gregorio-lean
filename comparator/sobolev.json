@@ -7,7 +7,9 @@
     "DeGregorio.Sobolev.vorticity_criterion",
     "DeGregorio.Galerkin.common_interval",
     "DeGregorio.Galerkin.local_existence",
-    "DeGregorio.Patch.continuation"
+    "DeGregorio.Patch.continuation",
+    "DeGregorio.Characteristics.characteristic_lift",
+    "DeGregorio.global_flat_zeros"
   ],
   "permitted_axioms": [
     "propext",

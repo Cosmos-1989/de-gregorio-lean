@@ -9,11 +9,8 @@ open Real Set MeasureTheory Filter Topology
 namespace DeGregorio.Patch
 open Galerkin Sobolev
 
-theorem terminal_of_failure (h : ¬ GlobalRegularity) :
-    ∃ f w u T, SmoothDatum f ∧ Terminal f w u T := by
-  rw [regularity_iff_finite_forward,FiniteForwardExistence] at h
-  push Not at h
-  obtain ⟨f,hf,b,hb,e⟩ := h
+theorem terminal_of_missed {f : ℝ → ℝ} (hf : SmoothDatum f) {b : ℝ} (hb : 0 ≤ b)
+    (e : ∀ q : Patch f, ¬ q.covers b) : ∃ w u T, Terminal f w u T := by
   obtain ⟨p,_,_⟩ := patch hf le_rfl
   let A := Set.range (fun q : Patch f => q.right)
   let T := sSup A
@@ -30,12 +27,20 @@ theorem terminal_of_failure (h : ¬ GlobalRegularity) :
       exact ⟨q,fun _ => ⟨q.around.1.trans_le hm.1,hq⟩⟩
     · exact ⟨p,fun ht => (hm ht).elim⟩
   choose q hq using ex
-  refine ⟨f,fun t => (q t).w t,fun t => (q t).u t,T,hf,ht,?_,hu⟩
+  refine ⟨fun t => (q t).w t,fun t => (q t).u t,T,ht,?_,hu⟩
   intro t hm
   refine ⟨q t,hq t hm,?_⟩
   intro s hs
   exact (q t).agree (q s) ⟨(q t).around.1.trans_le hs.1,hs.2.trans_lt (hq t hm).2⟩
     (hq s ⟨hs.1,hs.2.trans_lt hm.2⟩)
+
+theorem terminal_of_failure (h : ¬ GlobalRegularity) :
+    ∃ f w u T, SmoothDatum f ∧ Terminal f w u T := by
+  rw [regularity_iff_finite_forward,FiniteForwardExistence] at h
+  push Not at h
+  obtain ⟨f,hf,b,hb,e⟩ := h
+  obtain ⟨w,u,T,ht⟩ := terminal_of_missed hf hb e
+  exact ⟨f,w,u,T,hf,ht⟩
 
 theorem regularity_of_bound
     (h : ∀ f w u T, SmoothDatum f → Forward f w u T → 0 < T →

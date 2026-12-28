@@ -6,7 +6,7 @@ A partial Lean 4 formalization of [Zhenyu Sun, *Global regularity for the period
 De Gregorio equation*, v1](https://doi.org/10.5281/zenodo.25487125).
 The target is Theorem 1.1 for **every smooth real periodic datum**, including
 arbitrary mean, accumulating zeros and zero intervals.
-**Local existence and uniqueness are proved. Global existence for arbitrary data remains open in this development.**
+**Local existence and uniqueness are proved for all data. Global regularity is proved when every zero is flat. The general case remains open in this development.**
 
 ## The equation and the pressure
 
@@ -160,6 +160,39 @@ forward interval. At every time in such an interval,
 $$
 (T-t)(1+E(t))\ge\frac{1}{992}.
 $$
+
+## Characteristics and a global case
+
+[MotionStatement](DeGregorio/MotionStatement.lean) constructs the smooth
+lift for every smooth periodic velocity on every finite forward interval.
+The label difference factors as the initial difference times the
+exponential of an integral of the average strain between the two paths.
+[JointDerivative](DeGregorio/JointDerivative.lean) uses this factorization
+and the time increment to obtain the full derivative. Averaging on a
+fixed interval proves smooth dependence on both variables.
+[CompatibleFlow](DeGregorio/CompatibleFlow.lean) uses trajectory
+uniqueness to identify the flows on overlapping intervals.
+
+[FlatGlobalStatement](DeGregorio/FlatGlobalStatement.lean) proves all
+conclusions of Theorem 1.1 for data such that
+
+$$
+f(x)=0\ \Longrightarrow\ f^{(j)}(x)=0\quad\text{for every } j\ge0.
+$$
+
+The condition includes nowhere-zero data, flat isolated zeros and
+arbitrary closed zero sets without isolated points. The last inclusion
+uses repeated Rolle's theorem. The proof works in both time directions.
+
+Indeed, [LateInterval](DeGregorio/LateInterval.lean) restarts a
+hypothetical finite-time obstruction close enough to its endpoint
+to apply the flat-label estimate. The logarithmic continuation bound
+forces unbounded vorticity on this interval. By compactness, some label
+is exceptional. Every exceptional label is a nonflat zero.
+[FlatTransport](DeGregorio/FlatTransport.lean) transports flatness
+through the exact identity $w(t,X(t,a))=w(0,a)X_a(t,a)$ with $X_a>0$.
+Thus [the obstruction](DeGregorio/FlatGlobal.lean) would already
+require a nonflat zero of the original datum.
 
 ## Expansion near a flat label
 
@@ -800,7 +833,7 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed includes construction of a smooth flow,
+Work still needed includes the auxiliary transport estimates,
 the distortion and localization arguments, and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
@@ -832,7 +865,7 @@ statement files [Challenge](Challenge.lean),
 [FisherChallenge](FisherChallenge.lean), [MomentChallenge](MomentChallenge.lean),
 [DistortionChallenge](DistortionChallenge.lean) and [SobolevChallenge](SobolevChallenge.lean)
 import only Mathlib. Their
-eighty-one deliberate `sorry` markers are confined to the statements.
+eighty-three deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -863,7 +896,8 @@ The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, 
 the signed gap, the spectral estimates and the simultaneous comparison.
 The [sixth](comparator/distortion.json) checks the trace, mass estimates, strain-time averaging and same-sign interactions.
 The [seventh](comparator/sobolev.json) checks interpolation, the third-order energy,
-the vorticity criterion, the approximations, smooth local existence and continuation.
+the vorticity criterion, the approximations, smooth local existence, continuation,
+the characteristic lift and global regularity for data with only flat zeros.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
