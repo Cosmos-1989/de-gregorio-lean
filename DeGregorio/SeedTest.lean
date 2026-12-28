@@ -1,5 +1,6 @@
 module
 public import DeGregorio.SeedWidth
+public import DeGregorio.OrderedBudget
 
 /-! # The same strip tests simple and multiple zeros -/
 
@@ -17,6 +18,7 @@ structure Witness (w X v : Field) (z R T K γ H : ℝ) (b : ℝ → ℝ) : Prop 
     Tube.AtZero (w t) (v t) (X t z) K R (b t) γ σ ∧ Tube.Inner (w t) (X t z) K (3*b t)
   integrable : IntervalIntegrable (draw v) volume 0 T
   total : (∫ s in (0:ℝ)..T, draw v s) ≤ H*size R
+  retained : ∀ t ∈ Icc 0 T, ordered (v t) (cutoff R) ≤ H*size R
 
 theorem draw_le (w : Field) (t : ℝ) : draw w t ≤ Material.energy w t := by
   unfold draw Material.energy
@@ -35,10 +37,13 @@ theorem inserted (hz : deriv (w 0) z = 0) :
   have hk := d.outer_one.trans (d.price_one hr)
   have h₀ : 1 ≤ R := by linarith only [e.level]
   have hp := (d.scale hr).level
-  have ht := hv.integrated (by rw [mul_div_cancel₀ _ hp.ne']; exact d.narrow)
+  have ha : R*(d.a/R) ≤ 1 := by rw [mul_div_cancel₀ _ hp.ne']; exact d.narrow
+  have ht := hv.integrated ha
   have hb := p.profile.pos
   refine ⟨activeProfile V X z R (d.a/R),?_,ht.1,
-    ht.2.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (zero_le_one.trans (size_one h₀)))⟩
+    ht.2.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (zero_le_one.trans (size_one h₀))),
+    fun _ hs => (hv.kept ha hs).trans (mul_le_mul_of_nonneg_right (le_max_right _ _)
+      (zero_le_one.trans (size_one h₀)))⟩
   intro s hs
   have hi := hv.insert.now hv.series hs
   rw [gamma,ite_eq_left hz]
@@ -71,7 +76,10 @@ theorem unchanged (hz : deriv (w 0) z ≠ 0) :
       exact draw_le w t
   refine ⟨?_,hi,(intervalIntegral.integral_mono_on h.flow.time hi hu.2.1
     (fun s _ => draw_le w s)).trans (hu.2.2.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
-      (zero_le_one.trans (size_one h₀))))⟩
+      (zero_le_one.trans (size_one h₀)))),fun t hs' =>
+      (p.retained (h.shrink hs') ((le_max_left _ _).trans (d.range hr).1)).trans
+        (mul_le_mul_of_nonneg_right (p.price_cap.trans (le_max_left _ _))
+          (zero_le_one.trans (size_one h₀)))⟩
   intro s ht
   rw [gamma,ite_eq_right hz]
   have hb := d.geometry h e hr ht

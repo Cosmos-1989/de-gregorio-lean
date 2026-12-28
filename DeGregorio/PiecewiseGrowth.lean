@@ -9,7 +9,7 @@ open Real Set MeasureTheory Filter Topology
 namespace DeGregorio.Material
 
 
-theorem controlled_switches {T C : ℝ} {i : ℝ → ℕ} {F P : ℕ → ℝ → ℝ} {G : ℝ → ℝ}
+theorem joint_switches {T C : ℝ} {i : ℝ → ℕ} {F P : ℕ → ℝ → ℝ} {G : ℝ → ℝ}
     (ht : 0 ≤ T) (hT : T ≤ 1)
     (hi : MonotoneOn i (Icc 0 T)) (h₀ : i 0 = 0)
     (hC : 0 ≤ C) (hc : ∀ n, ContinuousOn (F n) (Icc 0 T))
@@ -20,7 +20,7 @@ theorem controlled_switches {T C : ℝ} {i : ℝ → ℕ} {F P : ℕ → ℝ →
     (hp' : ∀ t ∈ Icc 0 T, 0 ≤ P (i t) t)
     (hd : ∀ t ∈ Ioo 0 T, ∃ d : ℝ, HasDerivAt (F (i t)) d t ∧
       d + P (i t) t ≤ C*F (i t) t + G t) :
-    (∫ t in (0:ℝ)..T, P (i t) t) ≤ exp C * (F 0 0 + ∫ t in (0:ℝ)..T, G t) := by
+    F (i T) T + (∫ t in (0:ℝ)..T, P (i t) t) ≤ exp C * (F 0 0 + ∫ t in (0:ℝ)..T, G t) := by
   let W (t : ℝ) := exp (-C*t)
   let L (t : ℝ) := G t - exp (-C)*P (i t) t
   let E (n : ℕ) (t : ℝ) := W t*F n t
@@ -72,6 +72,24 @@ theorem controlled_switches {T C : ℝ} {i : ℝ → ℕ} {F P : ℕ → ℝ →
   rw [intervalIntegral.integral_sub hg (hiP.const_mul _),
     intervalIntegral.integral_const_mul,exp_neg] at hb
   rw [← inv_mul_le_iff₀ (exp_pos C)]
-  linarith only [hb,mul_nonneg (exp_pos (-C*T)).le he]
+  have hw : (exp C)⁻¹ ≤ exp (-C*T) := by
+    rw [← exp_neg]
+    exact exp_le_exp.mpr (by linarith only [mul_le_mul_of_nonneg_left hT hC])
+  linarith only [hb,mul_le_mul_of_nonneg_right hw he]
+
+theorem controlled_switches {T C : ℝ} {i : ℝ → ℕ} {F P : ℕ → ℝ → ℝ} {G : ℝ → ℝ}
+    (ht : 0 ≤ T) (hT : T ≤ 1)
+    (hi : MonotoneOn i (Icc 0 T)) (h₀ : i 0 = 0)
+    (hC : 0 ≤ C) (hc : ∀ n, ContinuousOn (F n) (Icc 0 T))
+    (hj : ∀ n t, t ∈ Icc 0 T → i t ≤ n → F (n+1) t ≤ F n t)
+    (he : 0 ≤ F (i T) T) (hg : IntervalIntegrable G volume 0 T)
+    (hg' : ∀ t ∈ Icc 0 T, 0 ≤ G t)
+    (hp : ∀ n, IntervalIntegrable (P n) volume 0 T)
+    (hp' : ∀ t ∈ Icc 0 T, 0 ≤ P (i t) t)
+    (hd : ∀ t ∈ Ioo 0 T, ∃ d : ℝ, HasDerivAt (F (i t)) d t ∧
+      d + P (i t) t ≤ C*F (i t) t + G t) :
+    (∫ t in (0:ℝ)..T, P (i t) t) ≤ exp C * (F 0 0 + ∫ t in (0:ℝ)..T, G t) := by
+  exact (le_add_of_nonneg_left he).trans
+    (joint_switches ht hT hi h₀ hC hc hj he hg hg' hp hp' hd)
 
 end DeGregorio.Material

@@ -789,6 +789,26 @@ Write $K=B(1+\log R)^3$. Whenever $Q\ge4\max(M,K)$ we have
 $\gamma Q^7\le256K^2R^2M^3D$ with $\gamma>0$ fixed by the datum
 at this label.
 
+[OrderedBudget](DeGregorio/OrderedBudget.lean) also bounds the
+retained ordered integral at cutoff $R^{-10}$ at every time.
+The differential estimate uses the smaller cutoff $R^{-20}$.
+
+### Two consequences of the time budget
+
+For the logarithmic Sobolev norm, [HeightDensity](DeGregorio/HeightDensity.lean)
+uses $y\le1+y^6$ with $y=\sqrt{RM}/R^{17/30}$. Its sixth power is
+$M^3/R^{2/5}$, whose integral is bounded by a cubic logarithm.
+[HeightStatement](DeGregorio/HeightStatement.lean) bounds the logarithmic
+norm and the time integral of the spatial suprema of vorticity and strain by
+$C R^{17/30}(1+\log R)^4$. The reference zero can have any order.
+The mass is at most $C R^{1/5}(1+\log R)^2$.
+
+At an isolated expanding zero, [StrainMoment](DeGregorio/StrainMoment.lean)
+controls $\int Q^{7/2}$ at power $7/5$. Splitting at $Q=R^{2/5}$ gives
+powers $2/5$ and $4/5$ for the first and second moments. In
+[PaymentStatement](DeGregorio/PaymentStatement.lean) these three
+estimates carry a common factor $(1+\log R)^{12}$.
+
 ### Averaging at the strain time scale
 
 [StrainTime](DeGregorio/StrainTime.lean) obtains
@@ -964,8 +984,7 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed includes the integrated strain bounds, the improved
-distortion and localization arguments, and the geometric estimate
+Work still needed includes the improved distortion and localization arguments, and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
 
@@ -998,7 +1017,7 @@ statement files [Challenge](Challenge.lean),
 [AuxiliaryChallenge](AuxiliaryChallenge.lean), [SwitchingChallenge](SwitchingChallenge.lean)
 and [ActiveChallenge](ActiveChallenge.lean)
 import only Mathlib. Their
-ninety-three deliberate `sorry` markers are confined to the statements.
+ninety-five deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -1040,7 +1059,7 @@ the characteristic lift, global regularity for data with only flat zeros,
 material intervals and the sum of the positive crossing flux.
 The [eighth](comparator/auxiliary.json) checks the negative flux, the two-fifths estimate, the linear insertion and the source error.
 The [ninth](comparator/switching.json) checks the dyadic update and integration across jumps.
-The [tenth](comparator/active.json) checks the uniform active test at the running maximum.
+The [tenth](comparator/active.json) checks the active test, the height bound and the strain and pressure moments.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

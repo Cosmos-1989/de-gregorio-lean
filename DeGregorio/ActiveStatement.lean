@@ -54,6 +54,8 @@ theorem active_strip (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
       let b := X t z
       let n := ⌈log 4+1-log (a t)⌉₊
       let F := (2*exp 1)^(5/2:ℝ)*(3*exp 1*((n:ℝ)+1))
+      (∫ x in (0:ℝ)..2*π, max (v t x) 0 *
+        ∫ r in Ioi ((R^10)⁻¹), max (-v t (x+r)) 0 / r^4) ≤ C*(R^(2/5:ℝ)*L^3) ∧
       Continuous (v t) ∧ Function.Periodic (v t) (2*π) ∧ diss (v t) ≠ ⊤ ∧
       0 < a t ∧ a t ≤ 2*π ∧ 2*F*q t ≤ K*R*a t ∧
       (∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ r ∈ Icc 0 (4*a t),
@@ -81,7 +83,7 @@ theorem active_strip (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
   intro L q K
   refine ⟨v,d.strip X R,hv.integrable,hv.total,fun t ht' => ?_⟩
   obtain ⟨σ,hs',hi'⟩ := hv.test t ht'
-  exact ⟨hs'.test_cont,hs'.per,hs'.finite,hs'.core.length,hs'.short,d.price_test g e hd ht',
+  exact ⟨hv.retained t ht',hs'.test_cont,hs'.per,hs'.finite,hs'.core.length,hs'.short,d.price_test g e hd ht',
     ⟨σ,hs'.core.direction,fun r h' => ⟨hs'.core.plus r h',hs'.core.minus r h'⟩⟩,
     hi'.local_bound,hs'.loss,d.seventh g e hd hv ht'⟩
 

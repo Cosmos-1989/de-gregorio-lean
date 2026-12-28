@@ -2,7 +2,9 @@
   "challenge_module": "ActiveChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "DeGregorio.Material.active_strip"
+    "DeGregorio.Material.active_strip",
+    "DeGregorio.Material.sublinear_height",
+    "DeGregorio.Material.growing_strain"
   ],
   "permitted_axioms": [
     "propext",

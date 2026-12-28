@@ -107,6 +107,8 @@ theorem active_strip (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
       let b := X t z
       let n := ⌈log 4+1-log (a t)⌉₊
       let F := (2*exp 1)^(5/2:ℝ)*(3*exp 1*((n:ℝ)+1))
+      (∫ x in (0:ℝ)..2*π, max (v t x) 0 *
+        ∫ r in Ioi ((R^10)⁻¹), max (-v t (x+r)) 0 / r^4) ≤ C*(R^(2/5:ℝ)*L^3) ∧
       Continuous (v t) ∧ Function.Periodic (v t) (2*π) ∧ diss (v t) ≠ ⊤ ∧
       0 < a t ∧ a t ≤ 2*π ∧ 2*F*q t ≤ K*R*a t ∧
       (∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ r ∈ Icc 0 (4*a t),
@@ -115,5 +117,78 @@ theorem active_strip (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
       (∀ x, |x-b| ≤ 2 → min (|w t x|) (|w t x-v t x|) ≤ K * |x-b| / R ∨
         (max (w t x) 0 ≤ max (v t x) 0 ∧ max (-w t x) 0 ≤ max (-v t x) 0)) ∧
       (4*M ≤ q t → 4*K ≤ q t → γ*q t^7 ≤ 256*K^2*R^2*M^3*D t) := by sorry
+
+end DeGregorio.Material
+
+namespace DeGregorio.Material
+
+/-- Section 6, logarithmic height and integrated strain. -/
+theorem sublinear_height (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (pf : Function.Periodic f (2*π)) (z U K₀ K₁ : ℝ) (hz : f z = 0) (hk : exp 1 ≤ K₀)
+    (hc : Fisher.coefficient f z (sSup ((fun x => |deriv f x|) '' Icc 0 (2*π))) ≤ K₁) :
+    ∃ A C : ℝ, 1024 ≤ A ∧ 1 ≤ C ∧ ∀ (w u X : ℝ → ℝ → ℝ) (T : ℝ) (_hT : 0 ≤ T)
+    (_hw : ContDiff ℝ ∞ (Function.uncurry w)) (_hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (_hx : ContDiff ℝ ∞ (Function.uncurry X))
+    (_pw : ∀ t, Function.Periodic (w t) (2*π)) (_pu : ∀ t, Function.Periodic (u t) (2*π))
+    (_h₀ : ∀ x, X 0 x = x)
+    (_he : ∀ t ∈ Icc 0 T, ∀ x, deriv (fun s => w s x) t + u t x * deriv (w t) x =
+      deriv (u t) x * w t x)
+    (_ho : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x))
+    (_hh : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((deriv (u s) x : ℝ) : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w s x : ℂ)) n)
+    (_hi : w 0 = f) (_hU : ∀ y, w 0 y = 0 → |deriv (u 0) y| ≤ U)
+    (m R : ℝ) (_hm : (AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((w 0 x : ℝ) : ℂ)) 0).re = m)
+    (_ht : T ≤ 1/(100*(1+m^2))) (_hs : 100*(10*(1+|m|))*T ≤ 1)
+    (_hr : A ≤ R) (_he : R = max (exp 1)
+      (sSup ((fun t => Fisher.level (w t) (X t z) K₀ K₁) '' Icc 0 T))),
+    let L := 1+log R
+    let sup := fun g : ℝ → ℝ => sSup ((fun x => |g x|) '' Icc 0 (2*π))
+    ∀ s ∈ Icc 0 T,
+      Fisher.mass (w s) ≤ A*R^(1/5:ℝ)*L^2 ∧
+      log (K₀+Fisher.norm3 (w s)) ≤ C*(R^(17/30:ℝ)*L^4) ∧
+      (∫ t in (0:ℝ)..s, 1+sup (w t)+sup (deriv (u t))) ≤ C*(R^(17/30:ℝ)*L^4) := by sorry
+
+end DeGregorio.Material
+
+namespace DeGregorio.Material
+
+/-- Section 8, moments on an expanding trajectory. -/
+theorem growing_strain (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (pf : Function.Periodic f (2*π)) (z U : ℝ) (hz : f z = 0)
+    (hi : ∀ᶠ y in 𝓝 z, f y = 0 → y = z) :
+    ∃ A B : ℝ, 1024 ≤ A ∧ 1 ≤ B ∧ ∀ (w u X : ℝ → ℝ → ℝ) (T : ℝ) (_hT : 0 ≤ T)
+    (_hw : ContDiff ℝ ∞ (Function.uncurry w)) (_hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (_hx : ContDiff ℝ ∞ (Function.uncurry X))
+    (_pw : ∀ t, Function.Periodic (w t) (2*π)) (_pu : ∀ t, Function.Periodic (u t) (2*π))
+    (_h₀ : ∀ x, X 0 x = x)
+    (_he : ∀ t ∈ Icc 0 T, ∀ x, deriv (fun s => w s x) t + u t x * deriv (w t) x =
+      deriv (u t) x * w t x)
+    (_ho : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x))
+    (_hh : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((deriv (u s) x : ℝ) : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w s x : ℂ)) n)
+    (_hi : w 0 = f) (_hU : ∀ y, w 0 y = 0 → |deriv (u 0) y| ≤ U)
+    (m R : ℝ) (_hm : (AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((w 0 x : ℝ) : ℂ)) 0).re = m)
+    (_ht : T ≤ 1/(100*(1+m^2))) (_hs : 100*(10*(1+|m|))*T ≤ 1)
+    (_ha : ∀ t ∈ Icc 0 T, 1 ≤ deriv (u t) (X t z))
+    (K₀ K₁ : ℝ) (_hk : exp 1 ≤ K₀)
+    (_hc : Fisher.coefficient f z (sSup ((fun x => |deriv f x|) '' Icc 0 (2*π))) ≤ K₁)
+    (_hr : A ≤ R) (_he : R = max (exp 1)
+      (sSup ((fun t => Fisher.level (w t) (X t z) K₀ K₁) '' Icc 0 T))),
+    let q := fun t => deriv (u t) (X t z)
+    let C := B*(1+log R)^12
+    (∫ t in (0:ℝ)..T, √(q t^7)) ≤ C*R^(7/5:ℝ) ∧
+    (∫ t in (0:ℝ)..T, q t) ≤ C*R^(2/5:ℝ) ∧
+    (∫ t in (0:ℝ)..T, q t^2) ≤ C*R^(4/5:ℝ) ∧
+    ∃ P : ℝ → ℝ, ContinuousOn P (Icc 0 T) ∧
+      (∀ t ∈ Icc 0 T, 0 ≤ P t ∧ HasDerivAt q ((q t^2+m^2)/2-P t) t) ∧
+      (∫ t in (0:ℝ)..T, 1+P t) ≤ 2*C*R^(4/5:ℝ) ∧
+      (∫ t in (0:ℝ)..T, (1+P t)/q t) ≤ 2*C*R^(2/5:ℝ) ∧
+      (∫ t in (0:ℝ)..T, (1+P t)/q t^2) ≤ 1+(2+m^2)*T := by sorry
 
 end DeGregorio.Material

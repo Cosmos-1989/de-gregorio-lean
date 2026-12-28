@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Ninety-three selected statements from Sections 1–11. Uniqueness is proved.
+    Ninety-five selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -87,7 +87,10 @@ status:
     is proved with a quarter power and a smaller inner cutoff.
     We integrate the estimate through all profile changes. At every
     isolated expanding zero the same auxiliary field controls all
-    radii and satisfies the integrated two-fifths bound.
+    radii and satisfies the integrated two-fifths bound. The retained
+    integral satisfies the same bound at every intermediate time.
+    We prove the sublinear logarithmic height estimate and the time
+    moments of strain and pressure at an isolated expanding zero.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -705,5 +708,17 @@ alignment:
       lean: "DeGregorio.Material.active_strip"
       module: "DeGregorio.ActiveStatement"
       status: "adapted"
-      note: "One field tests every radius and has integrated dissipation at the two-fifths scale. The constants precede the solution and its terminal time."
+      note: "A single field tests every radius. Both retained energy and integrated dissipation have the two-fifths bound. The constants precede the solution and its terminal time."
+      comparator_config: "comparator/active.json"
+    - source: "Section 6, logarithmic height and integrated strain"
+      lean: "DeGregorio.Material.sublinear_height"
+      module: "DeGregorio.HeightStatement"
+      status: "adapted"
+      note: "A sixth-power comparison and the third-order energy bound give the exponent 17/30 on every prefix."
+      comparator_config: "comparator/active.json"
+    - source: "Section 8, moments on an expanding trajectory"
+      lean: "DeGregorio.Material.growing_strain"
+      module: "DeGregorio.PaymentStatement"
+      status: "adapted"
+      note: "The first, second and seven-halves strain moments and three pressure integrals follow from the actual running maximum."
       comparator_config: "comparator/active.json"
