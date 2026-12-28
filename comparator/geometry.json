@@ -5,7 +5,9 @@
     "DeGregorio.Local.unique_assignment",
     "DeGregorio.Local.parallel_rays",
     "DeGregorio.Local.masked_endpoint",
-    "DeGregorio.Local.disjoint_hardy"
+    "DeGregorio.Local.disjoint_hardy",
+    "DeGregorio.Local.material_change",
+    "DeGregorio.Local.moving_moment"
   ],
   "permitted_axioms": [
     "propext",

@@ -1153,8 +1153,29 @@ uses the cap at most once. [AssignedTime](DeGregorio/AssignedTime.lean)
 therefore gives $B_{\rm loc}\le\mathcal F+C\log(K_0+\|w\|_{H^3})$
 on every regular prefix with the same labels and constant.
 
-The remaining localization step is the differential inequality with
-the omitted and off-diagonal sources.
+### Moving the cutoff
+
+In [RayIncrement](DeGregorio/RayIncrement.lean), let $\phi$ be
+the map of radii and $J=\phi'$. If $v_t(\phi(r))=v_0(r)J(r)$, both
+rays have the same slope $s$ at zero. Comparing the physical cutoff
+$\phi(\eta)$ with the initial cutoff $\eta$ gives
+
+$$
+B(v_t)-B(v_0)=s\log J(0)+
+\int_0^{2\pi}v_0(r)\left(\frac{J(r)^2}{\phi(r)^2}-\frac1{r^2}\right)dr .
+$$
+
+[CarriedArm](DeGregorio/CarriedArm.lean) proves the transport law
+even when whole arcs have been removed. The derivative of the
+integrand is bounded on each compact time interval. The cancellation
+uses one power of the radius from $v_t$ and another from
+$U'_t(r)-U_t(r)/r$. [MovingStatement](DeGregorio/MovingStatement.lean)
+proves the formula with boundary flux $s u_x(t,b(t))$, including
+one-sided time derivatives at the two endpoints.
+
+[StaticReduction](DeGregorio/StaticReduction.lean) reduces the main theorem
+to the spatial upper bound for the corrected derivative, including the
+omitted and off-diagonal sources. This estimate remains open.
 No project axiom supplies any missing result.
 
 ## Reproduce
@@ -1187,7 +1208,7 @@ statement files [Challenge](Challenge.lean),
 [ActiveChallenge](ActiveChallenge.lean), [LocalizationChallenge](LocalizationChallenge.lean)
 and [GeometryChallenge](GeometryChallenge.lean)
 import only Mathlib. Their
-110 deliberate `sorry` markers are confined to the statements.
+112 deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 

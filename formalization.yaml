@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    110 selected statements from Sections 1–11. Uniqueness is proved.
+    112 selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -115,6 +115,9 @@ status:
     the transported profiles over the entire terminal interval.
     The sum of the localized finite parts is bounded by one Fisher
     finite part plus a logarithmic error on that interval.
+    We differentiate each assigned finite part on a closed time
+    interval. The proof reduces global regularity to a spatial
+    estimate for the derivative of the corrected Fisher functional.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -832,4 +835,16 @@ alignment:
       module: "DeGregorio.AssignedStatement"
       status: "adapted"
       note: "Both orientations meet at the same marked point. Disjoint open intervals use the capped Fisher integral at most once."
+      comparator_config: "comparator/geometry.json"
+    - source: "Section 9, the material cutoff correction"
+      lean: "DeGregorio.Local.material_change"
+      module: "DeGregorio.MovingStatement"
+      status: "adapted"
+      note: "The Jacobian multiplies the slope through its logarithm. The two finite parts are specified by explicit convergent integrals."
+      comparator_config: "comparator/geometry.json"
+    - source: "Section 9, derivative of an assigned moment"
+      lean: "DeGregorio.Local.moving_moment"
+      module: "DeGregorio.MovingStatement"
+      status: "adapted"
+      note: "This includes both orientations and the slope flux. The derivative is continuous and holds within the closed time interval."
       comparator_config: "comparator/geometry.json"
