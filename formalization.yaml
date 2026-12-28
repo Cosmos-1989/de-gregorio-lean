@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Ninety-nine selected statements from Sections 1–11. Uniqueness is proved.
+    101 selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -99,6 +99,10 @@ status:
     enlarged material interval estimate. A rough integral bound on a
     continuous majorant of the level and these energies implies the
     sublinear same-sign estimate with exponent 134/135.
+    For the full moments we clip bounded values and sum over all sign arcs,
+    losing one logarithm of the instantaneous level. We prove a one-sided
+    spatial comparison and construct finite families of transported labels
+    that satisfy its covering and separation hypotheses.
     A proof of (11.1) at sufficiently large levels would give global
     regularity. Deriving that inequality remains open.
   sorry_count: 0
@@ -753,3 +757,15 @@ alignment:
       status: "adapted"
       note: "The majorant V and its integral bound are hypotheses. The enlarged radius, spatial tests, pressure estimate and all other bounds follow from the flow."
       comparator_config: "comparator/active.json"
+    - source: "Section 8, short pairs with a bounded endpoint"
+      lean: "DeGregorio.Crossing.clipped_estimate"
+      module: "DeGregorio.WindowStatement"
+      status: "adapted"
+      note: "Clipping the opposite sign product on each arc gives a bound of order Y times log(e Y). It applies to countably many arcs, without a uniform lower bound on their lengths."
+      comparator_config: "comparator/localization.json"
+    - source: "Section 8, the signed source and the full centered forms"
+      lean: "DeGregorio.Crossing.full_source"
+      module: "DeGregorio.WindowStatement"
+      status: "adapted"
+      note: "The comparison is one-sided. Large values are assumed covered or separated. MoveWindows proves both conditions for a transported family of retained and exceptional labels."
+      comparator_config: "comparator/localization.json"

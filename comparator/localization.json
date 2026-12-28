@@ -1,0 +1,13 @@
+{
+  "challenge_module": "LocalizationChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Crossing.clipped_estimate",
+    "DeGregorio.Crossing.full_source"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

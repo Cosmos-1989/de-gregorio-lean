@@ -930,6 +930,28 @@ $\int_0^t A_z\le C R^{134/135}(1+\log R)^{50}$. The constant can
 depend on $B$ and the initial data. Deriving the hypothesis on $V$
 requires the full moment argument.
 
+### Recovering the full source from large values
+
+At separation $r$, a point on a sign arc that sees the opposite sign
+must be within $r$ of an endpoint. [EdgeSum](DeGregorio/EdgeSum.lean)
+uses the summable linear bounds on the arcs to control
+$\min\{[-w(x)w(x+r)]_+,W|w(x)|\}$ and its reverse. After division by
+$r^3$ the bound is $16K_1 YW\,Y/(1+Yr)$. Integrating to $\pi$ costs
+$64K_1 YW(1+\log Y)$. This logarithmic loss fits the time integral
+in the continuation estimate.
+
+[QuadrantSlices](DeGregorio/QuadrantSlices.lean) converts pairs across
+a center into windows $z-r<x<z$ at fixed separation. The contribution of
+larger separations is bounded by the square of one period of mass.
+For the positive order of opposite signs it suffices to cover each
+large pair at least once. Each extra negative contribution of a centered
+form comes from equal signs. Such a large pair straddles an active label.
+[MoveWindows](DeGregorio/MoveWindows.lean) constructs both covers using
+a fixed finite collection of labels, allowing periodic copies.
+[WindowStatement](DeGregorio/WindowStatement.lean) states the resulting
+one-sided comparison. Multiplicity in this argument is harmless for the
+full moments. The localized argument needs a separate disjoint assignment.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -1083,9 +1105,9 @@ statement files [Challenge](Challenge.lean),
 [FisherChallenge](FisherChallenge.lean), [MomentChallenge](MomentChallenge.lean),
 [DistortionChallenge](DistortionChallenge.lean), [SobolevChallenge](SobolevChallenge.lean),
 [AuxiliaryChallenge](AuxiliaryChallenge.lean), [SwitchingChallenge](SwitchingChallenge.lean)
-and [ActiveChallenge](ActiveChallenge.lean)
+[ActiveChallenge](ActiveChallenge.lean) and [LocalizationChallenge](LocalizationChallenge.lean)
 import only Mathlib. Their
-ninety-nine deliberate `sorry` markers are confined to the statements.
+101 deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -1109,6 +1131,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh comparator/switching.json
 # In a tenth fresh checkout
 ./scripts/compare.sh comparator/active.json
+# In an eleventh fresh checkout
+./scripts/compare.sh comparator/localization.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
@@ -1117,7 +1141,7 @@ the travelling wave, two flat-label estimates, the finite reduction,
 the backward strain inequalities, five statements on ordered pairs
 and the Hilbert transform on the universal cover.
 The [third](comparator/ray.json) checks fourteen results on ray energy, mass, the two kernels, dissipation and strain.
-The [fourth](comparator/fisher.json) checks twelve results on root slopes, Fisher information, strain and Hardy estimates.
+The [fourth](comparator/fisher.json) checks thirteen results on root slopes, Fisher information, strain and Hardy estimates.
 The [fifth](comparator/moment.json) checks the signed moment, the periodic ray, the energy decomposition,
 the signed gap, the spectral estimates and the simultaneous comparison.
 The [sixth](comparator/distortion.json) checks the trace, mass estimates, strain-time averaging and same-sign interactions.
@@ -1126,8 +1150,9 @@ the vorticity criterion, the approximations, smooth local existence, continuatio
 the characteristic lift, global regularity for data with only flat zeros,
 material intervals and the sum of the positive crossing flux.
 The [eighth](comparator/auxiliary.json) checks the negative flux, the two-fifths estimate, the linear insertion and the source error.
-The [ninth](comparator/switching.json) checks the dyadic update and integration across jumps.
-The [tenth](comparator/active.json) checks the active test, height, strain and pressure moments, the first same-sign gain and the large-level criterion.
+The [ninth](comparator/switching.json) checks the dyadic update, integration across jumps and the improved modulus.
+The [tenth](comparator/active.json) checks the active test, height, strain and pressure moments, both same-sign gains and the large-level criterion.
+The [eleventh](comparator/localization.json) checks clipping and the full source bound.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check
