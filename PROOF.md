@@ -45,6 +45,47 @@ and [Advection](DeGregorio/Advection.lean) account for the zero mode and
 the pressure. [Lagrangian](DeGregorio/Lagrangian.lean) derives the
 inverse-cube equation for the reciprocal square root of the Jacobian.
 
+## The equation in vorticity alone
+
+The paper specifies a smooth vorticity. Why is the corresponding
+mean-zero velocity smooth in **both** variables? For a smooth periodic
+family $w$ set
+
+$$
+q(t,x)=\frac1\pi\lim_{b\to\infty}
+  \int_0^b\frac{w(t,x-r)-w(t,x+r)}r\,dr .
+$$
+
+The [periodic integral formula](DeGregorio/PeriodicHilbert.lean)
+gives the multiplier on each slice. To see how the slices fit together,
+[HilbertContinuity](DeGregorio/HilbertContinuity.lean) applies the
+pointwise transform bound to the difference $w(t)-w(s)$. Its value
+and first spatial derivative converge uniformly to zero on a period
+as $t$ tends to $s$. This proves joint continuity of $q$.
+
+For time differentiation, [HilbertPartial](DeGregorio/HilbertPartial.lean)
+starts with the integral of the proposed derivative,
+$A(t,x)=\int_0^t H(w_s(s,\cdot))(x)\,ds$. The time derivative of each
+Fourier coefficient of $A$ is the multiplier times the corresponding
+coefficient of $w_t$. Consequently $A(t)$ and $q(t)-q(0)$ have the
+same Fourier coefficients. Both are continuous and periodic, so
+they agree pointwise. The fundamental theorem of calculus now gives
+$q_t=H w_t$. Applying this argument to spatial translates gives
+$q_x=H w_x$. [HilbertSmooth](DeGregorio/HilbertSmooth.lean) combines
+the two continuous partials into a joint derivative and iterates the
+argument over the differentiability order.
+
+[NormalizedVelocity](DeGregorio/NormalizedVelocity.lean) integrates
+$q$ from zero to $x$ and subtracts the mean. The vanishing zero mode
+makes the primitive periodic. Every normalized, spatially $C^1$
+velocity with the prescribed multiplier equals this primitive.
+[VelocitySmooth](DeGregorio/VelocitySmooth.lean) writes the integral
+over a fixed interval to recover joint smoothness. Thus
+[VorticityStatement](DeGregorio/VorticityStatement.lean) can assert
+uniqueness among scalar solutions with no regularity assumptions on
+an auxiliary velocity. The scalar statement also makes integrability
+of every squared spatial derivative through order three explicit.
+
 ## Existence and uniqueness
 
 [Energy](DeGregorio/Energy.lean) proves the Hilbert contraction and the

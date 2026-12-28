@@ -1,4 +1,4 @@
 module
 public import DeGregorio
 
-/-! # Proofs of the declarations specified independently in the independent statement modules -/
+/-! # Proofs of the independent statements in the Challenge modules -/

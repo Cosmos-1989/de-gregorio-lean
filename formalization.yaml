@@ -28,13 +28,16 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The main theorem and 117 additional statements from Sections 1–11
+    The main theorem and 120 additional statements from Sections 1–11
     have independent Mathlib-only specifications. The default comparison
     checks DeGregorio.global_regularity. Its only initial data hypotheses
     are smoothness and periodicity. The velocity has mean zero at each
     time. The Fourier multiplier is imposed at every integer frequency.
     Uniqueness compares all normalized smooth solutions, without any
-    assumed bounds. The proof includes smooth local existence by
+    assumed bounds. The scalar formulation imposes smoothness only on
+    the vorticity. The two-field uniqueness theorem also allows velocities
+    which are merely continuously differentiable in space on each slice.
+    The proof includes smooth local existence by
     Fourier approximation, uniqueness, a continuation criterion,
     construction of the flow and passage from finite forward intervals
     to all real times. It derives the required analytic estimates for
@@ -57,6 +60,9 @@ automation:
 fidelity:
   divergences: >-
     Real lifts and complex Fourier coefficients specify the equation.
+    We also prove the vorticity-only version by identifying the symmetric
+    integral on the lift, establishing its joint smoothness for any smooth
+    periodic family and recovering the normalized velocity by integration.
     A finite Gram calculation followed by a summable limit replaces the
     integrals of affine tails. The Jacobian estimate contracts the full
     interval toward the test point.
@@ -126,6 +132,24 @@ alignment:
       module: "DeGregorio.Main"
       status: "proved"
       note: "Global smoothness, uniqueness among normalized smooth solutions, the full H3 bound and integrated maximum strain on each compact time interval. No assumptions on zeros or mean."
+    - source: "Section 1, Hilbert transform and the mean-zero velocity in (1.1)"
+      lean: "DeGregorio.smooth_operators"
+      module: "DeGregorio.VorticityStatement"
+      status: "proved"
+      note: "The symmetric integral converges, has the prescribed Fourier symbol and preserves joint smoothness. The normalized primitive also preserves joint smoothness."
+      comparator_config: "comparator/auxiliary.json"
+    - source: "Theorem 1.1 with vorticity as the only unknown"
+      lean: "DeGregorio.vorticity_regularity"
+      module: "DeGregorio.VorticityStatement"
+      status: "proved"
+      note: "The Hilbert transform and velocity are explicit operators. The bound includes spatial integrability of all four terms in the H3 norm."
+      comparator_config: "comparator/auxiliary.json"
+    - source: "Theorem 1.1 and the regularity of the normalized velocity"
+      lean: "DeGregorio.classical_regularity"
+      module: "DeGregorio.VorticityStatement"
+      status: "proved"
+      note: "Among competing velocities, only spatial C1 regularity at each time is assumed. Joint smoothness follows from the vorticity, the multiplier and the gauge."
+      comparator_config: "comparator/auxiliary.json"
     - source: "Section 3, integral bound on the primitive A"
       lean: "DeGregorio.Flat.radial_poincare"
       module: "DeGregorio.Radial"

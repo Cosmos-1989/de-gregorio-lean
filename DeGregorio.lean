@@ -1,5 +1,6 @@
 module
 public import DeGregorio.Main
+public import DeGregorio.VorticityStatement
 public import DeGregorio.CharacteristicStatement
 public import DeGregorio.StrictRadiusStatement
 public import DeGregorio.Gluing

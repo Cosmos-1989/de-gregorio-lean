@@ -18,6 +18,12 @@ use in the global argument. The [proof guide](PROOF.md) gives details.
   frequencies and zero on constants. Smooth Fourier inversion and
   [the periodic integral formula](DeGregorio/PeriodicHilbert.lean) connect
   this formulation to the principal value on the real lift.
+* [VorticityStatement](DeGregorio/VorticityStatement.lean) also gives
+  a formulation with only $w$ as unknown. Joint smoothness of the
+  normalized velocity follows from that of $w$. When comparing two
+  pairs, it suffices that a competing velocity be $C^1$ on each
+  spatial slice. The [operator proof](PROOF.md#the-equation-in-vorticity-alone)
+  does not require an evolution equation.
 * The Sobolev norm in the conclusion uses the sum of squared derivatives
   through order three on a period with Lebesgue measure. The supremum
   in space uses the compact interval $[0,2\pi]$. The time integral includes
@@ -33,7 +39,7 @@ use in the global argument. The [proof guide](PROOF.md) gives details.
 
 | Paper | Where to inspect | Formulation in Lean |
 |---|---|---|
-| Theorem 1.1 | [Main](DeGregorio/Main.lean), [Equation](DeGregorio/Equation.lean), [Strip](DeGregorio/Strip.lean), [CharacteristicStatement](DeGregorio/CharacteristicStatement.lean) | Global existence, uniqueness and both strip bounds for arbitrary smooth periodic data. The trajectory estimate holds for arbitrary continuous paths. |
+| Theorem 1.1 | [Main](DeGregorio/Main.lean), [VorticityStatement](DeGregorio/VorticityStatement.lean), [Equation](DeGregorio/Equation.lean), [Strip](DeGregorio/Strip.lean), [CharacteristicStatement](DeGregorio/CharacteristicStatement.lean) | Global existence, uniqueness and both strip bounds for arbitrary smooth periodic data. The trajectory estimate holds for arbitrary continuous paths. |
 | Lemma 2.1 | [SmoothPressure](DeGregorio/SmoothPressure.lean), [FourierPressure](DeGregorio/FourierPressure.lean) | The curvature and pressure slope inequalities use constants $1/3$ and $2/3$. A Gram calculation on frequency cells yields the pointwise bounds. |
 | Lemma 3.1 | [FlatStatement](DeGregorio/FlatStatement.lean), [GroundState](DeGregorio/GroundState.lean), [ArcEstimate](DeGregorio/ArcEstimate.lean) | The flat point can lie anywhere in the closed interval. Only the boundary trajectories have the strong strain assumption. The exponents are $-50$ and $250$. |
 | Lemma 4.1 | [FiniteReduction](DeGregorio/FiniteReduction.lean), [Retained](DeGregorio/Retained.lean) | Finite selection on one period with periodic lifts. The omitted arcs have a common bound up to the open terminal time. |

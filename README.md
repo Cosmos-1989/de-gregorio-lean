@@ -17,6 +17,13 @@ $$
 +\int_{-T}^{T}\|Hw(s)\|_\infty\,ds .
 $$
 
+In the [scalar formulation](DeGregorio/VorticityStatement.lean),
+**vorticity is the only unknown**. The Hilbert transform is a convergent
+symmetric integral on the real lift. Its primitive, with the mean subtracted,
+recovers the velocity. Equivalently one can compare solutions whose
+velocities are only $C^1$ in space on each time slice. The equation and
+the normalization then imply joint smoothness of the velocity.
+
 The [global characteristic lift](DeGregorio/CharacteristicStatement.lean)
 has a jointly smooth inverse. The mean is conserved, zeros travel with
 the flow and the slope at each zero is unchanged. The same theorem
@@ -31,6 +38,10 @@ bounds the accumulated strain on any finite collection of paths.
   `DeGregorio.global_regularity`. The equivalent bundled theorem
   `DeGregorio.periodic_de_gregorio` uses the definitions in
   [Equation.lean](DeGregorio/Equation.lean).
+* [VorticityStatement.lean](DeGregorio/VorticityStatement.lean) gives
+  `DeGregorio.vorticity_regularity`, `DeGregorio.classical_regularity`
+  and the smoothness theorem for both operators. The three independent
+  statements are in [AuxiliaryChallenge.lean](AuxiliaryChallenge.lean).
 * [COVERAGE.md](COVERAGE.md) links each numbered result to the proof
   and describes the changes of formulation. [PROOF.md](PROOF.md)
   follows the estimates through the development.
@@ -85,7 +96,7 @@ leanchecker on each module separately.
 ## Independent comparisons
 
 The proof library contains no placeholders and imports no statement module.
-The 118 deliberate `by sorry` markers are confined to the independent
+The 121 deliberate `by sorry` markers are confined to the independent
 Mathlib-only specifications used by Comparator. Each comparison uses a clean
 checkout. The default [configuration](comparator.json) selects just Theorem 1.1.
 The remaining comparisons check intermediate results and applications.
@@ -100,7 +111,7 @@ The remaining comparisons check intermediate results and applications.
 | [Moment](MomentChallenge.lean) | [moment](comparator/moment.json) | Signed moments, spectral gap and simultaneous comparison |
 | [Distortion](DistortionChallenge.lean) | [distortion](comparator/distortion.json) | Pressure, mass, averaging and same-sign interactions |
 | [Sobolev](SobolevChallenge.lean) | [sobolev](comparator/sobolev.json) | Local existence, flow, continuation and crossing estimates |
-| [Auxiliary](AuxiliaryChallenge.lean) | [auxiliary](comparator/auxiliary.json) | Flux, mass, insertion, transfer, source error and global characteristics |
+| [Auxiliary](AuxiliaryChallenge.lean) | [auxiliary](comparator/auxiliary.json) | Flux, mass, transfer, global characteristics and the scalar equation |
 | [Switching](SwitchingChallenge.lean) | [switching](comparator/switching.json) | Profile changes and improved modulus |
 | [Active](ActiveChallenge.lean) | [active](comparator/active.json) | Active zeros, height and strain |
 | [Localization](LocalizationChallenge.lean) | [localization](comparator/localization.json) | Full source bounds, time budgets and data of one sign |
