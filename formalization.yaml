@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    106 selected statements from Sections 1–11. Uniqueness is proved.
+    108 selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -110,6 +110,9 @@ status:
     global regularity for arbitrary smooth data of one sign. We bound
     the time integral of the mixed remainder and reduce the general
     case to the two estimates on disjoint one-sided moments.
+    We assign every principal arc exactly once, prove the inverse cube
+    bound across distinct intervals and apply the mixed estimate to
+    the transported profiles over the entire terminal interval.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -804,3 +807,15 @@ alignment:
       status: "adapted"
       note: "Uses eight logarithmic factors in the two weights and retains the exponent 1999/2000."
       comparator_config: "comparator/localization.json"
+    - source: "Section 9, assignment to the upward transitions"
+      lean: "DeGregorio.Local.unique_assignment"
+      module: "DeGregorio.ArcAssignment"
+      status: "adapted"
+      note: "Every whole principal arc is assigned to exactly one center. The period starts at a downward transition."
+      comparator_config: "comparator/geometry.json"
+    - source: "Sections 9 and 10, off-diagonal inverse cube bound"
+      lean: "DeGregorio.Local.parallel_rays"
+      module: "DeGregorio.GeometryStatement"
+      status: "adapted"
+      note: "Both signs and all pairs of distinct upward centers are covered, using the shorter distance across the period cut. No mass or geometric bound is assumed."
+      comparator_config: "comparator/geometry.json"

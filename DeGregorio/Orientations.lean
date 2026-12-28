@@ -17,9 +17,6 @@ namespace DeGregorio
 open Gaps
 open scoped Classical
 
-def orientation (f : ℝ → ℝ) (E : Set ℝ) (z : ℝ) :=
-  (arcSign f (successor (rightEnds f E) z) - arcSign f z) / 2
-
 def retained (f : ℝ → ℝ) (E : Set ℝ) :=
   {z | z ∈ rightEnds f E ∧ orientation f E z ≠ 0}
 

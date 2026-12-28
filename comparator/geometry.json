@@ -1,0 +1,13 @@
+{
+  "challenge_module": "GeometryChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Local.unique_assignment",
+    "DeGregorio.Local.parallel_rays"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,6 +1,6 @@
 name = "de-gregorio-lean"
-version = "0.45.0"
-defaultTargets = ["DeGregorio", "Solution", "Challenge", "DynamicsChallenge", "RayChallenge", "FisherChallenge", "MomentChallenge", "DistortionChallenge", "SobolevChallenge", "AuxiliaryChallenge", "SwitchingChallenge", "ActiveChallenge", "LocalizationChallenge"]
+version = "0.46.0"
+defaultTargets = ["DeGregorio", "Solution", "Challenge", "DynamicsChallenge", "RayChallenge", "FisherChallenge", "MomentChallenge", "DistortionChallenge", "SobolevChallenge", "AuxiliaryChallenge", "SwitchingChallenge", "ActiveChallenge", "LocalizationChallenge", "GeometryChallenge"]
 
 [[require]]
 name = "mathlib"
@@ -45,3 +45,6 @@ name = "ActiveChallenge"
 
 [[lean_lib]]
 name = "LocalizationChallenge"
+
+[[lean_lib]]
+name = "GeometryChallenge"

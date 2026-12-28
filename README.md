@@ -1071,6 +1071,32 @@ below $a$ and the second above it. The remaining region gives the
 inverse cube term. [ComparisonScales](DeGregorio/ComparisonScales.lean)
 substitutes $\tau=X^{-1/1000}$ and $a=X^{-4}$ for a running bound $X\ge1$.
 
+### Realizing the comparison on the circle
+
+[ArcAssignment](DeGregorio/ArcAssignment.lean) starts a period at
+a downward transition. Each upward transition owns the two adjacent
+intervals. Every principal arc belongs, with both its endpoints, to
+exactly one of these pairs. [ArcMask](DeGregorio/ArcMask.lean) shows
+that deleting a collection of whole arcs preserves any increasing
+modulus of continuity. The proof uses a zero between a retained point
+and a deleted point. [MovedPartition](DeGregorio/MovedPartition.lean)
+transports the assignment and bounds the complementary part.
+
+For two distinct parallel rays choose the copy of the second center
+nearest the first, allowing either direction across the period cut.
+The distance of the two points is at most the sum of their radii and
+the shorter distance of their centers. An active label lies between
+them whenever both values are nonzero. [CrossingSheet](DeGregorio/CrossingSheet.lean)
+pulls the kernel back to a quadrant, once for each order.
+[GeometryStatement](DeGregorio/GeometryStatement.lean) bounds each
+off-diagonal integral by twice the sum of the corresponding active
+interactions on a fixed finite set of lifts.
+
+[RealizedFamily](DeGregorio/RealizedFamily.lean) supplies both mass
+bounds for all the physical profiles. [MixedFlow](DeGregorio/MixedFlow.lean)
+bounds the excess of the mixed form over $99/100$ of the dissipation
+on every regular prefix. Its error has the integrated bound below.
+
 ## Scalar continuation
 
 [Continuation](DeGregorio/Continuation.lean) absorbs the term with
@@ -1113,8 +1139,9 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed includes the disjoint localization and the geometric estimate
-for the inverse cube on distinct retained intervals.
+The remaining localization estimates are the coefficient-one bound
+for the assigned finite parts and their differential inequality with
+the omitted and off-diagonal sources.
 No project axiom supplies any missing result.
 
 ## Reproduce
@@ -1144,9 +1171,10 @@ statement files [Challenge](Challenge.lean),
 [FisherChallenge](FisherChallenge.lean), [MomentChallenge](MomentChallenge.lean),
 [DistortionChallenge](DistortionChallenge.lean), [SobolevChallenge](SobolevChallenge.lean),
 [AuxiliaryChallenge](AuxiliaryChallenge.lean), [SwitchingChallenge](SwitchingChallenge.lean)
-[ActiveChallenge](ActiveChallenge.lean) and [LocalizationChallenge](LocalizationChallenge.lean)
+[ActiveChallenge](ActiveChallenge.lean), [LocalizationChallenge](LocalizationChallenge.lean)
+and [GeometryChallenge](GeometryChallenge.lean)
 import only Mathlib. Their
-106 deliberate `sorry` markers are confined to the statements.
+108 deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -1172,6 +1200,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh comparator/active.json
 # In an eleventh fresh checkout
 ./scripts/compare.sh comparator/localization.json
+# In a twelfth fresh checkout
+./scripts/compare.sh comparator/geometry.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
@@ -1192,6 +1222,7 @@ The [eighth](comparator/auxiliary.json) checks the negative flux, the two-fifths
 The [ninth](comparator/switching.json) checks the dyadic update, integration across jumps and the improved modulus.
 The [tenth](comparator/active.json) checks the active test, height, strain and pressure moments, both same-sign gains and the large-level criterion.
 The [eleventh](comparator/localization.json) checks clipping, the full source bound, both estimates from the flow, the one-sign theorem and the time integral of the remainder.
+The [twelfth](comparator/geometry.json) checks the unique assignment and the off-diagonal bound.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

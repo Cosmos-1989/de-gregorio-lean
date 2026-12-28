@@ -1,5 +1,6 @@
 module
 public import DeGregorio.PrincipalArcs
+public import DeGregorio.GapSum
 public import Mathlib.Basic.Real.Sign
 
 /-! # Recovering the sign of a principal arc from its right endpoint -/
@@ -12,6 +13,9 @@ namespace DeGregorio
 def rightEnds (f : ℝ → ℝ) (E : Set ℝ) := {b | ∃ a, (a,b) ∈ incident f E}
 def arcLeft (f : ℝ → ℝ) (b : ℝ) := sSup {a | SignArc f a b}
 def arcSign (f : ℝ → ℝ) (b : ℝ) := Real.sign (f ((arcLeft f b + b) / 2))
+
+def orientation (f : ℝ → ℝ) (E : Set ℝ) (z : ℝ) :=
+  (arcSign f (Gaps.successor (rightEnds f E) z) - arcSign f z) / 2
 
 theorem endpoint_zero {f : ℝ → ℝ} {E : Set ℝ} {b : ℝ} (hb : b ∈ rightEnds f E) :
     f b = 0 := by
