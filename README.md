@@ -883,6 +883,28 @@ for the physical same-sign integral at each exceptional label,
 once $R(t)$ exceeds a fixed threshold. No cover or time budget
 appears as an assumption in this result.
 
+### The three-quarter estimate at a zero
+
+Suppose $V$ dominates the instantaneous Fisher level and each of the
+two logarithmic ray energies at $z$. [RayAmplitude](DeGregorio/RayAmplitude.lean)
+bounds the absolute mass out to distance $r$ by $H r^{3/2}$, with
+$H=C(1+\log R)\sqrt V$. The [variation estimate](DeGregorio/ThreeQuarter.lean)
+then gives $|w(x)|\le A|x-z|^{3/4}$ and $|w(x)|\le 4A$, with
+$A=\sqrt{HR}+4S$ and $S$ a bound on slopes at zeros.
+
+For $r=|x-z|\le 1/4$, we cap the distance from below at $r$.
+The resulting linear bound has coefficient $A/r^{1/4}$, so the
+[outer kernel estimate](DeGregorio/CappedHolder.lean) costs at most
+$256Ar^{3/4}|\log r|$. For $r\ge R^{-4}$ it remains to integrate
+over two inner intervals, splitting each at $R^{-4}$. Below that scale
+we can use the derivative energy of $q$ directly. This yields
+
+$$|q(x)-q(z)|\le 1056 A r^{3/4}\log R + 16/R.$$
+
+[BoostModulus](DeGregorio/BoostModulus.lean) applies this estimate
+along the flow with a uniform constant. This version of the argument
+dispenses with the additional $\sqrt{rV}$ term in the paper.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -1038,7 +1060,7 @@ statement files [Challenge](Challenge.lean),
 [AuxiliaryChallenge](AuxiliaryChallenge.lean), [SwitchingChallenge](SwitchingChallenge.lean)
 and [ActiveChallenge](ActiveChallenge.lean)
 import only Mathlib. Their
-ninety-seven deliberate `sorry` markers are confined to the statements.
+ninety-eight deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 

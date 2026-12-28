@@ -62,16 +62,20 @@ theorem shift_far {r t U w a b : ℝ} (hr : 0 < r) (hu : 0 ≤ U)
       (mul_le_mul h₃ (by linarith) (by positivity) (by positivity)) hr.le
     _ ≤ _ := by linarith only [show 0 ≤ |a| * |b| * U * r by positivity]
 
+/-- A linear bound is needed only beyond the separation of the poles.
+Inside it, the value of that bound at the separation suffices. -/
 theorem shift_pole {r U x z y v : ℝ} {f : ℝ → ℝ} (hr : 0 < r) (hu : 0 ≤ U)
     (hh : r ≤ 1/4) (hd : |x-z| = r) (hx : |x-y| ≤ r) (hz : |z-y| ≤ r)
-    (hw : |f v| ≤ |v-z| * U) (hm : |f v| ≤ 2*π*U) :
+    (hw : |f v| ≤ max r |v-z| * U) (hm : |f v| ≤ 2*π*U) :
     |f v * (pole r (x-v) - pole r (z-v))| ≤ 64*U*r*weight r |y-v| := by
   rw [abs_sub_comm v z] at hw
   rcases le_or_gt |y-v| (2*r) with hn|hn
   · refine shift_near hr hu hh (abs_nonneg _) hn (hw.trans ?_) _ _
-    exact mul_le_mul_of_nonneg_right (by linarith only [hz,abs_sub_le z y v]) hu
+    exact mul_le_mul_of_nonneg_right (max_le (le_add_of_nonneg_left (abs_nonneg _))
+      (by linarith only [hz,abs_sub_le z y v])) hu
   rw [abs_sub_comm x y] at hx
   rw [abs_sub_comm z y] at hz
+  rw [max_eq_right (show r ≤ |z-v| by linarith only [hz,abs_sub_le y z v,hn])] at hw
   exact shift_far hr hu hn (by linarith only [hx,abs_sub_le y x v])
     (by linarith only [hz,abs_sub_le y z v]) (by rw [sub_sub_sub_cancel_right,hd]) hw hm
 

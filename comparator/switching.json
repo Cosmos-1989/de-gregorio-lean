@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "DeGregorio.Material.dyadic_step",
-    "DeGregorio.Material.controlled_switches"
+    "DeGregorio.Material.controlled_switches",
+    "DeGregorio.Boost.holder_modulus"
   ],
   "permitted_axioms": [
     "propext",

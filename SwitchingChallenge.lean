@@ -84,3 +84,20 @@ theorem controlled_switches {T C : ℝ} {i : ℝ → ℕ} {F P : ℕ → ℝ →
     (∫ t in (0:ℝ)..T, P (i t) t) ≤ exp C * (F 0 0 + ∫ t in (0:ℝ)..T, G t) := by sorry
 
 end DeGregorio.Material
+
+namespace DeGregorio.Boost
+
+/-- Section 8, the improved strain modulus. -/
+theorem holder_modulus {f q : ℝ → ℝ} {z R A : ℝ}
+    (hf : ContDiff ℝ ∞ f) (pf : Function.Periodic f (2*π))
+    (hq : ContDiff ℝ ∞ q) (pq : Function.Periodic q (2*π))
+    (hh : ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos (fun x => (q x : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (f x : ℂ)) n)
+    (hg : (∫ t in (0:ℝ)..2*π, (deriv f t)^2) ≤ 8*R^2)
+    (hr : 1 ≤ R) (ha : 0 ≤ A)
+    (h : ∀ x, |f x| ≤ A*√(|x-z| * √|x-z|) ∧ |f x| ≤ 4*A)
+    (x : ℝ) (hu : |x-z| ≤ 1/4) :
+    |q x-q z| ≤ 1056*A*√(|x-z| * √|x-z|)*log R + 16/R := by sorry
+
+end DeGregorio.Boost

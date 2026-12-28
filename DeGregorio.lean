@@ -39,6 +39,7 @@ public import DeGregorio.ErrorStatement
 public import DeGregorio.ActiveStatement
 public import DeGregorio.PaymentStatement
 public import DeGregorio.RoughStatement
+public import DeGregorio.BoostModulus
 public import DeGregorio.SavingStatement
 public import DeGregorio.HeightStatement
 public import DeGregorio.SpectrumStatement

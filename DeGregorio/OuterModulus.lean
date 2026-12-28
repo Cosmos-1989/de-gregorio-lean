@@ -17,7 +17,7 @@ open Line
 theorem Line.window_diff {f : ℝ → ℝ} {r U x z y b : ℝ} (hf : Continuous f)
     (hr : 0 < r) (hu : 0 ≤ U) (hh : r ≤ 1/4) (hd : |x-z| = r)
     (hx : |x-y| ≤ r) (hz : |z-y| ≤ r)
-    (hw : ∀ v, |f v| ≤ |v-z| * U ∧ |f v| ≤ 2*π*U) (hb : 0 < b) :
+    (hw : ∀ v, |f v| ≤ max r |v-z| * U ∧ |f v| ≤ 2*π*U) (hb : 0 < b) :
     |window f (y-b) (y+b) r x - window f (y-b) (y+b) r z| ≤ 64*U*r*(4*|log r|) := by
   have hi := (window_int hf (l := y-b) (b := y+b) hr x).sub (window_int hf hr z)
   have hj := (weight_cont hr y).intervalIntegrable (μ := volume) (y-b) (y+b)
@@ -44,8 +44,8 @@ theorem outer_limit (hr : 0 < r) (hx : x ∈ Icc (y-r) y) :
   filter_upwards [eventually_ge_atTop r,eventually_ge_atTop (2*r)] with b hb hc
   exact h.window_error hr hb hc hx
 
-theorem outer_root (hr : 0 < r) (hu : 0 ≤ U) (hh : r ≤ 1/4) (hd : |x-z| = r)
-    (hw : ∀ v, |f v| ≤ |v-z| * U ∧ |f v| ≤ 2*π*U) :
+theorem outer_capped (hr : 0 < r) (hu : 0 ≤ U) (hh : r ≤ 1/4) (hd : |x-z| = r)
+    (hw : ∀ v, |f v| ≤ max r |v-z| * U ∧ |f v| ≤ 2*π*U) :
     |(transform f x - band f r x) - (transform f z - band f r z)| ≤ 64*U*r*(4*|log r|) := by
   let m := max x z
   have hi := abs_le.mp hd.le
@@ -58,6 +58,12 @@ theorem outer_root (hr : 0 < r) (hu : 0 ≤ U) (hh : r ≤ 1/4) (hd : |x-z| = r)
   exact window_diff h.cont hr hu hh hd
     (abs_le.mpr ⟨by linarith [hx.1],by linarith [hx.2]⟩)
     (abs_le.mpr ⟨by linarith [hz.1],by linarith [hz.2]⟩) hw hb
+
+theorem outer_root (hr : 0 < r) (hu : 0 ≤ U) (hh : r ≤ 1/4) (hd : |x-z| = r)
+    (hw : ∀ v, |f v| ≤ |v-z| * U ∧ |f v| ≤ 2*π*U) :
+    |(transform f x - band f r x) - (transform f z - band f r z)| ≤ 64*U*r*(4*|log r|) :=
+  h.outer_capped hr hu hh hd (fun v => ⟨(hw v).1.trans
+    (mul_le_mul_of_nonneg_right (le_max_right _ _) hu),(hw v).2⟩)
 
 end Flux.Test
 end DeGregorio

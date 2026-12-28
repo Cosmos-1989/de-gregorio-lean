@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Ninety-seven selected statements from Sections 1–11. Uniqueness is proved.
+    Ninety-eight selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -94,8 +94,9 @@ status:
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     We obtain the first same-sign estimate on the half-open interval
-    directly from the flow at each exceptional label. The improved
-    estimate still uses additional hypotheses.
+    directly from the flow at each exceptional label. The two oriented
+    ray energies imply an improved modulus of the strain. The improved
+    time integral of the same-sign interaction still uses additional hypotheses.
     A proof of (11.1) at sufficiently large levels would give global
     regularity. Deriving that inequality remains open.
   sorry_count: 0
@@ -738,3 +739,9 @@ alignment:
       status: "adapted"
       note: "The bound is needed only above a fixed threshold. The level and endpoint norm are those of the actual solution."
       comparator_config: "comparator/active.json"
+    - source: "Section 8, the improved strain modulus"
+      lean: "DeGregorio.Boost.holder_modulus"
+      module: "DeGregorio.HolderModulus"
+      status: "adapted"
+      note: "A three-quarter pointwise bound and a derivative energy bound give the strain estimate, including the smallest radii. The library derives both bounds from the two ray energies and the Fisher level."
+      comparator_config: "comparator/switching.json"
