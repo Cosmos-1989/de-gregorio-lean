@@ -118,9 +118,6 @@ theorem active_strip (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
         (max (w t x) 0 ≤ max (v t x) 0 ∧ max (-w t x) 0 ≤ max (-v t x) 0)) ∧
       (4*M ≤ q t → 4*K ≤ q t → γ*q t^7 ≤ 256*K^2*R^2*M^3*D t) := by sorry
 
-end DeGregorio.Material
-
-namespace DeGregorio.Material
 
 /-- Section 6, logarithmic height and integrated strain. -/
 theorem sublinear_height (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
@@ -151,9 +148,6 @@ theorem sublinear_height (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
       log (K₀+Fisher.norm3 (w s)) ≤ C*(R^(17/30:ℝ)*L^4) ∧
       (∫ t in (0:ℝ)..s, 1+sup (w t)+sup (deriv (u t))) ≤ C*(R^(17/30:ℝ)*L^4) := by sorry
 
-end DeGregorio.Material
-
-namespace DeGregorio.Material
 
 /-- Section 8, moments on an expanding trajectory. -/
 theorem growing_strain (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
@@ -224,9 +218,6 @@ theorem rough_same_sign (w u X : ℝ → ℝ → ℝ) {T : ℝ} (hT : 0 < T)
       IntervalIntegrable A volume 0 t ∧
         (∫ s in (0:ℝ)..t, A s) ≤ C*(R t^(16/15:ℝ)*(1+log (R t))^18) := by sorry
 
-end DeGregorio
-
-namespace DeGregorio
 
 /-- Section 11, boundedness from the large-level inequality. -/
 theorem norm_from_saving (w u X : ℝ → ℝ → ℝ) {T : ℝ} (hT : 0 < T)
@@ -253,5 +244,43 @@ theorem norm_from_saving (w u X : ℝ → ℝ → ℝ) {T : ℝ} (hT : 0 < T)
       R t ≤ C*(1 + R t^(1999/2000:ℝ)*(1+log (R t))^p +
         ∫ v in (0:ℝ)..t, R v*(1+log (R v)))) →
     ∃ M : ℝ, ∀ t ∈ Ico 0 T, Fisher.norm3 (w t) ≤ M := by sorry
+
+
+/-- Section 8, sublinear same-sign bound from the rough moment budget. -/
+theorem improved_same_sign (w u X : ℝ → ℝ → ℝ) {T : ℝ} (hT : 0 < T)
+    (h : ∀ t ∈ Ico 0 T, ∃ W U Y : ℝ → ℝ → ℝ,
+      ContDiff ℝ ∞ (Function.uncurry W) ∧ ContDiff ℝ ∞ (Function.uncurry U) ∧
+      ContDiff ℝ ∞ (Function.uncurry Y) ∧ (∀ s, Function.Periodic (W s) (2 * π)) ∧
+      (∀ s, Function.Periodic (U s) (2 * π)) ∧ (∀ x, Y 0 x = x) ∧
+      (∀ s ∈ Icc 0 t, W s = w s ∧ U s = u s ∧ Y s = X s) ∧
+      (∀ s ∈ Icc 0 t, ∀ x, deriv (fun r => W r x) s + U s x * deriv (W s) x =
+        deriv (U s) x * W s x) ∧
+      (∀ s ∈ Icc 0 t, ∀ᶠ r in 𝓝 s, ∀ x, deriv (fun v => Y v x) r = U r (Y r x)) ∧
+      (∀ s ∈ Icc 0 t, ∀ᶠ r in 𝓝 s, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+          (fun y => ((deriv (U r) y : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun y => (W r y : ℂ)) n))
+    (c K₀ K₁ : ℝ) (hc : w 0 c = 0) (h₀ : exp 1 ≤ K₀)
+    (h₁ : Fisher.coefficient (w 0) c (sSup ((fun x => |deriv (w 0) x|) '' Icc 0 (2*π))) ≤ K₁) (z : ℝ)
+    (hz : ¬ ∃ M : ℝ, ∀ᶠ y in 𝓝 z, ∀ t ∈ Ico 0 T, |w t (X t y)| ≤ M) (B : ℝ) (hb : 0 ≤ B) :
+    let m := 1 / (2 * π) * ∫ x in (0 : ℝ)..(2 * π), w 0 x
+    let k := 10 * (1 + |m|)
+    T ≤ 1 / (100 * (1 + m ^ 2)) → 100 * k * T ≤ 1 →
+    let R := fun t => max (exp 1)
+      (sSup ((fun v => Fisher.level (w v) (X v c) K₀ K₁) '' Icc 0 t))
+    let μ := (volume.restrict (Ioi (0:ℝ))).prod (volume.restrict (Ioi (0:ℝ)))
+    let A := fun s => ∫ p : ℝ × ℝ, max (w s (X s z+1*p.1) * w s (X s z+(-1)*p.2)) 0 /
+      (p.1+p.2)^3 ∂μ
+    let κ := fun h : ℝ => cosh (h/2)/(4*sinh (h/2)^2)
+    let F := fun (s ε v : ℝ) => (∫ r in (0:ℝ)..exp v, ε*w s (X s z+ε*r))/(exp v)^(3/2:ℝ)
+    let E := fun s ε => (∫⁻ v : ℝ, ∫⁻ y : ℝ, ENNReal.ofReal
+      ((F s ε v-F s ε y)^2 * κ (v-y))).toReal
+    ∃ D C : ℝ, 1024 ≤ D ∧ 0 ≤ C ∧ ∀ t ∈ Ico 0 T, D ≤ R t →
+      ∀ V : ℝ → ℝ, ContinuousOn V (Icc 0 t) →
+      (∀ s ∈ Icc 0 t, Fisher.level (w s) (X s c) K₀ K₁ ≤ V s) →
+      (∀ s ∈ Icc 0 t, ∀ ε, ε = 1 ∨ ε = -1 → E s ε ≤ V s) →
+      (∫ s in (0:ℝ)..t, V s) ≤ B*(R t^(16/15:ℝ)*(1+log (R t))^18) →
+      IntervalIntegrable A volume 0 t ∧
+        (∫ s in (0:ℝ)..t, A s) ≤ C*(R t^(134/135:ℝ)*(1+log (R t))^50) := by sorry
 
 end DeGregorio

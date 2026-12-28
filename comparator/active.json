@@ -6,7 +6,8 @@
     "DeGregorio.Material.sublinear_height",
     "DeGregorio.Material.growing_strain",
     "DeGregorio.rough_same_sign",
-    "DeGregorio.norm_from_saving"
+    "DeGregorio.norm_from_saving",
+    "DeGregorio.improved_same_sign"
   ],
   "permitted_axioms": [
     "propext",

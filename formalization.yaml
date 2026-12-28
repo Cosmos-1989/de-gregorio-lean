@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Ninety-eight selected statements from Sections 1–11. Uniqueness is proved.
+    Ninety-nine selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -95,8 +95,10 @@ status:
     mass bounds and the inverse cube estimate on distinct profiles.
     We obtain the first same-sign estimate on the half-open interval
     directly from the flow at each exceptional label. The two oriented
-    ray energies imply an improved modulus of the strain. The improved
-    time integral of the same-sign interaction still uses additional hypotheses.
+    ray energies imply an improved modulus of the strain. We prove the
+    enlarged material interval estimate. A rough integral bound on a
+    continuous majorant of the level and these energies implies the
+    sublinear same-sign estimate with exponent 134/135.
     A proof of (11.1) at sufficiently large levels would give global
     regularity. Deriving that inequality remains open.
   sorry_count: 0
@@ -745,3 +747,9 @@ alignment:
       status: "adapted"
       note: "A three-quarter pointwise bound and a derivative energy bound give the strain estimate, including the smallest radii. The library derives both bounds from the two ray energies and the Fisher level."
       comparator_config: "comparator/switching.json"
+    - source: "Section 8, sublinear same-sign bound from the rough moment budget"
+      lean: "DeGregorio.improved_same_sign"
+      module: "DeGregorio.GainStatement"
+      status: "adapted"
+      note: "The majorant V and its integral bound are hypotheses. The enlarged radius, spatial tests, pressure estimate and all other bounds follow from the flow."
+      comparator_config: "comparator/active.json"

@@ -905,6 +905,31 @@ $$|q(x)-q(z)|\le 1056 A r^{3/4}\log R + 16/R.$$
 along the flow with a uniform constant. This version of the argument
 dispenses with the additional $\sqrt{rV}$ term in the paper.
 
+### Enlarging the interval
+
+At a fixed terminal time $s$ let $N$ and $H$ be the inverse scale
+and the history defined above. We test a physical radius $b=1/(Nk^2)$
+with $k=C(1+\log R)^3$. Write $\ell=1/Q(s)+s-v$. Under the temporary
+distortion bound, the distance $r$ at time $v$ satisfies
+$r\le4b/(1+(s-v)Q(s)/2)^2$. [SpeedCost](DeGregorio/SpeedCost.lean)
+uses $R^2H\le N^3Q(s)^4$ to get
+
+$$\sqrt{R\sqrt{V(v)}}\,r^{3/4}
+ \le \frac8k\left(\frac1\ell+\frac{V(v)}{\ell H}\right).$$
+
+The two integrals on the right cost at most $49(1+\log R)$ and one.
+[FineDistortion](DeGregorio/FineDistortion.lean) closes the temporary
+bound. [AdaptiveStrip](DeGregorio/AdaptiveStrip.lean) proves
+$b\le512d_z(s)$ for the very same dyadic strip used in the first
+estimate. The cost of the test is now at most $C(1+\log R)^7N$.
+
+[GainStatement](DeGregorio/GainStatement.lean) gives an estimate uniform
+over all continuous majorants $V$ of the level and both oriented
+ray energies. If $\int_0^t V\le B R^{16/15}(1+\log R)^{18}$, then
+$\int_0^t A_z\le C R^{134/135}(1+\log R)^{50}$. The constant can
+depend on $B$ and the initial data. Deriving the hypothesis on $V$
+requires the full moment argument.
+
 ## Comparing many profiles
 
 [MixedDerivative](DeGregorio/MixedDerivative.lean) differentiates both
@@ -1027,7 +1052,7 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed includes the improved distortion and localization arguments, and the geometric estimate
+Work still needed includes the rough bound for the integrated full moments, localization, and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
 
@@ -1060,7 +1085,7 @@ statement files [Challenge](Challenge.lean),
 [AuxiliaryChallenge](AuxiliaryChallenge.lean), [SwitchingChallenge](SwitchingChallenge.lean)
 and [ActiveChallenge](ActiveChallenge.lean)
 import only Mathlib. Their
-ninety-eight deliberate `sorry` markers are confined to the statements.
+ninety-nine deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
