@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    101 selected statements from Sections 1–11. Uniqueness is proved.
+    103 selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -103,6 +103,9 @@ status:
     losing one logarithm of the instantaneous level. We prove a one-sided
     spatial comparison and construct finite families of transported labels
     that satisfy its covering and separation hypotheses.
+    The full moment identity gives the required rough majorant and
+    closes the sublinear estimate from the flow alone. A second use
+    gives one majorant for any finite collection of active rays.
     A proof of (11.1) at sufficiently large levels would give global
     regularity. Deriving that inequality remains open.
   sorry_count: 0
@@ -768,4 +771,16 @@ alignment:
       module: "DeGregorio.WindowStatement"
       status: "adapted"
       note: "The comparison is one-sided. Large values are assumed covered or separated. MoveWindows proves both conditions for a transported family of retained and exceptional labels."
+      comparator_config: "comparator/localization.json"
+    - source: "Section 8, sublinear same-sign interaction"
+      lean: "DeGregorio.sublinear_same_sign"
+      module: "DeGregorio.SublinearStatement"
+      status: "adapted"
+      note: "The only input is the short initial interval with smooth representatives. The full moment estimate provides the majorant."
+      comparator_config: "comparator/localization.json"
+    - source: "Section 8, integrated control of all prescribed active rays"
+      lean: "DeGregorio.simultaneous_majorant"
+      module: "DeGregorio.SimultaneousStatement"
+      status: "adapted"
+      note: "One continuous function dominates the instantaneous level and both ray energies at each member of a finite family. Its integral costs at most the running level times fifty logarithmic factors."
       comparator_config: "comparator/localization.json"

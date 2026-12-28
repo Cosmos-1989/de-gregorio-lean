@@ -41,6 +41,8 @@ public import DeGregorio.PaymentStatement
 public import DeGregorio.RoughStatement
 public import DeGregorio.GainStatement
 public import DeGregorio.WindowStatement
+public import DeGregorio.SublinearStatement
+public import DeGregorio.SimultaneousStatement
 public import DeGregorio.SavingStatement
 public import DeGregorio.HeightStatement
 public import DeGregorio.SpectrumStatement

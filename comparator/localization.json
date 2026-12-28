@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "DeGregorio.Crossing.clipped_estimate",
-    "DeGregorio.Crossing.full_source"
+    "DeGregorio.Crossing.full_source",
+    "DeGregorio.sublinear_same_sign",
+    "DeGregorio.simultaneous_majorant"
   ],
   "permitted_axioms": [
     "propext",

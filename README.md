@@ -927,8 +927,7 @@ estimate. The cost of the test is now at most $C(1+\log R)^7N$.
 over all continuous majorants $V$ of the level and both oriented
 ray energies. If $\int_0^t V\le B R^{16/15}(1+\log R)^{18}$, then
 $\int_0^t A_z\le C R^{134/135}(1+\log R)^{50}$. The constant can
-depend on $B$ and the initial data. Deriving the hypothesis on $V$
-requires the full moment argument.
+depend on $B$ and the initial data. The next argument supplies this $V$.
 
 ### Recovering the full source from large values
 
@@ -951,6 +950,25 @@ a fixed finite collection of labels, allowing periodic copies.
 [WindowStatement](DeGregorio/WindowStatement.lean) states the resulting
 one-sided comparison. Multiplicity in this argument is harmless for the
 full moments. The localized argument needs a separate disjoint assignment.
+
+### Closing the estimate for equal signs
+
+[FullSignal](DeGregorio/FullSignal.lean) subtracts the signed central
+interaction from the time derivative of the full moment, with the
+coefficients of the strict two-ray inequality. Division by the positive
+gap gives a continuous upper bound for both ray energies. Summing these
+upper bounds with the level gives one function of time. Its integral is
+controlled by the initial and final moments, the integral of the global
+interaction and the cost of the large pairs of equal signs.
+
+[BootstrapGain](DeGregorio/BootstrapGain.lean) first uses the rough
+bound for these pairs. This gives a majorant for a single active label
+and proves the improved estimate
+[without a majorant hypothesis](DeGregorio/SublinearStatement.lean).
+Using the new estimate in the same integral inequality gives a
+[simultaneous majorant](DeGregorio/SimultaneousStatement.lean) on
+any finite family of active labels. The internal theorem also allows
+retained centers. The cost is $C R(1+\log R)^{50}$.
 
 ## Comparing many profiles
 
@@ -1074,7 +1092,7 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed includes the rough bound for the integrated full moments, localization, and the geometric estimate
+Work still needed includes the disjoint localization and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
 
@@ -1107,7 +1125,7 @@ statement files [Challenge](Challenge.lean),
 [AuxiliaryChallenge](AuxiliaryChallenge.lean), [SwitchingChallenge](SwitchingChallenge.lean)
 [ActiveChallenge](ActiveChallenge.lean) and [LocalizationChallenge](LocalizationChallenge.lean)
 import only Mathlib. Their
-101 deliberate `sorry` markers are confined to the statements.
+103 deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 

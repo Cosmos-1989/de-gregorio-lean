@@ -1,5 +1,5 @@
 name = "de-gregorio-lean"
-version = "0.43.0"
+version = "0.44.0"
 defaultTargets = ["DeGregorio", "Solution", "Challenge", "DynamicsChallenge", "RayChallenge", "FisherChallenge", "MomentChallenge", "DistortionChallenge", "SobolevChallenge", "AuxiliaryChallenge", "SwitchingChallenge", "ActiveChallenge", "LocalizationChallenge"]
 
 [[require]]
