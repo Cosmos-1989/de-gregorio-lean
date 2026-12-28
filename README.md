@@ -17,6 +17,11 @@ $$
 +\int_{-T}^{T}\|Hw(s)\|_\infty\,ds .
 $$
 
+The [global characteristic lift](DeGregorio/CharacteristicStatement.lean)
+has a jointly smooth inverse. The mean is conserved, zeros travel with
+the flow and the slope at each zero is unchanged. The same theorem
+bounds the accumulated strain on any finite collection of paths.
+
 ## Inspect the statement
 
 * [Challenge.lean](Challenge.lean) states the theorem using only Mathlib.
@@ -80,7 +85,7 @@ leanchecker on each module separately.
 ## Independent comparisons
 
 The proof library contains no placeholders and imports no statement module.
-The 116 deliberate `by sorry` markers are confined to the independent
+The 118 deliberate `by sorry` markers are confined to the independent
 Mathlib-only specifications used by Comparator. Each comparison uses a clean
 checkout. The default [configuration](comparator.json) selects just Theorem 1.1.
 The remaining comparisons check intermediate results and applications.
@@ -95,7 +100,7 @@ The remaining comparisons check intermediate results and applications.
 | [Moment](MomentChallenge.lean) | [moment](comparator/moment.json) | Signed moments, spectral gap and simultaneous comparison |
 | [Distortion](DistortionChallenge.lean) | [distortion](comparator/distortion.json) | Pressure, mass, averaging and same-sign interactions |
 | [Sobolev](SobolevChallenge.lean) | [sobolev](comparator/sobolev.json) | Local existence, flow, continuation and crossing estimates |
-| [Auxiliary](AuxiliaryChallenge.lean) | [auxiliary](comparator/auxiliary.json) | Flux, mass, insertion and source error |
+| [Auxiliary](AuxiliaryChallenge.lean) | [auxiliary](comparator/auxiliary.json) | Flux, mass, insertion, transfer, source error and global characteristics |
 | [Switching](SwitchingChallenge.lean) | [switching](comparator/switching.json) | Profile changes and improved modulus |
 | [Active](ActiveChallenge.lean) | [active](comparator/active.json) | Active zeros, height and strain |
 | [Localization](LocalizationChallenge.lean) | [localization](comparator/localization.json) | Full source bounds, time budgets and data of one sign |

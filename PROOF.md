@@ -188,6 +188,15 @@ through the exact identity $w(t,X(t,a))=w(0,a)X_a(t,a)$ with $X_a>0$.
 Thus [the obstruction](DeGregorio/FlatGlobal.lean) would already
 require a nonflat zero of the original datum.
 
+[GlobalMotion](DeGregorio/GlobalMotion.lean) glues solutions of the
+characteristic equation on symmetric intervals. Uniqueness on the
+intersection gives agreement in a neighborhood of every time.
+[GlobalTransport](DeGregorio/GlobalTransport.lean) integrates the
+vorticity and Jacobian equations in either time direction.
+[CharacteristicStatement](DeGregorio/CharacteristicStatement.lean)
+combines these identities with global existence and the finite trajectory
+estimate.
+
 ## Expansion near a flat label
 
 Near a zero of infinite order, a power bound on particle expansion would
@@ -649,6 +658,16 @@ lower bounds on $Q$ and on the gap length,
 $$\gamma Q^7\le 256 K^2 R^2 M^3\mathcal B(v).$$
 
 ### A common choice of material intervals
+
+[StrictRadiusStatement](DeGregorio/StrictRadiusStatement.lean) gives the
+physical test of Lemma 6.2. If the accumulated difference of strains is
+at most $\log(5/4)$ for every label ending within distance $h$, the Jacobian
+ratio of every such label stays between $4/5$ and $5/4$. The secant formula
+shows that the final interval contains the image of the label band of
+radius $h/(2J)$. Thus every candidate of radius at most $h/(100J)$ passes
+both tests strictly at every earlier time. The least accepted halving
+index gives $d\ge h/200$. The following construction works in label space
+with closed bands so that an endpoint can belong to two time intervals.
 
 [Stretching](DeGregorio/Stretching.lean) bounds the central Jacobian by
 $J(T)\ge Q(T)^2/(2Q(0)^2)$ and gives

@@ -5,7 +5,9 @@
     "DeGregorio.Material.negative_flux",
     "DeGregorio.Material.two_fifths",
     "DeGregorio.Material.artificial_tube",
-    "DeGregorio.Material.source_error"
+    "DeGregorio.Material.source_error",
+    "DeGregorio.Material.physical_radius",
+    "DeGregorio.global_characteristics"
   ],
   "permitted_axioms": [
     "propext",

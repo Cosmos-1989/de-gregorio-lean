@@ -79,7 +79,7 @@ theorem uniqueness (T : ℝ) (w u v r : ℝ → ℝ → ℝ) :
   · exact (k.2.2.2.2 t ht).2.1
   · exact (k.2.2.2.2 t ht).2.2
 
-/-- The outstanding assertion contains no uniqueness or a priori bounds. -/
+/-- Existence alone suffices, since uniqueness and the strip estimates follow. -/
 def GlobalExistence : Prop :=
   ∀ w₀ : ℝ → ℝ, SmoothDatum w₀ → ∃ w u : Field, Solution w₀ w u
 

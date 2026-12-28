@@ -1,5 +1,7 @@
 module
 public import DeGregorio.Main
+public import DeGregorio.CharacteristicStatement
+public import DeGregorio.StrictRadiusStatement
 public import DeGregorio.Gluing
 public import DeGregorio.TravellingWave
 public import DeGregorio.ArcEstimate

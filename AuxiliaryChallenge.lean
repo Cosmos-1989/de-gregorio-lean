@@ -159,3 +159,59 @@ theorem source_error (w v Q : ℝ → ℝ) (hw : ContDiff ℝ ∞ w)
     |∫ x in (0:ℝ)..2*π, ∫ r in Ioi (0:ℝ), W x r| ≤ 640*K^2 + 160*K*P := by sorry
 
 end DeGregorio.Material
+
+namespace DeGregorio.Material
+
+/-- Lemma 6.2, transfer under the accumulated strain bound. -/
+theorem physical_radius (w u X : ℝ → ℝ → ℝ) {T c : ℝ} (hT : 0 ≤ T)
+    (hw : ContDiff ℝ ∞ (Function.uncurry w)) (hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (hx : ContDiff ℝ ∞ (Function.uncurry X))
+    (pw : ∀ t, Function.Periodic (w t) (2*π)) (pu : ∀ t, Function.Periodic (u t) (2*π))
+    (h₀ : ∀ x, X 0 x = x)
+    (he : ∀ t ∈ Icc 0 T, ∀ x, deriv (fun s => w s x) t + u t x * deriv (w t) x =
+      deriv (u t) x * w t x)
+    (ho : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x))
+    (hh : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((deriv (u s) x : ℝ) : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w s x : ℂ)) n)
+    (hq : ∀ s ∈ Icc 0 T, 0 ≤ deriv (u s) (X s c))
+    (h A cap : ℝ) (hs : 0 < h) (hl : h ≤ cap) (ha : h / deriv (X T) c ≤ A)
+    (hg : ∀ y, |X T y-X T c| ≤ h →
+      (∫ s in (0:ℝ)..T, |deriv (u s) (X s y)-deriv (u s) (X s c)|) ≤ log (5/4)) :
+    let J := fun t => deriv (X t)
+    let test := fun m : ℕ => ∀ t ∈ Icc 0 T,
+      J t c * (A/2^m) < cap ∧ ∀ b, |b-c| ≤ 32*(A/2^m) →
+        |log (J t b / J t c)| < log 2
+    ∃ n : ℕ, IsLeast {m : ℕ | test m} n ∧ h/200 ≤ J T c * (A/2^n) := by sorry
+
+end DeGregorio.Material
+
+namespace DeGregorio
+
+/-- Section 1, global characteristic lift and finite trajectory consequence of Theorem 1.1. -/
+theorem global_characteristics (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (pf : Function.Periodic f (2*π)) :
+    ∃ w u X Y : ℝ → ℝ → ℝ,
+      ContDiff ℝ ∞ (Function.uncurry w) ∧ ContDiff ℝ ∞ (Function.uncurry u) ∧
+      (∀ t, Function.Periodic (w t) (2*π)) ∧ (∀ t, Function.Periodic (u t) (2*π)) ∧
+      w 0 = f ∧ (∀ t, (∫ x in (0:ℝ)..2*π, u t x) = 0) ∧
+      (∀ t (n : ℤ), AddCircle.fourierCoeffOn two_pi_pos
+          (fun x => ((deriv (u t) x : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun x => (w t x : ℂ)) n) ∧
+      (∀ t x, deriv (fun s => w s x) t + u t x*deriv (w t) x = deriv (u t) x*w t x) ∧
+      (∀ t, (∫ x in (0:ℝ)..2*π, w t x) = ∫ x in (0:ℝ)..2*π, f x) ∧
+      ContDiff ℝ ∞ (Function.uncurry X) ∧ ContDiff ℝ ∞ (Function.uncurry Y) ∧
+      (∀ a, X 0 a = a) ∧ (∀ t a, deriv (fun s => X s a) t = u t (X t a)) ∧
+      (∀ t a, X t (a+2*π) = X t a + 2*π ∧ Y t (X t a) = a ∧ X t (Y t a) = a) ∧
+      (∀ t a, deriv (X t) a = exp (∫ s in (0:ℝ)..t, deriv (u s) (X s a)) ∧
+        0 < deriv (X t) a ∧ w t (X t a) = f a * deriv (X t) a ∧
+        (w t (X t a) = 0 ↔ f a = 0) ∧ (f a = 0 → deriv (w t) (X t a) = deriv f a)) ∧
+      ∀ T : ℝ, 0 ≤ T → ∀ (N : ℕ) (z : Fin N → ℝ),
+        let Q := fun s => sSup ((fun x => |deriv (u s) x|) '' Icc 0 (2*π))
+        let A := fun t => ∑ i, |deriv (u t) (X t (z i))|
+        IntervalIntegrable Q volume (-T) T ∧ IntervalIntegrable A volume (-T) T ∧
+          (∫ t in -T..T, A t) ≤ N * ∫ t in -T..T, Q t := by sorry
+
+end DeGregorio

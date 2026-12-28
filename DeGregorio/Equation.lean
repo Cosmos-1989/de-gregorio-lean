@@ -5,12 +5,12 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 
 /-!
-# The periodic equation and the target of the formalization
+# The periodic equation and its global regularity statement
 
 Work with real lifts throughout. The multiplier relation is imposed on
 every integer Fourier coefficient, including the mode zero. The velocity
 has integral zero. Neither the mean of the datum nor its zero set is
-restricted. The final definition is a proposition, with no proof assumed.
+restricted. The theorem in Main proves the final proposition.
 -/
 
 @[expose] public section
@@ -65,7 +65,7 @@ def StripBound (w u : Field) (T : ℝ) : Prop :=
   ∃ C : ℝ, ∀ s ∈ Icc (-T) T,
     sobolev3 (w s) + (∫ t in -T..T, supNorm (dx u t)) ≤ C
 
-/-- Theorem 1.1 of the paper. This is the outstanding target. The uniqueness
+/-- Theorem 1.1 of the paper. The uniqueness
 quantifier ranges over all solutions, independently of their strip bounds. -/
 def GlobalRegularity : Prop :=
   ∀ w₀ : ℝ → ℝ, SmoothDatum w₀ →
