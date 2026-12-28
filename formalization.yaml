@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    103 selected statements from Sections 1–11. Uniqueness is proved.
+    106 selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -106,8 +106,10 @@ status:
     The full moment identity gives the required rough majorant and
     closes the sublinear estimate from the flow alone. A second use
     gives one majorant for any finite collection of active rays.
-    A proof of (11.1) at sufficiently large levels would give global
-    regularity. Deriving that inequality remains open.
+    We prove (11.1) in the absence of large ordered pairs and obtain
+    global regularity for arbitrary smooth data of one sign. We bound
+    the time integral of the mixed remainder and reduce the general
+    case to the two estimates on disjoint one-sided moments.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -783,4 +785,22 @@ alignment:
       module: "DeGregorio.SimultaneousStatement"
       status: "adapted"
       note: "One continuous function dominates the instantaneous level and both ray energies at each member of a finite family. Its integral costs at most the running level times fifty logarithmic factors."
+      comparator_config: "comparator/localization.json"
+    - source: "Section 9, case without large ordered pairs"
+      lean: "DeGregorio.ordered_pair_criterion"
+      module: "DeGregorio.QuietStatement"
+      status: "adapted"
+      note: "A one-sided bound on pairs at separations through pi gives a uniform norm bound. This applies in particular when no retained transitions occur."
+      comparator_config: "comparator/localization.json"
+    - source: "Theorem 1.1 for data of one sign"
+      lean: "DeGregorio.global_one_sign"
+      module: "DeGregorio.OneSignStatement"
+      status: "adapted"
+      note: "All smooth nonnegative and all smooth nonpositive data are allowed. The conclusion includes two-sided existence, uniqueness and the compact-time estimates."
+      comparator_config: "comparator/localization.json"
+    - source: "Sections 9 and 11, integration of the mixed remainder"
+      lean: "DeGregorio.Closure.remainder_integral"
+      module: "DeGregorio.RemainderStatement"
+      status: "adapted"
+      note: "Uses eight logarithmic factors in the two weights and retains the exponent 1999/2000."
       comparator_config: "comparator/localization.json"

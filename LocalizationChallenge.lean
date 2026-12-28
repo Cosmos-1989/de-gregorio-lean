@@ -169,3 +169,73 @@ theorem simultaneous_majorant (w u X : ℝ → ℝ → ℝ) {T : ℝ} (hT : 0 < 
         (∫ s in (0:ℝ)..t, V s) ≤ C*(R t*(1+log (R t))^50) := by sorry
 
 end DeGregorio
+
+namespace DeGregorio
+
+/-- Section 9, case without large ordered pairs. -/
+theorem ordered_pair_criterion (w u X : ℝ → ℝ → ℝ) {T : ℝ} (hT : 0 < T)
+    (h : ∀ t ∈ Ico 0 T, ∃ W U Y : ℝ → ℝ → ℝ,
+      ContDiff ℝ ∞ (Function.uncurry W) ∧ ContDiff ℝ ∞ (Function.uncurry U) ∧
+      ContDiff ℝ ∞ (Function.uncurry Y) ∧ (∀ s, Function.Periodic (W s) (2 * π)) ∧
+      (∀ s, Function.Periodic (U s) (2 * π)) ∧ (∀ x, Y 0 x = x) ∧
+      (∀ s ∈ Icc 0 t, W s = w s ∧ U s = u s ∧ Y s = X s) ∧
+      (∀ s ∈ Icc 0 t, ∀ x, deriv (fun r => W r x) s + U s x * deriv (W s) x =
+        deriv (U s) x * W s x) ∧
+      (∀ s ∈ Icc 0 t, ∀ᶠ r in 𝓝 s, ∀ x, deriv (fun v => Y v x) r = U r (Y r x)) ∧
+      (∀ s ∈ Icc 0 t, ∀ᶠ r in 𝓝 s, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+          (fun y => ((deriv (U r) y : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun y => (W r y : ℂ)) n))
+    (c : ℝ) (hc : w 0 c = 0) (W₀ : ℝ)
+    (hq : ∀ s ∈ Ico 0 T, ∀ x ∈ Ioo (X s c) (X s c+2*π), ∀ y ∈ Ioc x (x+π),
+      w s x < -W₀ → w s y ≤ W₀) :
+    let m := 1 / (2 * π) * ∫ x in (0 : ℝ)..(2 * π), w 0 x
+    let k := 10 * (1 + |m|)
+    T ≤ 1 / (100 * (1 + m ^ 2)) → 100 * k * T ≤ 1 →
+    ∃ M : ℝ, ∀ t ∈ Ico 0 T,
+      √((∫ x in (0:ℝ)..2*π, (w t x)^2) +
+        ∫ x in (0:ℝ)..2*π, (deriv (deriv (deriv (w t))) x)^2) ≤ M := by sorry
+
+end DeGregorio
+
+namespace DeGregorio
+
+/-- Theorem 1.1 for data of one sign. -/
+theorem global_one_sign (f : ℝ → ℝ)
+    (hf : ContDiff ℝ ∞ f) (pf : Function.Periodic f (2*π))
+    (hz : ∀ x y, 0 ≤ f x * f y) :
+    let solves := fun (w u : ℝ → ℝ → ℝ) =>
+      ContDiff ℝ ∞ (Function.uncurry w) ∧ ContDiff ℝ ∞ (Function.uncurry u) ∧
+      (∀ t, Function.Periodic (w t) (2*π)) ∧ (∀ t, Function.Periodic (u t) (2*π)) ∧
+      w 0 = f ∧ (∀ t, (∫ x in (0:ℝ)..2*π, u t x) = 0) ∧
+      (∀ t (n : ℤ), AddCircle.fourierCoeffOn two_pi_pos
+          (fun x => ((deriv (u t) x : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun x => (w t x : ℂ)) n) ∧
+      ∀ t x, deriv (fun s => w s x) t + u t x*deriv (w t) x = deriv (u t) x*w t x
+    ∃ w u, solves w u ∧ (∀ v r, solves v r → v = w ∧ r = u) ∧
+      ∀ T : ℝ, 0 < T →
+        let Q := fun s => sSup ((fun x => |deriv (u s) x|) '' Icc 0 (2*π))
+        IntervalIntegrable Q volume (-T) T ∧ ∃ C : ℝ, ∀ s ∈ Icc (-T) T,
+          √(∑ j ∈ Finset.range 4, ∫ x in (0:ℝ)..2*π, iteratedDeriv j (w s) x ^ 2) +
+            (∫ t in -T..T, Q t) ≤ C := by sorry
+
+end DeGregorio
+
+namespace DeGregorio.Closure
+
+/-- Sections 9 and 11, integration of the mixed remainder. -/
+theorem remainder_integral (ρ F G : ℝ → ℝ) {T : ℝ}
+    (hf : ∃ H B : ℝ, 1024 ≤ H ∧ 0 ≤ B ∧ ∀ t ∈ Ico 0 T, H ≤ ρ t →
+      IntervalIntegrable F volume 0 t ∧
+      (∫ s in (0:ℝ)..t, F s) ≤ B*(ρ t^(134/135:ℝ)*(1+log (ρ t))^50))
+    (hg : ∃ H B : ℝ, 1024 ≤ H ∧ 0 ≤ B ∧ ∀ t ∈ Ico 0 T, H ≤ ρ t →
+      IntervalIntegrable G volume 0 t ∧
+      (∫ s in (0:ℝ)..t, G s) ≤ B*(ρ t*(1+log (ρ t))^50)) :
+    let E := fun r s => r^(2/1000:ℝ)*(1+log r)^8*F s +
+      r^(-(1/2000):ℝ)*(1+log r)^8*G s
+    ∃ H B : ℝ, 1024 ≤ H ∧ 0 ≤ B ∧ ∀ t ∈ Ico 0 T, H ≤ ρ t →
+      IntervalIntegrable (E (ρ t)) volume 0 t ∧
+      (∫ s in (0:ℝ)..t, E (ρ t) s) ≤ B*(ρ t^(1999/2000:ℝ)*(1+log (ρ t))^100) := by sorry
+
+end DeGregorio.Closure

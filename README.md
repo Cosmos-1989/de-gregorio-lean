@@ -6,7 +6,7 @@ A partial Lean 4 formalization of [Zhenyu Sun, *Global regularity for the period
 De Gregorio equation*, v1](https://doi.org/10.5281/zenodo.25487125).
 The target is Theorem 1.1 for **every smooth real periodic datum**, including
 arbitrary mean, accumulating zeros and zero intervals.
-**Local existence and uniqueness are proved for all data. Global regularity is proved when every zero is flat. The general case remains open in this development.**
+**Local existence and uniqueness are proved for all data. Global regularity is proved for data of one sign and for data whose zeros are all flat. The general case remains open in this development.**
 
 ## The equation and the pressure
 
@@ -1082,8 +1082,29 @@ finite endpoint. [OpenScale](DeGregorio/OpenScale.lean) applies this
 argument on each regular prefix of the actual solution.
 [TerminalSaving](DeGregorio/TerminalSaving.lean) proves that (11.1)
 above a fixed threshold suffices to rule out a finite obstruction.
-The theorem `regularity_of_saving` is conditional. Deriving (11.1)
-from the PDE remains a separate step.
+[PeakBound](DeGregorio/PeakBound.lean) takes the maximum at an actual
+time on the closed prefix and compares the two cumulative integrals.
+[FisherSaving](DeGregorio/FisherSaving.lean) reduces (11.1) to the upper
+bound for the Fisher finite part by applying the height and mass estimates.
+
+[QuietStatement](DeGregorio/QuietStatement.lean) proves continuation if
+there is some fixed $W$ such that no point with $w(x)<-W$ is followed
+within $\pi$ by a point with $w(y)>W$. The hypothesis only concerns
+the short terminal interval. [QuietPairs](DeGregorio/QuietPairs.lean)
+proves it whenever the retained set is empty.
+[OneSignStatement](DeGregorio/OneSignStatement.lean) gives global
+existence and uniqueness for smooth data of either sign, with no
+restriction on their zero set. The proof uses the ordered pair
+criterion in both time directions.
+
+For general data [RemainderIntegral](DeGregorio/RemainderIntegral.lean)
+uses the factor $R^{2/1000}$ on the sum of active interactions and the
+squared mass, and $R^{-1/2000}$ on the common majorant. Both weights
+may include $(1+\log R)^8$. The resulting time integral costs at most
+$C R^{1999/2000}(1+\log R)^{100}$.
+[LocalClosure](DeGregorio/LocalClosure.lean) proves the implication from
+the localized Hardy and differential inequalities to a contradiction.
+Establishing those hypotheses for the assigned arcs remains open.
 
 ## Scope
 
@@ -1125,7 +1146,7 @@ statement files [Challenge](Challenge.lean),
 [AuxiliaryChallenge](AuxiliaryChallenge.lean), [SwitchingChallenge](SwitchingChallenge.lean)
 [ActiveChallenge](ActiveChallenge.lean) and [LocalizationChallenge](LocalizationChallenge.lean)
 import only Mathlib. Their
-103 deliberate `sorry` markers are confined to the statements.
+106 deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -1170,7 +1191,7 @@ material intervals and the sum of the positive crossing flux.
 The [eighth](comparator/auxiliary.json) checks the negative flux, the two-fifths estimate, the linear insertion and the source error.
 The [ninth](comparator/switching.json) checks the dyadic update, integration across jumps and the improved modulus.
 The [tenth](comparator/active.json) checks the active test, height, strain and pressure moments, both same-sign gains and the large-level criterion.
-The [eleventh](comparator/localization.json) checks clipping and the full source bound.
+The [eleventh](comparator/localization.json) checks clipping, the full source bound, both estimates from the flow, the one-sign theorem and the time integral of the remainder.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

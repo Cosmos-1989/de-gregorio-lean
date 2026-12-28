@@ -5,7 +5,10 @@
     "DeGregorio.Crossing.clipped_estimate",
     "DeGregorio.Crossing.full_source",
     "DeGregorio.sublinear_same_sign",
-    "DeGregorio.simultaneous_majorant"
+    "DeGregorio.simultaneous_majorant",
+    "DeGregorio.ordered_pair_criterion",
+    "DeGregorio.global_one_sign",
+    "DeGregorio.Closure.remainder_integral"
   ],
   "permitted_axioms": [
     "propext",
