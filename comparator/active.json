@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ActiveChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Material.active_strip"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

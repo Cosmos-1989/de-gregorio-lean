@@ -36,6 +36,7 @@ public import DeGregorio.ShortStatement
 public import DeGregorio.JumpStatement
 public import DeGregorio.PiecewiseGrowth
 public import DeGregorio.ErrorStatement
+public import DeGregorio.ActiveStatement
 public import DeGregorio.SpectrumStatement
 public import DeGregorio.MultiStatement
 public import DeGregorio.ComparisonScales

@@ -769,6 +769,26 @@ arbitrarily many integers at the same instant. A last-contact
 argument avoids any differentiability assumption on the selected
 radius.
 
+### One field for all test radii
+
+[ReserveRate](DeGregorio/ReserveRate.lean) adds the remaining
+geometric cost of future halvings to the finite part and subtracts
+the accumulated negative flux. The resulting quantity decreases
+at each update. Between updates it controls the source error.
+[SwitchCost](DeGregorio/SwitchCost.lean) proves integrability of
+the selected dissipation even when we only know measurability
+of the separate dissipation functions.
+
+[ActiveStatement](DeGregorio/ActiveStatement.lean) fixes the
+constants before choosing the flow, its duration or the running
+level $R$. At a simple or isolated multiple zero with strain
+$Q\ge 1$ the same field $v$ works for the entire interval.
+Its ordered dissipation $D$ satisfies
+$\int_0^T D(t)\,dt\le C R^{2/5}(1+\log R)^3$.
+Write $K=B(1+\log R)^3$. Whenever $Q\ge4\max(M,K)$ we have
+$\gamma Q^7\le256K^2R^2M^3D$ with $\gamma>0$ fixed by the datum
+at this label.
+
 ### Averaging at the strain time scale
 
 [StrainTime](DeGregorio/StrainTime.lean) obtains
@@ -944,8 +964,8 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed includes the time integration over the changing auxiliary profiles,
-the improved distortion and localization arguments, and the geometric estimate
+Work still needed includes the integrated strain bounds, the improved
+distortion and localization arguments, and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
 
@@ -974,10 +994,11 @@ The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean), [MomentChallenge](MomentChallenge.lean),
-[DistortionChallenge](DistortionChallenge.lean), [SobolevChallenge](SobolevChallenge.lean)
-and [AuxiliaryChallenge](AuxiliaryChallenge.lean)
+[DistortionChallenge](DistortionChallenge.lean), [SobolevChallenge](SobolevChallenge.lean),
+[AuxiliaryChallenge](AuxiliaryChallenge.lean), [SwitchingChallenge](SwitchingChallenge.lean)
+and [ActiveChallenge](ActiveChallenge.lean)
 import only Mathlib. Their
-ninety-two deliberate `sorry` markers are confined to the statements.
+ninety-three deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -999,6 +1020,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh comparator/auxiliary.json
 # In a ninth fresh checkout
 ./scripts/compare.sh comparator/switching.json
+# In a tenth fresh checkout
+./scripts/compare.sh comparator/active.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
@@ -1017,6 +1040,7 @@ the characteristic lift, global regularity for data with only flat zeros,
 material intervals and the sum of the positive crossing flux.
 The [eighth](comparator/auxiliary.json) checks the negative flux, the two-fifths estimate, the linear insertion and the source error.
 The [ninth](comparator/switching.json) checks the dyadic update and integration across jumps.
+The [tenth](comparator/active.json) checks the uniform active test at the running maximum.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

@@ -1,0 +1,119 @@
+module
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.Prod
+
+/-! # Expanding zeros and the running Fisher level -/
+
+@[expose] public section
+noncomputable section
+open Real Set MeasureTheory Filter Topology
+open scoped ENNReal ContDiff Classical
+
+namespace DeGregorio
+
+structure SignArc (f : ℝ → ℝ) (a b : ℝ) : Prop where
+  length : a < b
+  left : f a = 0
+  right : f b = 0
+  interior : ∀ y ∈ Ioo a b, f y ≠ 0
+
+namespace Fisher
+
+abbrev Arcs (f : ℝ → ℝ) (c : ℝ) :=
+  {z : ℝ × ℝ // SignArc f z.1 z.2 ∧ z.1 ∈ Ico c (c+2*π)}
+
+def density (f : ℝ → ℝ) (x : ℝ) := (deriv f x)^2 / |f x|
+
+def remainder (f : ℝ → ℝ) (l r x : ℝ) :=
+  density f x - |deriv f l|/(x-l) - |deriv f r|/(r-x)
+
+def part (f : ℝ → ℝ) (l r : ℝ) :=
+  (∫ t in l..r, remainder f l r t) + (|deriv f l|+|deriv f r|)*log (r-l)
+
+def information (f : ℝ → ℝ) (c : ℝ) :=
+  ∑' z : Arcs f c, part f z.val.1 z.val.2
+
+def entropy (s : ℝ) := s * (1 + |log s|)
+
+def chargeSum (f : ℝ → ℝ) (c : ℝ) :=
+  ∑' z : Arcs f c, (entropy |deriv f z.val.1| + entropy |deriv f z.val.2|)
+
+def mass (f : ℝ → ℝ) := 1 + ∫ x in (0:ℝ)..2*π, |f x|
+
+def variation (f : ℝ → ℝ) (l r : ℝ) := ∫ x in l..r, |deriv f x|
+
+def energy (f : ℝ → ℝ) (l r : ℝ) := ∫ x in l..r, (deriv f x)^2
+
+def norm3 (f : ℝ → ℝ) :=
+  √((∫ x in (0:ℝ)..2*π, (f x)^2) + energy (deriv (deriv f)) 0 (2*π))
+
+def coefficient (f : ℝ → ℝ) (c S : ℝ) := 1 + 25*chargeSum f c + 4*S
+
+def level (f : ℝ → ℝ) (c K₀ K₁ : ℝ) :=
+  1 + mass f + information f c + K₁*log (K₀ + norm3 f)
+
+end Fisher
+end DeGregorio
+
+namespace DeGregorio.Material
+
+/-- Section 6, uniform time and space estimates at an expanding zero. -/
+theorem active_strip (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (pf : Function.Periodic f (2*π)) (z U : ℝ) (hz : f z = 0)
+    (hi : ∀ᶠ y in 𝓝 z, f y = 0 → y = z) :
+    ∃ A B C γ : ℝ, 1024 ≤ A ∧ 1 ≤ B ∧ 1 ≤ C ∧ 0 < γ ∧ ∀ (w u X : ℝ → ℝ → ℝ) (T : ℝ) (_hT : 0 ≤ T)
+    (_hw : ContDiff ℝ ∞ (Function.uncurry w)) (_hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (_hx : ContDiff ℝ ∞ (Function.uncurry X))
+    (_pw : ∀ t, Function.Periodic (w t) (2*π)) (_pu : ∀ t, Function.Periodic (u t) (2*π))
+    (_h₀ : ∀ x, X 0 x = x)
+    (_he : ∀ t ∈ Icc 0 T, ∀ x, deriv (fun s => w s x) t + u t x * deriv (w t) x =
+      deriv (u t) x * w t x)
+    (_ho : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x))
+    (_hh : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((deriv (u s) x : ℝ) : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w s x : ℂ)) n)
+    (_hi : w 0 = f) (_hU : ∀ y, w 0 y = 0 → |deriv (u 0) y| ≤ U)
+    (m R : ℝ) (_hm : (AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((w 0 x : ℝ) : ℂ)) 0).re = m)
+    (_ht : T ≤ 1/(100*(1+m^2))) (_hs : 100*(10*(1+|m|))*T ≤ 1)
+    (_ha : ∀ t ∈ Icc 0 T, 1 ≤ deriv (u t) (X t z))
+    (K₀ K₁ : ℝ) (_hk : exp 1 ≤ K₀)
+    (_hc : Fisher.coefficient f z (sSup ((fun x => |deriv f x|) '' Icc 0 (2*π))) ≤ K₁)
+    (_hr : A ≤ R) (_he : R = max (exp 1)
+      (sSup ((fun t => Fisher.level (w t) (X t z) K₀ K₁) '' Icc 0 T))),
+    let L := 1 + log R
+    let q := fun t => deriv (u t) (X t z)
+    let K := B*L^3
+    ∃ (v : ℝ → ℝ → ℝ) (a : ℝ → ℝ),
+      let k := fun h : ℝ => cosh (h/2) / (4*sinh (h/2)^2)
+      let D₀ := fun F : ℝ → ℝ => ∫⁻ r : ℝ, ∫⁻ s : ℝ, ENNReal.ofReal ((F r-F s)^2*k (r-s))
+      let g := fun (n : ℝ → ℝ) (s : ℝ) => (∫ r in (0:ℝ)..exp s, n r)/(exp s)^(5/2:ℝ)
+      let diss := fun w' : ℝ → ℝ =>
+        (∫⁻ y in Ioc (0:ℝ) (2*π), ENNReal.ofReal (max (-w' y) 0) *
+          D₀ (g (fun r => max (w' (y-r)) 0))) +
+        (∫⁻ x in Ioc (0:ℝ) (2*π), ENNReal.ofReal (max (w' x) 0) *
+          D₀ (g (fun r => max (-w' (x+r)) 0)))
+      let D := fun t => (diss (v t)).toReal
+      IntervalIntegrable D volume 0 T ∧
+      (∫ t in (0:ℝ)..T, D t) ≤ C*(R^(2/5:ℝ)*L^3) ∧ ∀ t ∈ Icc 0 T,
+      let M := Fisher.mass (w t)
+      let b := X t z
+      let n := ⌈log 4+1-log (a t)⌉₊
+      let F := (2*exp 1)^(5/2:ℝ)*(3*exp 1*((n:ℝ)+1))
+      Continuous (v t) ∧ Function.Periodic (v t) (2*π) ∧ diss (v t) ≠ ⊤ ∧
+      0 < a t ∧ a t ≤ 2*π ∧ 2*F*q t ≤ K*R*a t ∧
+      (∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ r ∈ Icc 0 (4*a t),
+        γ*r ≤ v t (b+σ*r) ∧ v t (b+ -(σ*r)) ≤ -(γ*r)) ∧
+      (∀ x, |x-b| ≤ 3*a t → |w t x| ≤ |x-b| * K) ∧
+      (∀ x, |x-b| ≤ 2 → min (|w t x|) (|w t x-v t x|) ≤ K * |x-b| / R ∨
+        (max (w t x) 0 ≤ max (v t x) 0 ∧ max (-w t x) 0 ≤ max (-v t x) 0)) ∧
+      (4*M ≤ q t → 4*K ≤ q t → γ*q t^7 ≤ 256*K^2*R^2*M^3*D t) := by sorry
+
+end DeGregorio.Material
