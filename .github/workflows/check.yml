@@ -1,67 +1,17 @@
-name: Lean and Comparator
+name: Palomar mechanical preflight
 on:
   push:
-  pull_request:
-  workflow_dispatch:
+    branches: [palomar-preflight-a5096b5]
 permissions:
   contents: read
 jobs:
-  verify:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 100
-    strategy:
-      fail-fast: false
-      matrix:
-        config:
-          - comparator.json
-          - comparator/estimates.json
-          - comparator/dynamics.json
-          - comparator/ray.json
-          - comparator/fisher.json
-          - comparator/moment.json
-          - comparator/distortion.json
-          - comparator/sobolev.json
-          - comparator/auxiliary.json
-          - comparator/switching.json
-          - comparator/active.json
-          - comparator/localization.json
-          - comparator/geometry.json
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Retry transient HTTP failures during toolchain installation
-        run: |
-          mkdir -p "$RUNNER_TEMP/lean-curl"
-          printf 'retry = 4\nretry-max-time = 75\n' > "$RUNNER_TEMP/lean-curl/.curlrc"
-      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
-        env:
-          CURL_HOME: ${{ runner.temp }}/lean-curl
-        with:
-          auto-config: false
-          build: false
-          use-mathlib-cache: false
-          use-github-cache: false
-      - name: Check the public statements and replay the proofs
-        env:
-          CONFIG: ${{ matrix.config }}
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq bubblewrap
-          if ! bwrap --unshare-user --ro-bind / / -- true; then
-            # Allow just bubblewrap to create its sandbox on the ephemeral runner.
-            sudo apparmor_parser -r <<'PROFILE'
-          abi <abi/4.0>,
-          include <tunables/global>
-          profile de-gregorio-bwrap /usr/bin/bwrap flags=(unconfined) {
-            userns,
-          }
-          PROFILE
-          fi
-          work=$(mktemp -d)
-          git archive HEAD | tar -x -C "$work"
-          echo "CHECKOUT=$work" >> "$GITHUB_ENV"
-          "$work/scripts/compare.sh" "$CONFIG"
-      - name: Replay the proof library and inspect axiom dependencies
-        if: matrix.config == 'comparator.json'
-        run: "$CHECKOUT/scripts/audit.sh --shared"
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: Cosmos-1989/de-gregorio-lean
+      commit: 'a5096b5a0e32828fd7a2cc1496609cb3351bb800'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: dg01a5096b5a
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
