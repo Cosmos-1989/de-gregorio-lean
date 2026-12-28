@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "DeGregorio.Local.unique_assignment",
-    "DeGregorio.Local.parallel_rays"
+    "DeGregorio.Local.parallel_rays",
+    "DeGregorio.Local.masked_endpoint",
+    "DeGregorio.Local.disjoint_hardy"
   ],
   "permitted_axioms": [
     "propext",

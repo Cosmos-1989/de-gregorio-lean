@@ -1139,8 +1139,21 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-The remaining localization estimates are the coefficient-one bound
-for the assigned finite parts and their differential inequality with
+### One copy of the Fisher integral
+
+[AssignedStatement](DeGregorio/AssignedStatement.lean) bounds the
+one-sided finite part by the integral of $\min(f'^2/|f|,4B)$ up to
+the next transition, plus $14|f'(0)|$. The slope in the subtraction
+is the actual limit of $v(r)/r$. It can vanish when the first arc
+was removed. At a degenerate center the inner strip is empty.
+
+The left and right integrals join across each center. The resulting
+open intervals are disjoint, so [their sum](DeGregorio/DisjointCaps.lean)
+uses the cap at most once. [AssignedTime](DeGregorio/AssignedTime.lean)
+therefore gives $B_{\rm loc}\le\mathcal F+C\log(K_0+\|w\|_{H^3})$
+on every regular prefix with the same labels and constant.
+
+The remaining localization step is the differential inequality with
 the omitted and off-diagonal sources.
 No project axiom supplies any missing result.
 
@@ -1174,7 +1187,7 @@ statement files [Challenge](Challenge.lean),
 [ActiveChallenge](ActiveChallenge.lean), [LocalizationChallenge](LocalizationChallenge.lean)
 and [GeometryChallenge](GeometryChallenge.lean)
 import only Mathlib. Their
-108 deliberate `sorry` markers are confined to the statements.
+110 deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 

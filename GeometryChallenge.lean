@@ -90,3 +90,44 @@ theorem parallel_rays (f : ℝ → ℝ) (E : Set ℝ) (hf : ContDiff ℝ ∞ f)
       ∫ p : ℝ × ℝ, max (f (z-p.2)*f (z+p.1)) 0 / (p.1+p.2)^3 ∂μ := by sorry
 
 end DeGregorio.Local
+
+namespace DeGregorio.Local
+
+/-- Section 9, one-sided finite part at a marked center. -/
+theorem masked_endpoint (f v : ℝ → ℝ) (B b : ℝ) (hf : ContDiff ℝ ∞ f)
+    (hp : Function.Periodic f (2*π)) (hb : 0 < B)
+    (hl : ∀ x y, |deriv f x - deriv f y| ≤ B*|x-y|)
+    (h₀ : f 0 = 0) (h₁ : f b = 0) (hs : b ∈ Ioc 0 (2*π))
+    (hv : Continuous v) (hn : ∀ r, 0 ≤ v r) (hf' : ∀ r, v r ≤ |f r|)
+    (ho : ∀ r, b ≤ r → v r = 0)
+    (hi : (∀ r ∈ Ioo (0:ℝ) (|deriv f 0|/B), v r = 0) ∨
+      ∀ r ∈ Ioo (0:ℝ) (|deriv f 0|/B), v r = |f r|) :
+    ∃ s M : ℝ, 0 ≤ s ∧ s ≤ |deriv f 0| ∧
+      Tendsto (fun r => v r/r) (𝓝[>] (0:ℝ)) (𝓝 s) ∧
+      Tendsto (fun a => (∫ r in a..2*π, v r/r^2) - s*log (1/a))
+        (𝓝[>] (0:ℝ)) (𝓝 M) ∧
+      M ≤ (∫ r in (0:ℝ)..b, min ((deriv f r)^2/|f r|) (4*B)) + 14*|deriv f 0| := by sorry
+
+end DeGregorio.Local
+
+namespace DeGregorio.Local
+
+/-- Section 9, coefficient one in the localized Hardy estimate. -/
+theorem disjoint_hardy (f : ℝ → ℝ) (E : Set ℝ) (hf : ContDiff ℝ ∞ f)
+    (hp : Function.Periodic f (2*π)) (hs : ∀ l r, (E ∩ Icc l r).Finite)
+    (he : ∀ x, x+2*π ∈ E ↔ x ∈ E)
+    (a : ℝ) (ha : a ∈ retained f E) (ho : orientation f E a = -1)
+    (B S : ℝ) (hb : 0 < B) (hl : ∀ x y, |deriv f x - deriv f y| ≤ B*|x-y|)
+    (hd : ∀ x, f x = 0 → |deriv f x| ≤ S)
+    (Z : Finset ℝ) (hZ : ∀ z, z ∈ Z ↔
+      z ∈ retained f E ∧ z ∈ Icc a (a+2*π) ∧ orientation f E z = 1) :
+    let g := fun s => if Crossing.principal f E s then f s else 0
+    let l := fun ε z => if ε = (1:ℝ) then sInf (retained f E ∩ Ioi z) - z
+      else z - sSup (retained f E ∩ Iio z)
+    let v := fun ε z r => if 0 < r ∧ r < l ε z then ε*g (z+ε*r) else 0
+    let s := fun ε z => limUnder (𝓝[>] (0:ℝ)) (fun r => v ε z r/r)
+    let M := fun ε z => (∫ r in (0:ℝ)..2*π, (v ε z r - s ε z*r)/r^2) + s ε z*log (2*π)
+    (∑ z ∈ Z, (M (-1) z + M 1 z)) ≤
+      (∫ x in a..a+2*π, min ((deriv f x)^2/|f x|) (4*B)) + Z.card*(28*S) := by sorry
+
+end DeGregorio.Local

@@ -47,6 +47,8 @@ public import DeGregorio.QuietStatement
 public import DeGregorio.OneSignStatement
 public import DeGregorio.RemainderStatement
 public import DeGregorio.GeometryStatement
+public import DeGregorio.AssignedStatement
+public import DeGregorio.AssignedTime
 public import DeGregorio.SavingStatement
 public import DeGregorio.HeightStatement
 public import DeGregorio.SpectrumStatement

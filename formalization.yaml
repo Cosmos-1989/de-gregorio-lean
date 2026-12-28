@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    108 selected statements from Sections 1–11. Uniqueness is proved.
+    110 selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -113,6 +113,8 @@ status:
     We assign every principal arc exactly once, prove the inverse cube
     bound across distinct intervals and apply the mixed estimate to
     the transported profiles over the entire terminal interval.
+    The sum of the localized finite parts is bounded by one Fisher
+    finite part plus a logarithmic error on that interval.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -818,4 +820,16 @@ alignment:
       module: "DeGregorio.GeometryStatement"
       status: "adapted"
       note: "Both signs and all pairs of distinct upward centers are covered, using the shorter distance across the period cut. No mass or geometric bound is assumed."
+      comparator_config: "comparator/geometry.json"
+    - source: "Section 9, one-sided finite part at a marked center"
+      lean: "DeGregorio.Local.masked_endpoint"
+      module: "DeGregorio.AssignedStatement"
+      status: "adapted"
+      note: "A capped Hardy integral controls the finite part whether the innermost arc is retained or omitted."
+      comparator_config: "comparator/geometry.json"
+    - source: "Section 9, coefficient one in the localized Hardy estimate"
+      lean: "DeGregorio.Local.disjoint_hardy"
+      module: "DeGregorio.AssignedStatement"
+      status: "adapted"
+      note: "Both orientations meet at the same marked point. Disjoint open intervals use the capped Fisher integral at most once."
       comparator_config: "comparator/geometry.json"
