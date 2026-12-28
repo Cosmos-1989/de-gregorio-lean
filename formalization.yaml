@@ -1,16 +1,15 @@
 version: "v0.4"
 project:
-  name: "Global regularity for the periodic De Gregorio equation — selected estimates"
+  name: "Global regularity for the periodic De Gregorio equation"
   description: >-
-    Smooth periodic Fourier inversion gives the pressure curvature inequalities,
-    the strain law and conservation of the mean. Energy estimates give uniqueness.
-    Flow identities give vorticity transport and conservation of slopes.
-    We prove weighted
-    curvature, Schwarzian, expansion and variation estimates, reduce
-    possible growth to finitely many isolated zeros, evaluate the
-    ordered finite part and moving boundary limit, identify both symmetric logarithmic
-    kernels with ray energies, compare mixed
-    profiles on the circle and close the final scalar inequality.
+    A Lean proof of Theorem 1.1 for every smooth real periodic datum.
+    It constructs a global solution, proves uniqueness with the velocity
+    normalized to have mean zero, and bounds the full H3 norm and
+    accumulated maximum strain on each compact time interval.
+    Curvature estimates confine possible growth to finitely many
+    material zeros. The proof combines a renormalized Fisher integral,
+    ordered pair estimates, signed moments and a simultaneous comparison
+    of quadratic forms to exclude a finite endpoint.
   authors: ["Zhenyu Sun"]
   license: "MIT"
   responsible_maintainers: ["Zhenyu Sun"]
@@ -29,101 +28,19 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    115 selected statements from Sections 1–11. Uniqueness is proved.
-    Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
-    We construct global travelling waves and prove compact-time bounds.
-    We prove global regularity when every zero has infinite order.
-    The third-order energy and logarithmic vorticity estimates are proved.
-    We construct the Galerkin approximations on a common interval and
-    prove smoothness and the equation for their limit.
-    Lemma 3.1 is proved for a regular flow with only endpoint strain bounds.
-    Lemma 4.1 is proved up to an open terminal time.
-    For Lemma 5.1 we prove the ordered finite part, its derivative and
-    the full differential inequality with independent source. The two
-    directional contributions to the dissipation are separately finite.
-    The Fisher finite parts form an absolutely summable family.
-    We give explicit coefficients and constants in the norm and modulus
-    estimates of Lemma 6.1, for any cut at a root.
-    We prove continuity of the running maximum and differentiate the
-    finite part for a material family. The two orders of the cubic
-    interaction give the spatial term in the Fisher identity of Lemma 7.1.
-    We prove the signed moment limit and its material derivative,
-    the noncompact periodic principal value and the decomposition
-    into two energies and two opposite-ray terms. We prove the
-    strict signed inequality at arbitrary zeros in Lemma 7.1 and
-    the diagonal estimate in Section 10 with the stated coefficients.
-    The logarithmic kernel has a rigorous diagonal subtraction, and
-    both the symmetric forms and iterated principal values are
-    identified with multiples of the ray energy. We recover the
-    one-sided identity with the actual Hilbert transform on the line.
-    We prove the Fourier multiplier formula for the periodic lift.
-    The nonnegative dissipation controls the cube of the mass.
-    We transfer the mixed density to logarithmic derivatives,
-    with equality in the signed case at three quarters, and bound
-    the two off-diagonal Laplace costs by a physical integral.
-    The pressure trace has a logarithmic interval average bound. We prove
-    both estimates on signed primitives, and the corresponding bounds on
-    absolute mass for any finite cover up to omitted points in Section 8.
-    At every root we bound the signed finite part and the truncated
-    absolute integral with the Sobolev cutoff by the instantaneous level.
-    We give a continuous alternative to the strain band argument,
-    bound both normalized pressure costs and prove the two time gains
-    conditional on spatial bounds and time budgets. For a material zero we
-    derive the spatial split from the tested mass and one cover on each ray.
-    The ordered dissipation bounds the tested mass of both signs given a
-    local linear core. We deduce the seventh power of the strain directly
-    from the Hilbert integral and a pointwise estimate for removed mass.
-    On an expanding trajectory we construct nested material intervals
-    with the coarse lower bound. For the true solution we derive the
-    linear test at simple zeros and sum the positive flux, allowing
-    arbitrarily small slopes.
-    We prove the finite-part lower bound retaining the exact negative
-    strain flux for a carried profile. For the true solution, the square
-    of the mass and the integrated cubic mass and dissipation are bounded
-    at the two-fifths scale with a cubic logarithmic loss.
-    A transported insertion at a single degenerate zero preserves all
-    downward slopes and supplies a linear core on a material interval.
-    Its jump bound holds before and after subtraction. The Hilbert error
-    is proved with a quarter power and a smaller inner cutoff.
-    We integrate the estimate through all profile changes. At every
-    isolated expanding zero the same auxiliary field controls all
-    radii and satisfies the integrated two-fifths bound. The retained
-    integral satisfies the same bound at every intermediate time.
-    We prove the sublinear logarithmic height estimate and the time
-    moments of strain and pressure at an isolated expanding zero.
-    The simultaneous estimate in Lemma 10.1 is proved given the two
-    mass bounds and the inverse cube estimate on distinct profiles.
-    We obtain the first same-sign estimate on the half-open interval
-    directly from the flow at each exceptional label. The two oriented
-    ray energies imply an improved modulus of the strain. We prove the
-    enlarged material interval estimate. A rough integral bound on a
-    continuous majorant of the level and these energies implies the
-    sublinear same-sign estimate with exponent 134/135.
-    For the full moments we clip bounded values and sum over all sign arcs,
-    losing one logarithm of the instantaneous level. We prove a one-sided
-    spatial comparison and construct finite families of transported labels
-    that satisfy its covering and separation hypotheses.
-    The full moment identity gives the required rough majorant and
-    closes the sublinear estimate from the flow alone. A second use
-    gives one majorant for any finite collection of active rays.
-    We prove (11.1) in the absence of large ordered pairs and obtain
-    global regularity for arbitrary smooth data of one sign. We bound
-    the time integral of the mixed remainder and reduce the general
-    case to the two estimates on disjoint one-sided moments.
-    We assign every principal arc exactly once, prove the inverse cube
-    bound across distinct intervals and apply the mixed estimate to
-    the transported profiles over the entire terminal interval.
-    The sum of the localized finite parts is bounded by one Fisher
-    finite part plus a logarithmic error on that interval.
-    We differentiate each assigned finite part on a closed time
-    interval. The proof reduces global regularity to a spatial
-    estimate for the derivative of the corrected Fisher functional.
-    We prove the ordered interaction bound using directed lifts, and
-    collect both orientations in the rectangular form of Section 10.
-    We estimate the absolute contribution of the discarded source.
-    We isolate the principal value on the assigned arc and count the
-    shifted contributions of the opposite sign without multiplicity.
-    The outstanding step bounds the work of exterior same-sign sources.
+    The main theorem and 115 additional statements from Sections 1–11
+    have independent Mathlib-only specifications. The default comparison
+    checks DeGregorio.global_regularity. Its only initial data hypotheses
+    are smoothness and periodicity. The velocity has mean zero at each
+    time. The Fourier multiplier is imposed at every integer frequency.
+    Uniqueness compares all normalized smooth solutions, without any
+    assumed bounds. The proof includes smooth local existence by
+    Fourier approximation, uniqueness, a continuation criterion,
+    construction of the flow and passage from finite forward intervals
+    to all real times. It derives the required analytic estimates for
+    the evolution and allows arbitrary zero sets. The paper-to-code
+    index in COVERAGE.md records the formulations and proof changes
+    for every numbered theorem and lemma.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -189,8 +106,12 @@ fidelity:
     The beta integral gives the diagonal transform. We integrate the
     two mass estimates continuously in place of dyadic summation.
     The flow is constructed by Picard iteration, exact secant identities
-    and a smoothness argument. The derivation of the local profile
-    hypotheses from the general evolution remains open.
+    and a smoothness argument. We isolate the principal value on the
+    assigned arc and bound the exterior work by an integrable minorant
+    for the signed interaction. Same-sign contributions are estimated
+    up to four periods using a separating zero, and beyond them using
+    a product of weighted masses. We never assume the general spatial
+    inequality or the growth estimate as a hypothesis of Theorem 1.1.
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex (GPT-6)"]
@@ -198,86 +119,107 @@ review:
 alignment:
   namespace: "DeGregorio"
   statements:
+    - source: "Theorem 1.1, global regularity for arbitrary smooth real periodic data"
+      lean: "DeGregorio.global_regularity"
+      module: "DeGregorio.Main"
+      status: "proved"
+      note: "Global smoothness, uniqueness among normalized smooth solutions, the full H3 bound and integrated maximum strain on each compact time interval. No assumptions on zeros or mean."
     - source: "Section 3, integral bound on the primitive A"
       lean: "DeGregorio.Flat.radial_poincare"
       module: "DeGregorio.Radial"
       status: "proved"
       note: "Uses a nonsingular multiplier on the whole interval."
+      comparator_config: "comparator/estimates.json"
     - source: "Equation (3.2)"
       lean: "DeGregorio.Flat.ground_state"
       module: "DeGregorio.GroundState"
       status: "adapted"
       note: "The logarithmic derivative of the comparison function satisfies a Riccati inequality."
+      comparator_config: "comparator/estimates.json"
     - source: "Equation (3.3)"
       lean: "DeGregorio.Flat.particle_curvature"
       module: "DeGregorio.Particle"
       status: "adapted"
       note: "Constructs the cosine correction from the reverse-time particle equations."
+      comparator_config: "comparator/estimates.json"
     - source: "Section 7, final multiplier inequality"
       lean: "DeGregorio.Symbol.signed_multiplier"
       module: "DeGregorio.Multipliers"
       status: "proved"
       note: "Pointwise on the stated symbols at all frequencies."
+      comparator_config: "comparator/estimates.json"
     - source: "Section 10, the diagonal contribution"
       lean: "DeGregorio.Symbol.diagonal"
       module: "DeGregorio.Multipliers"
       status: "proved"
       note: "Includes the factor one half, with a separate proof of the strict numerical gap."
+      comparator_config: "comparator/estimates.json"
     - source: "Section 10, equations (10.1) and (10.2)"
       lean: "DeGregorio.Mixed.differential_majorization"
       module: "DeGregorio.Kernel"
       status: "proved"
       note: "Both iterated derivatives are computed from the original kernels for all nonnegative shifts."
+      comparator_config: "comparator/estimates.json"
     - source: "Section 10, reversing the diagonal Laplace integral"
       lean: "DeGregorio.Mixed.diagonal_exact"
       module: "DeGregorio.ProfileComparison"
       status: "proved"
       note: "Applies to every positive real exponent."
+      comparator_config: "comparator/estimates.json"
     - source: "Section 10, positivity of the exponential distance matrix"
       lean: "DeGregorio.Mixed.circle_positive"
       module: "DeGregorio.Circle"
       status: "proved"
       note: "Finite cuts replace the Fourier expansion. The circumference is arbitrary."
+      comparator_config: "comparator/estimates.json"
     - source: "Section 10, simultaneous comparison at all frequencies"
       lean: "DeGregorio.Mixed.profile_comparison"
       module: "DeGregorio.ProfileComparison"
       status: "adapted"
       note: "Measurable integrable profiles are given in the logarithmic variable. Fubini and matrix positivity are proved."
+      comparator_config: "comparator/estimates.json"
     - source: "Section 11, from (11.1) to a uniform bound"
       lean: "DeGregorio.Continuation.continuation_estimate"
       module: "DeGregorio.Continuation"
       status: "proved"
       note: "The initial scalar inequality is a hypothesis. The exponent of the logarithm may be any nonnegative real."
+      comparator_config: "comparator/estimates.json"
     - source: "Equation (1.2), vorticity and slope transport"
       lean: "DeGregorio.Flow.characteristic"
       module: "DeGregorio.Flow"
       status: "proved"
       note: "Derives the Jacobian and its positivity from the smooth flow equation on a finite interval."
+      comparator_config: "comparator/estimates.json"
     - source: "Theorem 1.1, compact strip bounds and trajectory consequence"
       lean: "DeGregorio.compact_bounds"
       module: "DeGregorio.Strip"
       status: "adapted"
       note: "Assumes smooth fields on the whole plane. Existence and uniqueness are separate."
+      comparator_config: "comparator/estimates.json"
     - source: "Lemma 2.1, pressure curvature"
       lean: "DeGregorio.Pressure.smooth_curvature"
       module: "DeGregorio.SmoothPressure"
       status: "proved"
       note: "Starts with smooth real periodic functions and the Hilbert multiplier equation. All summability is proved."
+      comparator_config: "comparator/estimates.json"
     - source: "Section 3, the Schwarzian bound from the forced oscillator and (3.3)"
       lean: "DeGregorio.Flat.schwarzian"
       module: "DeGregorio.Oscillator"
       status: "adapted"
       note: "Uses normalized lower curvature and an upper bound on the constant forcing. The zero frequency is included."
+      comparator_config: "comparator/estimates.json"
     - source: "Section 3, power 50 for the Jacobian"
       lean: "DeGregorio.Flat.jacobian_power"
       module: "DeGregorio.Expansion"
       status: "adapted"
       note: "From the upper bound on the second derivative of the logarithmic Jacobian and the total image length."
+      comparator_config: "comparator/estimates.json"
     - source: "Equation (3.4), variation of the Jacobian"
       lean: "DeGregorio.Flat.jacobian_variation"
       module: "DeGregorio.Variation"
       status: "adapted"
       note: "Gives the power 99 and an explicit constant under the same assumptions."
+      comparator_config: "comparator/estimates.json"
     - source: "Theorem 1.1, uniqueness of smooth solutions"
       lean: "DeGregorio.uniqueness"
       module: "DeGregorio.Uniqueness"

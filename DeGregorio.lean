@@ -1,4 +1,5 @@
 module
+public import DeGregorio.Main
 public import DeGregorio.Gluing
 public import DeGregorio.TravellingWave
 public import DeGregorio.ArcEstimate
@@ -69,4 +70,4 @@ public import DeGregorio.Kernel
 public import DeGregorio.ProfileComparison
 public import DeGregorio.Continuation
 
-/-! # Selected results on the periodic De Gregorio equation -/
+/-! # Global regularity for the periodic De Gregorio equation -/

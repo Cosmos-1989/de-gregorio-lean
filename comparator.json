@@ -2,22 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "DeGregorio.Flat.radial_poincare",
-    "DeGregorio.Flat.ground_state",
-    "DeGregorio.Flat.particle_curvature",
-    "DeGregorio.Symbol.signed_multiplier",
-    "DeGregorio.Symbol.diagonal",
-    "DeGregorio.Mixed.differential_majorization",
-    "DeGregorio.Mixed.diagonal_exact",
-    "DeGregorio.Mixed.circle_positive",
-    "DeGregorio.Mixed.profile_comparison",
-    "DeGregorio.Continuation.continuation_estimate",
-    "DeGregorio.Flow.characteristic",
-    "DeGregorio.compact_bounds",
-    "DeGregorio.Pressure.smooth_curvature",
-    "DeGregorio.Flat.schwarzian",
-    "DeGregorio.Flat.jacobian_power",
-    "DeGregorio.Flat.jacobian_variation"
+    "DeGregorio.global_regularity"
   ],
   "permitted_axioms": [
     "propext",
