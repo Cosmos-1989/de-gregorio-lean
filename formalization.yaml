@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    114 selected statements from Sections 1–11. Uniqueness is proved.
+    115 selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -121,7 +121,9 @@ status:
     We prove the ordered interaction bound using directed lifts, and
     collect both orientations in the rectangular form of Section 10.
     We estimate the absolute contribution of the discarded source.
-    What remains is the lower bound for the work of the retained source.
+    We isolate the principal value on the assigned arc and count the
+    shifted contributions of the opposite sign without multiplicity.
+    The outstanding step bounds the work of exterior same-sign sources.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -863,4 +865,10 @@ alignment:
       module: "DeGregorio.DiscardStatement"
       status: "adapted"
       note: "Absolute bound for the difference between strain and its average, integrated against a masked ray."
+      comparator_config: "comparator/geometry.json"
+    - source: "Section 9, source kernel"
+      lean: "DeGregorio.Local.principal_exterior"
+      module: "DeGregorio.PrincipalStatement"
+      status: "adapted"
+      note: "Only the part assigned to this interval needs a principal value. The complementary integral is absolutely convergent at each observation radius."
       comparator_config: "comparator/geometry.json"

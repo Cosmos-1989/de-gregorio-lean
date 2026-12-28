@@ -54,6 +54,8 @@ public import DeGregorio.StaticReduction
 public import DeGregorio.RectangleStatement
 public import DeGregorio.DiscardStatement
 public import DeGregorio.PrincipalAction
+public import DeGregorio.PrincipalStatement
+public import DeGregorio.WorkLower
 public import DeGregorio.SavingStatement
 public import DeGregorio.HeightStatement
 public import DeGregorio.SpectrumStatement

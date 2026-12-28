@@ -1200,6 +1200,20 @@ with the one-sided Hardy estimate this bounds the absolute work of the
 discarded source in [DiscardStatement](DeGregorio/DiscardStatement.lean).
 [PrincipalAction](DeGregorio/PrincipalAction.lean) reduces the general
 theorem to a lower bound on each ray for the retained source.
+
+[PrincipalStatement](DeGregorio/PrincipalStatement.lean) isolates the
+pole at the observation radius. The integral of the remainder is
+absolutely convergent for each fixed radius. [ExternalComparison](DeGregorio/ExternalComparison.lean)
+uses the compact principal value identity before integrating in that
+radius. Only a minorant for the remaining integral needs to be
+integrable on the quadrant.
+
+[IncomingRay](DeGregorio/IncomingRay.lean) identifies the lift belonging
+to each source point and proves its uniqueness within a period.
+[IncomingRow](DeGregorio/IncomingRow.lean) recovers the full row of
+shifted logarithmic kernels, without truncating either profile.
+[WorkLower](DeGregorio/WorkLower.lean) leaves just the cost of exterior
+sources of the same sign, on each side of the center.
 No project axiom supplies any missing result.
 
 ## Reproduce
@@ -1232,7 +1246,7 @@ statement files [Challenge](Challenge.lean),
 [ActiveChallenge](ActiveChallenge.lean), [LocalizationChallenge](LocalizationChallenge.lean)
 and [GeometryChallenge](GeometryChallenge.lean)
 import only Mathlib. Their
-114 deliberate `sorry` markers are confined to the statements.
+115 deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 

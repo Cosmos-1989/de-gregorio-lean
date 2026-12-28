@@ -9,7 +9,8 @@
     "DeGregorio.Local.material_change",
     "DeGregorio.Local.moving_moment",
     "DeGregorio.Local.principal_order",
-    "DeGregorio.Local.discarded_bound"
+    "DeGregorio.Local.discarded_bound",
+    "DeGregorio.Local.principal_exterior"
   ],
   "permitted_axioms": [
     "propext",
