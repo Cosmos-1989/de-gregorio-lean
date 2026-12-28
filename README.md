@@ -1190,9 +1190,16 @@ ordered bound with the clipped integral and a mass error.
 [PrincipalBudget](DeGregorio/PrincipalBudget.lean) pays for both from
 the instantaneous level and the comparison remainder. The exact
 identity in [MixedRows](DeGregorio/MixedRows.lean) combines the cubic
-term and both shifted logarithmic kernels. The remaining estimate is
-the lower bound for the work on one assigned ray in
-[SliceReduction](DeGregorio/SliceReduction.lean).
+term and both shifted logarithmic kernels. The work on one assigned ray
+splits into two parts according to the source of the velocity.
+
+[OmittedStrain](DeGregorio/OmittedStrain.lean) controls the discarded
+strain by a logarithm of the instantaneous Fisher level. Near the
+endpoint its oscillation gains a fourth root of the radius. Together
+with the one-sided Hardy estimate this bounds the absolute work of the
+discarded source in [DiscardStatement](DeGregorio/DiscardStatement.lean).
+[PrincipalAction](DeGregorio/PrincipalAction.lean) reduces the general
+theorem to a lower bound on each ray for the retained source.
 No project axiom supplies any missing result.
 
 ## Reproduce
@@ -1225,7 +1232,7 @@ statement files [Challenge](Challenge.lean),
 [ActiveChallenge](ActiveChallenge.lean), [LocalizationChallenge](LocalizationChallenge.lean)
 and [GeometryChallenge](GeometryChallenge.lean)
 import only Mathlib. Their
-113 deliberate `sorry` markers are confined to the statements.
+114 deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 

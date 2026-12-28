@@ -8,7 +8,8 @@
     "DeGregorio.Local.disjoint_hardy",
     "DeGregorio.Local.material_change",
     "DeGregorio.Local.moving_moment",
-    "DeGregorio.Local.principal_order"
+    "DeGregorio.Local.principal_order",
+    "DeGregorio.Local.discarded_bound"
   ],
   "permitted_axioms": [
     "propext",

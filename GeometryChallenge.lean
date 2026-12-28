@@ -208,3 +208,30 @@ theorem principal_order (f : ℝ → ℝ) (E : Set ℝ) (hf : ContDiff ℝ ∞ f
         ∫ q : ℝ × ℝ, v (-1) i q.1*v 1 j q.2/(q.1+q.2+h i j)^3 ∂μ else 0 := by sorry
 
 end DeGregorio.Local
+
+namespace DeGregorio.Local
+
+/-- Section 9, discarded work. -/
+theorem discarded_bound (f v : ℝ → ℝ) (B b : ℝ) (hf : ContDiff ℝ ∞ f)
+    (hp : Function.Periodic f (2*π)) (hb : 0 < B)
+    (hl : ∀ x y, |deriv f x - deriv f y| ≤ B*|x-y|)
+    (h₀ : f 0 = 0) (h₁ : f b = 0) (hs : b ∈ Ioc 0 (2*π))
+    (hv : Continuous v) (hn : ∀ r, 0 ≤ v r) (hf' : ∀ r, v r ≤ |f r|)
+    (ho : ∀ r, b ≤ r → v r = 0)
+    (hi : (∀ r ∈ Ioo (0:ℝ) (|deriv f 0|/B), v r = 0) ∨
+      ∀ r ∈ Ioo (0:ℝ) (|deriv f 0|/B), v r = |f r|)
+    (S W Y P : ℝ) (hs' : |deriv f 0| ≤ S) (hw : 1 ≤ W) (he : 1 ≤ Y)
+    (hy : (∫ r in (0:ℝ)..b, min ((deriv f r)^2/|f r|) (4*B)) + 4*S ≤ Y)
+    (o q : ℝ → ℝ) (hc : Continuous o) (hper : Function.Periodic o (2*π))
+    (hm : ∀ x, |o x| ≤ W) (hd : ∀ x y, |o x-o y| ≤ P*|x-y|)
+    (ha : ∀ x y, |x-y| ≤ 1 → |o x-o y| ≤ 4*W*Y*√|x-y|)
+    (hq : Continuous q) (hr : Function.Periodic q (2*π))
+    (hh : ∀ k : ℤ, AddCircle.fourierCoeffOn two_pi_pos (fun x => (q x : ℂ)) k =
+      (if 0 < k then -Complex.I else if k < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (o x : ℂ)) k) :
+    let Q := fun x => π*q x
+    let F := fun r => v r*((Q r-(∫ t in (0:ℝ)..r, Q t)/r)/r^2)
+    IntegrableOn F (Ioi 0) ∧ (∫ r in Ioi (0:ℝ), |F r|) ≤
+      (20480*S+416)*W*(Y*(1+log Y)) := by sorry
+
+end DeGregorio.Local

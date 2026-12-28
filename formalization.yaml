@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    113 selected statements from Sections 1–11. Uniqueness is proved.
+    114 selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -120,7 +120,8 @@ status:
     estimate for the derivative of the corrected Fisher functional.
     We prove the ordered interaction bound using directed lifts, and
     collect both orientations in the rectangular form of Section 10.
-    What remains is the lower bound for the work of each source.
+    We estimate the absolute contribution of the discarded source.
+    What remains is the lower bound for the work of the retained source.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -856,4 +857,10 @@ alignment:
       module: "DeGregorio.RectangleStatement"
       status: "adapted"
       note: "The directed gap selects a whole rectangle. The bound includes the clipped short-range integral and two copies of the squared mass."
+      comparator_config: "comparator/geometry.json"
+    - source: "Section 9, discarded work"
+      lean: "DeGregorio.Local.discarded_bound"
+      module: "DeGregorio.DiscardStatement"
+      status: "adapted"
+      note: "Absolute bound for the difference between strain and its average, integrated against a masked ray."
       comparator_config: "comparator/geometry.json"
