@@ -6,11 +6,12 @@
     "DeGregorio.Material.two_fifths",
     "DeGregorio.Material.artificial_tube",
     "DeGregorio.Material.source_error",
-    "DeGregorio.Material.physical_radius",
     "DeGregorio.global_characteristics",
     "DeGregorio.smooth_operators",
     "DeGregorio.vorticity_regularity",
-    "DeGregorio.classical_regularity"
+    "DeGregorio.classical_regularity",
+    "DeGregorio.oscillatory_solution",
+    "DeGregorio.global_extension"
   ],
   "permitted_axioms": [
     "propext",

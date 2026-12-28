@@ -4,7 +4,8 @@
   "theorem_names": [
     "DeGregorio.Material.dyadic_step",
     "DeGregorio.Material.controlled_switches",
-    "DeGregorio.Boost.holder_modulus"
+    "DeGregorio.Boost.holder_modulus",
+    "DeGregorio.Material.physical_radius"
   ],
   "permitted_axioms": [
     "propext",

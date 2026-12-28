@@ -24,11 +24,56 @@ sources:
     type: "preprint"
     relationship: "adapts"
     license: "CC-BY-4.0"
-    note: "The preprint supplies the argument. A rational multiplier replaces logarithmic integration."
-related_formalizations: []
+    note: "Theorem 1.1 is formalized in full. The intermediate arguments are adapted as described under fidelity. The open-interval comparison in two gauges and the evolution of the oscillatory example extend the introductory discussion."
+  - title: "On the De Gregorio modification of the Constantin–Lax–Majda model"
+    authors: ["Hao Jia", "Samuel Stewart", "Vladimír Šverák"]
+    id: "https://arxiv.org/abs/1710.02737"
+    type: "article"
+    location: "Section 1 and Theorem 1.1"
+    relationship: "background"
+    note: "The smooth periodic question and stability near a sinusoidal equilibrium. Long-time convergence is outside this formalization."
+  - title: "On the Constantin–Lax–Majda model with convection"
+    authors: ["Zhen Lei", "Jie Liu", "Xiao Ren"]
+    id: "https://arxiv.org/abs/1811.09754"
+    type: "article"
+    location: "Theorem 1.1 and Remarks 1.2–1.4"
+    relationship: "background"
+    note: "Vorticity of one sign, the conserved quantity for the square root and two velocity gauges on the circle."
+  - title: "On the regularity of the De Gregorio model for the 3D Euler equations"
+    authors: ["Jiajie Chen"]
+    id: "https://arxiv.org/abs/2107.04777"
+    type: "article"
+    location: "Section 1, Theorems 1–3"
+    relationship: "background"
+    note: "Periodic global existence under symmetry and sign assumptions, and finite-time blowup below smooth regularity."
+  - title: "On the finite time blowup of the De Gregorio model for the 3D Euler equation"
+    authors: ["Jiajie Chen", "Thomas Y. Hou", "De Huang"]
+    id: "https://arxiv.org/abs/1905.06387"
+    type: "article"
+    location: "Theorem 1"
+    relationship: "background"
+    note: "Smooth compactly supported data on the real line. The periodicity hypothesis here changes the problem."
+  - title: "The periodic generalized Constantin–Lax–Majda equation II: Global regularity and singularity formation"
+    authors: ["Thomas Y. Hou", "Xiang Qin", "Peicong Song"]
+    id: "https://arxiv.org/abs/2611.36523"
+    type: "preprint"
+    location: "Theorems 1.1 and 1.4"
+    relationship: "background"
+    note: "The role of the transport coefficient and the distinction between signed half-period data and unrestricted periodic data."
+  - title: "Global regularity for the periodic De Gregorio equation with finitely many zeros"
+    authors: ["Zhenyu Sun"]
+    id: "https://doi.org/10.5281/zenodo.25485200"
+    type: "preprint"
+    location: "Section 1, finite zero set estimate"
+    relationship: "background"
+    note: "Precursor with constants depending on the initial zeros. The formal proof starts with the unrestricted preprint, including its treatment of accumulation points."
+related_formalizations:
+  - id: "https://github.com/lean-dojo/PDEAtlas/blob/214af299c1321427e04441c92d96e1a242f38920/PDE/Fluid/DeGregorio/Model.lean"
+    relationship: "independent"
+    note: "PDEAtlas defines the generalized equation on the real line. The periodic operators, local theory and global argument here are developed directly in Mathlib without importing that code."
 status:
   scope: >-
-    The main theorem and 120 additional statements from Sections 1–11
+    The main theorem and 122 additional statements from Sections 1–11
     have independent Mathlib-only specifications. The default comparison
     checks DeGregorio.global_regularity. Its only initial data hypotheses
     are smoothness and periodicity. The velocity has mean zero at each
@@ -37,6 +82,11 @@ status:
     assumed bounds. The scalar formulation imposes smoothness only on
     the vorticity. The two-field uniqueness theorem also allows velocities
     which are merely continuously differentiable in space on each slice.
+    An open-strip comparison gives unique extension in the mean-zero
+    and fixed-point gauges. In that comparison both fields are smooth
+    on the prescribed open interval, which may have finite endpoints.
+    The example with infinitely many simple zeros in Section 1 is
+    proved with preservation of flatness at the moving limit.
     The proof includes smooth local existence by
     Fourier approximation, uniqueness, a continuation criterion,
     construction of the flow and passage from finite forward intervals
@@ -149,6 +199,18 @@ alignment:
       module: "DeGregorio.VorticityStatement"
       status: "proved"
       note: "Among competing velocities, only spatial C1 regularity at each time is assumed. Joint smoothness follows from the vorticity, the multiplier and the gauge."
+      comparator_config: "comparator/auxiliary.json"
+    - source: "Section 1, the freedom of translation in (1.1) and smooth continuation"
+      lean: "DeGregorio.global_extension"
+      module: "DeGregorio.ExtensionStatement"
+      status: "proved"
+      note: "All smooth solutions on open time intervals containing zero agree with the global mean-zero solution up to the integrated mean velocity. Mean-zero and point-normalized solutions each extend uniquely in their own gauge. Neither the equation nor smoothness is required outside the interval."
+      comparator_config: "comparator/auxiliary.json"
+    - source: "Section 1, oscillatory example and its evolution by (1.2)"
+      lean: "DeGregorio.oscillatory_solution"
+      module: "DeGregorio.OscillationStatement"
+      status: "proved"
+      note: "The displayed datum extends smoothly by zero. Its simple zeros at pi minus twice arctan of n pi, for n positive, accumulate at a flat zero. Along the solution the slopes persist and the limiting zero remains flat."
       comparator_config: "comparator/auxiliary.json"
     - source: "Section 3, integral bound on the primitive A"
       lean: "DeGregorio.Flat.radial_poincare"
@@ -845,7 +907,7 @@ alignment:
       module: "DeGregorio.StrictRadiusStatement"
       status: "proved"
       note: "Uses strict tests through the observation time and the least accepted number of halvings. The lower bound is h/200 for general seed radius A and positive cap."
-      comparator_config: "comparator/auxiliary.json"
+      comparator_config: "comparator/switching.json"
     - source: "Section 1, global characteristic lift and finite trajectory consequence of Theorem 1.1"
       lean: "DeGregorio.global_characteristics"
       module: "DeGregorio.CharacteristicStatement"

@@ -1,7 +1,9 @@
 module
 public import DeGregorio.Main
 public import DeGregorio.VorticityStatement
+public import DeGregorio.ExtensionStatement
 public import DeGregorio.CharacteristicStatement
+public import DeGregorio.OscillationStatement
 public import DeGregorio.StrictRadiusStatement
 public import DeGregorio.Gluing
 public import DeGregorio.TravellingWave

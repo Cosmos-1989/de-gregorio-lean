@@ -35,6 +35,19 @@ use in the global argument. The [proof guide](PROOF.md) gives details.
   particular, the intermediate results may assume a regular time interval
   or analytic bounds which are supplied in the application.
 
+## Two statements from the introduction
+
+* [ExtensionStatement](DeGregorio/ExtensionStatement.lean) compares a
+  solution on an arbitrary open time interval containing zero with the
+  global solution. It gives the formula for a time-dependent translation
+  and proves unique extension in the mean-zero gauge and the gauge fixing
+  any chosen point. Smoothness of a competing pair is required only on
+  its own time interval.
+* [OscillationStatement](DeGregorio/OscillationStatement.lean) formalizes
+  the example before §1's discussion of exceptional labels. It also proves
+  that the accumulating zeros stay simple, with their individual slopes
+  preserved, and that their limit stays flat.
+
 ## Numbered results
 
 | Paper | Where to inspect | Formulation in Lean |

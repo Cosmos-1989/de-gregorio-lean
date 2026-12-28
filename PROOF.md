@@ -86,6 +86,75 @@ uniqueness among scalar solutions with no regularity assumptions on
 an auxiliary velocity. The scalar statement also makes integrability
 of every squared spatial derivative through order three explicit.
 
+## Restriction to an open time interval
+
+The local existence argument uses global smooth representatives whose
+equations hold on an open interval. A reader starting instead with
+fields defined only on the interval $J$ may ask whether a smooth branch
+can end there. [ExtensionStatement](DeGregorio/ExtensionStatement.lean)
+allows arbitrary values off $J$. It requires joint smoothness and the PDE
+only on $J\times\mathbb R$, where $J$ is open, connected and contains
+time zero.
+
+Fix $t\in J$. [OpenStrip](DeGregorio/OpenStrip.lean) constructs a smooth
+map into $J$ equal to the identity on a neighborhood of the closed
+segment joining $0$ to $t$. Composing in time gives global representatives
+of the fields on this segment. At its endpoints even the two-sided time
+derivatives are unchanged. This is enough to use the energy estimate.
+
+For a local pair $(v,r)$, write $M(s)$ for the spatial mean of $r(s)$
+and $d(t)=\int_0^t M(s)\,ds$. [MovingFrame](DeGregorio/MovingFrame.lean)
+translates $x$ to $x+d(t)$ and subtracts $d'(t)$ from the velocity.
+The two Fourier coefficients in the strain relation acquire the same
+phase. The extra term in the time derivative cancels the velocity
+correction in the transport term.
+[GaugeAgreement](DeGregorio/GaugeAgreement.lean) applies uniqueness
+to the translated pair. In terms of the global mean-zero solution
+$(w,u)$ this gives
+
+$$
+v(t,x)=w(t,x-d(t)),\qquad r(t,x)=u(t,x-d(t))+M(t).
+$$
+
+If the local velocity has zero mean, the formula gives direct agreement
+on $J$. If $r(t,a)=0$ at a fixed point $a$, then $a-d(t)$ is a
+characteristic through $a$. [PinnedGauge](DeGregorio/PinnedGauge.lean)
+identifies it by ODE uniqueness with $X(t,a)$. Translating by $X(t,a)-a$
+therefore supplies a global smooth extension in that gauge. An arbitrary
+unnormalized velocity can itself have a singular time-dependent mean.
+The unrestricted comparison only asserts the displayed identities on $J$.
+
+## The oscillatory example
+
+Put $A(x)=1-\cos x$ and $\theta(x)=\cot(x/2)$. Off the zeros of $A$,
+one has $\theta'=-1/A$. For a polynomial $P$ and constant $c$ write
+
+$$
+B_{P,c}(x)=P(1/A)e^{-1/A}\sin(\theta+c)
+$$
+
+and set the value to zero at each pole. With $X$ the polynomial
+variable, [FlatOscillation](DeGregorio/FlatOscillation.lean) proves
+
+$$
+B_{P,c}'=\sin x\, B_{X^2(P-P'),c} - B_{XP,c+\pi/2}.
+$$
+
+At a pole the difference quotient is bounded in absolute value by
+that of the envelope, which tends to zero by Mathlib's smooth gluing
+lemma. Thus the recurrence holds everywhere. Induction on the
+differentiability order, simultaneously for all polynomials and phases,
+shows that $(2+\sin x)B_{1,0}$ is smooth.
+
+[AccumulatingZeros](DeGregorio/AccumulatingZeros.lean) uses
+$z_n=\pi-2\arctan(n\pi)$ for $n\ge1$. The phase is $n\pi$ and its
+derivative is nonzero, so each root is simple. The sequence decreases
+to zero. [Isolation](DeGregorio/Isolation.lean) gives flatness there
+by repeated applications of Rolle's theorem. The same argument applies
+at each later or earlier time to $X(t,z_n)$, since $X(t,\cdot)$ is
+continuous and strictly increasing. [OscillationStatement](DeGregorio/OscillationStatement.lean)
+also records preservation of the individual slopes.
+
 ## Existence and uniqueness
 
 [Energy](DeGregorio/Energy.lean) proves the Hilbert contraction and the

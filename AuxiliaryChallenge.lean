@@ -3,12 +3,13 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 
-/-! # Material profiles, finite parts and growth estimates -/
+/-! # Material profiles, finite parts and global solutions -/
 
 @[expose] public section
 noncomputable section
@@ -160,33 +161,6 @@ theorem source_error (w v Q : ℝ → ℝ) (hw : ContDiff ℝ ∞ w)
 
 end DeGregorio.Material
 
-namespace DeGregorio.Material
-
-/-- Lemma 6.2, transfer under the accumulated strain bound. -/
-theorem physical_radius (w u X : ℝ → ℝ → ℝ) {T c : ℝ} (hT : 0 ≤ T)
-    (hw : ContDiff ℝ ∞ (Function.uncurry w)) (hu : ContDiff ℝ ∞ (Function.uncurry u))
-    (hx : ContDiff ℝ ∞ (Function.uncurry X))
-    (pw : ∀ t, Function.Periodic (w t) (2*π)) (pu : ∀ t, Function.Periodic (u t) (2*π))
-    (h₀ : ∀ x, X 0 x = x)
-    (he : ∀ t ∈ Icc 0 T, ∀ x, deriv (fun s => w s x) t + u t x * deriv (w t) x =
-      deriv (u t) x * w t x)
-    (ho : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x))
-    (hh : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
-      (fun x => ((deriv (u s) x : ℝ) : ℂ)) n =
-      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
-        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w s x : ℂ)) n)
-    (hq : ∀ s ∈ Icc 0 T, 0 ≤ deriv (u s) (X s c))
-    (h A cap : ℝ) (hs : 0 < h) (hl : h ≤ cap) (ha : h / deriv (X T) c ≤ A)
-    (hg : ∀ y, |X T y-X T c| ≤ h →
-      (∫ s in (0:ℝ)..T, |deriv (u s) (X s y)-deriv (u s) (X s c)|) ≤ log (5/4)) :
-    let J := fun t => deriv (X t)
-    let test := fun m : ℕ => ∀ t ∈ Icc 0 T,
-      J t c * (A/2^m) < cap ∧ ∀ b, |b-c| ≤ 32*(A/2^m) →
-        |log (J t b / J t c)| < log 2
-    ∃ n : ℕ, IsLeast {m : ℕ | test m} n ∧ h/200 ≤ J T c * (A/2^n) := by sorry
-
-end DeGregorio.Material
-
 namespace DeGregorio
 
 /-- Section 1, global characteristic lift and finite trajectory consequence of Theorem 1.1. -/
@@ -267,5 +241,56 @@ theorem classical_regularity (f : ℝ → ℝ)
         IntervalIntegrable Q volume (-T) T ∧ ∃ C : ℝ, ∀ s ∈ Icc (-T) T,
           √(∑ j ∈ Finset.range 4, ∫ x in (0:ℝ)..2*π, iteratedDeriv j (w s) x ^ 2) +
             (∫ t in -T..T, Q t) ≤ C := by sorry
+
+/-- The oscillatory example in Section 1 has infinitely many simple zeros
+converging to a flat zero. Both properties persist under the global flow. -/
+theorem oscillatory_solution :
+    let f := fun x : ℝ =>
+      if cos x = 1 then 0 else (2 + sin x) * exp (-1 / (1 - cos x)) * sin (cot (x/2))
+    let z := fun n : ℕ => π - 2 * arctan (n*π)
+    ContDiff ℝ ∞ f ∧ Function.Periodic f (2*π) ∧ (∀ k, iteratedDeriv k f 0 = 0) ∧
+    StrictAnti z ∧ Tendsto z atTop (𝓝 0) ∧
+    (∀ n : ℕ, 0 < n → z n ∈ Ioo 0 π ∧ cot (z n/2) = n*π ∧ f (z n) = 0 ∧ deriv f (z n) ≠ 0) ∧
+    ∃ w u X : ℝ → ℝ → ℝ,
+      ContDiff ℝ ∞ (Function.uncurry w) ∧ ContDiff ℝ ∞ (Function.uncurry u) ∧
+      (∀ t, Function.Periodic (w t) (2*π)) ∧ (∀ t, Function.Periodic (u t) (2*π)) ∧
+      w 0 = f ∧ (∀ t, (∫ x in (0:ℝ)..2*π, u t x) = 0) ∧
+      (∀ t (n : ℤ), AddCircle.fourierCoeffOn two_pi_pos
+          (fun x => ((deriv (u t) x : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun x => (w t x : ℂ)) n) ∧
+      (∀ t x, deriv (fun s => w s x) t + u t x*deriv (w t) x = deriv (u t) x*w t x) ∧
+      ContDiff ℝ ∞ (Function.uncurry X) ∧ (∀ a, X 0 a = a) ∧
+      (∀ t a, deriv (fun s => X s a) t = u t (X t a)) ∧
+      ∀ t, StrictMono (X t) ∧ (∀ a, X t (a+2*π) = X t a + 2*π) ∧
+        StrictAnti (fun n => X t (z n)) ∧ Tendsto (fun n => X t (z n)) atTop (𝓝 (X t 0)) ∧
+        (∀ k, iteratedDeriv k (w t) (X t 0) = 0) ∧
+        ∀ n : ℕ, 0 < n → w t (X t (z n)) = 0 ∧
+          deriv (w t) (X t (z n)) = deriv f (z n) ∧ deriv (w t) (X t (z n)) ≠ 0 := by sorry
+
+/-- Compare any smooth solution defined on an open time interval with
+the global solution, both for free translations and in two fixed gauges. -/
+theorem global_extension (f : ℝ → ℝ)
+    (hf : ContDiff ℝ ∞ f) (pf : Function.Periodic f (2*π)) :
+    let solves := fun (J : Set ℝ) (v r : ℝ → ℝ → ℝ) =>
+      ContDiffOn ℝ ∞ (Function.uncurry v) (J ×ˢ univ) ∧
+      ContDiffOn ℝ ∞ (Function.uncurry r) (J ×ˢ univ) ∧
+      (∀ t ∈ J, Function.Periodic (v t) (2*π)) ∧ (∀ t ∈ J, Function.Periodic (r t) (2*π)) ∧
+      v 0 = f ∧
+      (∀ t ∈ J, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+          (fun x => ((deriv (r t) x : ℝ) : ℂ)) n =
+        (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+          AddCircle.fourierCoeffOn two_pi_pos (fun x => (v t x : ℂ)) n) ∧
+      ∀ t ∈ J, ∀ x, deriv (fun s => v s x) t + r t x*deriv (v t) x = deriv (r t) x*v t x
+    let M := fun (r : ℝ → ℝ → ℝ) (t : ℝ) => (2*π)⁻¹ * ∫ x in (0:ℝ)..2*π, r t x
+    ∃ w u, solves univ w u ∧ (∀ t, M u t = 0) ∧
+      (∀ J : Set ℝ, IsOpen J → OrdConnected J → 0 ∈ J → ∀ v r, solves J v r →
+        (∀ t ∈ J, IntervalIntegrable (M r) volume 0 t ∧
+          ∀ x, v t x = w t (x - ∫ s in (0:ℝ)..t, M r s) ∧
+            r t x = u t (x - ∫ s in (0:ℝ)..t, M r s) + M r t) ∧
+        ((∀ t ∈ J, M r t = 0) → EqOn v w J ∧ EqOn r u J)) ∧
+      ∀ a : ℝ, ∃ W U, solves univ W U ∧ (∀ t, U t a = 0) ∧
+        ∀ J : Set ℝ, IsOpen J → OrdConnected J → 0 ∈ J → ∀ v r, solves J v r →
+          (∀ t ∈ J, r t a = 0) → EqOn v W J ∧ EqOn r U J := by sorry
 
 end DeGregorio
