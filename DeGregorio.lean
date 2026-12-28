@@ -31,6 +31,7 @@ public import DeGregorio.MaterialStatement
 public import DeGregorio.PriceStatement
 public import DeGregorio.ContractionStatement
 public import DeGregorio.MassStatement
+public import DeGregorio.InsertStatement
 public import DeGregorio.SpectrumStatement
 public import DeGregorio.MultiStatement
 public import DeGregorio.ComparisonScales

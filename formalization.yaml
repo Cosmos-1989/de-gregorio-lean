@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Eighty-seven selected statements from Sections 1–11. Uniqueness is proved.
+    Eighty-eight selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -81,6 +81,8 @@ status:
     strain flux for a carried profile. For the true solution, the square
     of the mass and the integrated cubic mass and dissipation are bounded
     at the two-fifths scale with a cubic logarithmic loss.
+    A transported insertion at a single degenerate zero preserves all
+    downward slopes and supplies a linear core on a material interval.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -663,4 +665,10 @@ alignment:
       module: "DeGregorio.MassStatement"
       status: "adapted"
       note: "For every smooth datum the constant is fixed by the datum and the initial strain bound. The result uses the true vorticity, not the modified probes at degenerate zeros."
+      comparator_config: "comparator/auxiliary.json"
+    - source: "Section 6, linear insertion at an isolated degenerate label"
+      lean: "DeGregorio.Material.artificial_tube"
+      module: "DeGregorio.InsertStatement"
+      status: "adapted"
+      note: "A single upward insertion with a gap on both sides suffices for the test at one zero. The solution is smooth in space and time, with exactly the original downward weights."
       comparator_config: "comparator/auxiliary.json"

@@ -723,6 +723,24 @@ bound fixed. This part uses the unmodified solution for all zero
 sets. The extra strips for testing across degenerate zeros require
 a further dissipation estimate.
 
+### Testing a degenerate label
+
+[PushForward](DeGregorio/PushForward.lean) constructs the smooth
+transport of any independent smooth periodic profile by the true
+velocity. [InsertStatement](DeGregorio/InsertStatement.lean) uses
+one such profile per isolated degenerate label. A rising segment
+between two empty intervals works for a contact and also for a
+higher order crossing. The new profile agrees with the original
+outside the modified interval. After transport, the core has slope
+bound $1/4$ and the lost true vorticity is bounded by
+$K|x-X(t,z)|/R$ on the test range.
+
+[InsertFlux](DeGregorio/InsertFlux.lean) proves that the downward
+weights agree pointwise. [InsertTips](DeGregorio/InsertTips.lean)
+recovers the negative flux uniformly in the insertion radius,
+even when that radius is smaller than the cutoff used to estimate
+the finite part. Only Taylor bounds near downward crossings enter.
+
 ### Averaging at the strain time scale
 
 [StrainTime](DeGregorio/StrainTime.lean) obtains
@@ -898,7 +916,7 @@ estimates from their applications to the periodic equation. For the flow
 estimates the fields are smooth extensions and the Hilbert and flow
 relations hold near the endpoints. This permits two-sided derivatives.
 
-Work still needed includes the auxiliary transport estimates,
+Work still needed includes the costs of updating and transporting the auxiliary profiles,
 the improved distortion and localization arguments, and the geometric estimate
 for the inverse cube on distinct retained intervals.
 No project axiom supplies any missing result.
@@ -931,7 +949,7 @@ statement files [Challenge](Challenge.lean),
 [DistortionChallenge](DistortionChallenge.lean), [SobolevChallenge](SobolevChallenge.lean)
 and [AuxiliaryChallenge](AuxiliaryChallenge.lean)
 import only Mathlib. Their
-eighty-seven deliberate `sorry` markers are confined to the statements.
+eighty-eight deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -967,7 +985,7 @@ The [seventh](comparator/sobolev.json) checks interpolation, the third-order ene
 the vorticity criterion, the approximations, smooth local existence, continuation,
 the characteristic lift, global regularity for data with only flat zeros,
 material intervals and the sum of the positive crossing flux.
-The [eighth](comparator/auxiliary.json) checks the negative flux and the two-fifths estimate.
+The [eighth](comparator/auxiliary.json) checks the negative flux, the two-fifths estimate and the linear insertion.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

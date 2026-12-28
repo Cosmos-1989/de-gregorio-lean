@@ -102,3 +102,36 @@ theorem two_fifths (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
     IntervalIntegrable D volume 0 T ∧ (∫ t in (0:ℝ)..T, D t) ≤ A*Y := by sorry
 
 end DeGregorio.Material
+
+namespace DeGregorio.Material
+
+/-- Section 6, linear insertion at an isolated degenerate label. -/
+theorem artificial_tube (w u X : ℝ → ℝ → ℝ) (T : ℝ) (hT : 0 ≤ T)
+    (hw : ContDiff ℝ ∞ (Function.uncurry w)) (hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (hx : ContDiff ℝ ∞ (Function.uncurry X))
+    (pw : ∀ t, Function.Periodic (w t) (2*π)) (pu : ∀ t, Function.Periodic (u t) (2*π))
+    (h₀ : ∀ x, X 0 x = x)
+    (he : ∀ t ∈ Icc 0 T, ∀ x, deriv (fun s => w s x) t + u t x * deriv (w t) x =
+      deriv (u t) x * w t x)
+    (ho : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x))
+    (hh : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((deriv (u s) x : ℝ) : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w s x : ℂ)) n)
+    (z l B K R : ℝ) (hz : w 0 z = 0) (hd : deriv (w 0) z = 0)
+    (hl : 0 < l) (hc : 8*l ≤ 1) (hi : ∀ x, |x-z| ≤ 32*l → w 0 x = 0 → x = z)
+    (hb : 0 < B) (hp : ∀ x y, |deriv (w 0) x-deriv (w 0) y| ≤ B*|x-y|)
+    (hr : 1 ≤ R) (hk : 1 ≤ K) (ha : 128*B*l*R ≤ K) :
+    ∃ v : ℝ → ℝ → ℝ, ContDiff ℝ ∞ (Function.uncurry v) ∧
+      (∀ t, Function.Periodic (v t) (2*π)) ∧ ∀ t ∈ Icc 0 T,
+      (∀ x, deriv (fun s => v s x) t + u t x * deriv (v t) x = deriv (u t) x * v t x) ∧
+      (∀ x, (if x ∈ Ico 0 (2*π) ∧ v t x = 0 then max (-deriv (v t) x) 0 else 0) =
+        if x ∈ Ico 0 (2*π) ∧ w t x = 0 then max (-deriv (w t) x) 0 else 0) ∧
+      (let J := deriv (X t) z
+       J*l ≤ 1/16 → (∀ s ∈ Icc 0 t, ∀ y, |y-z| ≤ 32*l →
+         deriv (X s) z/2 ≤ deriv (X s) y ∧ deriv (X s) y ≤ 2*deriv (X s) z) →
+       (∀ r ∈ Icc 0 (J*l/2), r/4 ≤ v t (X t z+r) ∧ v t (X t z-r) ≤ -(r/4)) ∧
+       (∀ x, |x-X t z| ≤ 2 → v t x ≠ w t x →
+         |x-X t z| ≤ 16*(J*l) ∧ |w t x| ≤ K*|x-X t z| / R)) := by sorry
+
+end DeGregorio.Material
