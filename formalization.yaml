@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Eighty-five selected statements from Sections 1–11. Uniqueness is proved.
+    Eighty-seven selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -77,6 +77,10 @@ status:
     with the coarse lower bound. For the true solution we derive the
     linear test at simple zeros and sum the positive flux, allowing
     arbitrarily small slopes.
+    We prove the finite-part lower bound retaining the exact negative
+    strain flux for a carried profile. For the true solution, the square
+    of the mass and the integrated cubic mass and dissipation are bounded
+    at the two-fifths scale with a cubic logarithmic loss.
     The simultaneous estimate in Lemma 10.1 is proved given the two
     mass bounds and the inverse cube estimate on distinct profiles.
     The scalar continuation result starts at (11.1).
@@ -648,3 +652,15 @@ alignment:
       status: "adapted"
       note: "The unmodified solution supplies a test strip when the slope is at least the reciprocal level. The smaller slopes have a summable direct bound. No minimum slope is assumed."
       comparator_config: "comparator/sobolev.json"
+    - source: "Section 6, lower bound for the ordered finite part"
+      lean: "DeGregorio.Material.negative_flux"
+      module: "DeGregorio.ContractionStatement"
+      status: "adapted"
+      note: "Any carried profile with the specified Taylor bound and rootwise strain modulus is allowed. The exact coefficient of the negative strain is retained through the limit."
+      comparator_config: "comparator/auxiliary.json"
+    - source: "Section 6, mass and dissipation for the true solution"
+      lean: "DeGregorio.Material.two_fifths"
+      module: "DeGregorio.MassStatement"
+      status: "adapted"
+      note: "For every smooth datum the constant is fixed by the datum and the initial strain bound. The result uses the true vorticity, not the modified probes at degenerate zeros."
+      comparator_config: "comparator/auxiliary.json"

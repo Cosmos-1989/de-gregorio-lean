@@ -1,0 +1,13 @@
+{
+  "challenge_module": "AuxiliaryChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DeGregorio.Material.negative_flux",
+    "DeGregorio.Material.two_fifths"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

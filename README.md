@@ -681,6 +681,48 @@ small multiple of $M^3+\mathcal B(w)$. This argument includes
 infinitely many simple zeros. A degenerate zero has zero weight
 in this sum. Testing there still requires a separate argument.
 
+### Cancellation at a contracting crossing
+
+At a downward crossing of slope magnitude $s$, set
+$\rho=b\min(1,s)\exp\int_0^t\min(q_z,0)$ with $b=R^{-10}$.
+The Jacobian at any earlier time multiplied by the exponential
+is at most the final Jacobian. [FineBand](DeGregorio/FineBand.lean)
+therefore gives an error proportional to $\sqrt{r/\rho}$ at every
+$r\le\rho$, including at crossings whose strain changes sign.
+
+[TipFamily](DeGregorio/TipFamily.lean) integrates disjoint triangular
+minorants at any finite set of labels across the periodic seam.
+[TipKernel](DeGregorio/TipKernel.lean) retains
+$\log(\rho/\eta)-2$ even when the deletion radius $\eta$ exceeds
+$\rho$. [TipLower](DeGregorio/TipLower.lean) first passes to the
+whole family, then to the limit in the deletion radius.
+[ContractionStatement](DeGregorio/ContractionStatement.lean)
+applies to a profile carried by the given velocity and retains
+exactly the integral of the negative flux with coefficient $s^2/6$.
+
+### Two-fifths bound for the true vorticity
+
+[TrueBalance](DeGregorio/TrueBalance.lean) subtracts this term from
+the boundary series and absorbs the positive part. The continuous
+production majorizes the actual ordered dissipation.
+[MovingDissipation](DeGregorio/MovingDissipation.lean) proves joint
+measurability of the ray integrals. A period of [long pairs](DeGregorio/FarPairs.lean)
+controls the square of the mass with the mean term included.
+For a short flow interval with the rootwise bounds from the running
+maximum, [MassStatement](DeGregorio/MassStatement.lean) proves
+
+$$
+\sup_{s\le t} M(s)^2,\quad
+\int_0^t (1+\mathcal B(w(s))+M(s)^3)\,ds
+\ \le\ C R^{2/5}(1+\log R)^3 .
+$$
+
+The same constant works at every sufficiently large level and
+every terminal time, with the initial datum and the initial strain
+bound fixed. This part uses the unmodified solution for all zero
+sets. The extra strips for testing across degenerate zeros require
+a further dissipation estimate.
+
 ### Averaging at the strain time scale
 
 [StrainTime](DeGregorio/StrainTime.lean) obtains
@@ -886,9 +928,10 @@ The independent [Palomar](https://palomar-registry.org/how-to-submit)
 statement files [Challenge](Challenge.lean),
 [DynamicsChallenge](DynamicsChallenge.lean), [RayChallenge](RayChallenge.lean),
 [FisherChallenge](FisherChallenge.lean), [MomentChallenge](MomentChallenge.lean),
-[DistortionChallenge](DistortionChallenge.lean) and [SobolevChallenge](SobolevChallenge.lean)
+[DistortionChallenge](DistortionChallenge.lean), [SobolevChallenge](SobolevChallenge.lean)
+and [AuxiliaryChallenge](AuxiliaryChallenge.lean)
 import only Mathlib. Their
-eighty-five deliberate `sorry` markers are confined to the statements.
+eighty-seven deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 
@@ -906,6 +949,8 @@ run Comparator from a clean checkout with no pre-existing `.lake` directory.
 ./scripts/compare.sh comparator/distortion.json
 # In a seventh fresh checkout
 ./scripts/compare.sh comparator/sobolev.json
+# In an eighth fresh checkout
+./scripts/compare.sh comparator/auxiliary.json
 ```
 
 The [first configuration](comparator.json) selects sixteen estimates.
@@ -922,6 +967,7 @@ The [seventh](comparator/sobolev.json) checks interpolation, the third-order ene
 the vorticity criterion, the approximations, smooth local existence, continuation,
 the characteristic lift, global regularity for data with only flat zeros,
 material intervals and the sum of the positive crossing flux.
+The [eighth](comparator/auxiliary.json) checks the negative flux and the two-fifths estimate.
 The script retrieves the pinned Mathlib imports and invokes the bundled
 Lean checker, NanoDa and con-ron. [CI](.github/workflows/check.yml) runs
 the comparison on a clean archive of the pushed commit. A passing check

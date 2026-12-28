@@ -1,0 +1,104 @@
+module
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.Prod
+
+/-! # Material profiles, finite parts and growth estimates -/
+
+@[expose] public section
+noncomputable section
+open Real Set MeasureTheory Filter Topology
+open scoped ENNReal ContDiff Classical
+
+namespace DeGregorio.Ray
+
+def k (h : ℝ) := cosh (h/2) / (4 * sinh (h/2)^2)
+
+def D (F : ℝ → ℝ) : ℝ≥0∞ :=
+  ∫⁻ t : ℝ, ∫⁻ v : ℝ, ENNReal.ofReal ((F t - F v)^2 * k (t-v))
+
+def profile (α : ℝ) (n : ℝ → ℝ) (t : ℝ) :=
+  (∫ b in (0 : ℝ)..exp t, n b) / (exp t)^α
+
+def incoming (v : ℝ → ℝ) (y : ℝ) :=
+  profile (5/2) (fun b => max (v (y-b)) 0)
+
+def outgoing (v : ℝ → ℝ) (x : ℝ) :=
+  profile (5/2) (fun b => max (-v (x+b)) 0)
+
+def dissipation (v : ℝ → ℝ) : ℝ≥0∞ :=
+  (∫⁻ y in Ioc (0 : ℝ) (2*π), ENNReal.ofReal (max (-v y) 0) * D (incoming v y)) +
+  (∫⁻ x in Ioc (0 : ℝ) (2*π), ENNReal.ofReal (max (v x) 0) * D (outgoing v x))
+
+end DeGregorio.Ray
+
+namespace DeGregorio.Material
+
+/-- Section 6, lower bound for the ordered finite part. -/
+theorem negative_flux (w u X : ℝ → ℝ → ℝ) (T : ℝ) (hT : 0 ≤ T)
+    (hw : ContDiff ℝ ∞ (Function.uncurry w)) (hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (hx : ContDiff ℝ ∞ (Function.uncurry X))
+    (pw : ∀ t, Function.Periodic (w t) (2*π)) (pu : ∀ t, Function.Periodic (u t) (2*π))
+    (h₀ : ∀ x, X 0 x = x)
+    (he : ∀ t ∈ Icc 0 T, ∀ x, deriv (fun s => w s x) t + u t x * deriv (w t) x =
+      deriv (u t) x * w t x)
+    (ho : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x))
+    (hh : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((deriv (u s) x : ℝ) : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w s x : ℂ)) n)
+    (f v : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (pf : Function.Periodic f (2*π))
+    (hv : ContDiff ℝ ∞ v) (pv : Function.Periodic v (2*π))
+    (h : ∀ y, v (X T y) = f y * deriv (X T) y)
+    (R b B : ℝ) (hr : 0 ≤ R) (ht : T ≤ 1) (hp : 0 < b) (hb : b ≤ 1/16)
+    (hk : 32768*R*√b ≤ 1) (hB : 0 < B) (hs : 32*B*b ≤ 1)
+    (hd : ∀ x y, |deriv f x-deriv f y| ≤ B * |x-y|) :
+    let s := fun z => if z ∈ Ico 0 (2*π) ∧ f z = 0 then max (-deriv f z) 0 else 0
+    let P := fun η => ∫ x in (0:ℝ)..2*π, max (v x) 0 *
+      ∫ r in Ioi η, max (-v (x+r)) 0 / r^4
+    let q := fun t z => min (deriv (u t) (X t z)) 0
+    let A := ∑' z, s z^2
+    (∀ z, 0 < s z → ∀ t ∈ Icc 0 T, ∀ x, 0 < |x-X t z| → |x-X t z| ≤ 1/4 →
+      |deriv (u t) x-deriv (u t) (X t z)| ≤ 256*R*|x-X t z| * (1+|log (|x-X t z|)|)) →
+    ∃ E : ℝ, Tendsto (fun η => P η - A/6 * log (1/η)) (𝓝[>] 0) (𝓝 E) ∧
+      P b + (∫ t in (0:ℝ)..T, (∑' z, q t z * (s z)^2)/6) ≤
+        E + ((2-log b)*A + ∑' z, s z)/6 := by sorry
+
+end DeGregorio.Material
+
+namespace DeGregorio.Material
+
+/-- Section 6, mass and dissipation for the true solution. -/
+theorem two_fifths (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (pf : Function.Periodic f (2*π)) (U : ℝ) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ (w u X : ℝ → ℝ → ℝ) (T : ℝ) (_hT : 0 ≤ T)
+    (_hw : ContDiff ℝ ∞ (Function.uncurry w)) (_hu : ContDiff ℝ ∞ (Function.uncurry u))
+    (_hx : ContDiff ℝ ∞ (Function.uncurry X))
+    (_pw : ∀ t, Function.Periodic (w t) (2*π)) (_pu : ∀ t, Function.Periodic (u t) (2*π))
+    (_h₀ : ∀ x, X 0 x = x)
+    (_he : ∀ t ∈ Icc 0 T, ∀ x, deriv (fun s => w s x) t + u t x * deriv (w t) x =
+      deriv (u t) x * w t x)
+    (_ho : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ x, deriv (fun r => X r x) s = u s (X s x))
+    (_hh : ∀ t ∈ Icc 0 T, ∀ᶠ s in 𝓝 t, ∀ n : ℤ, AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((deriv (u s) x : ℝ) : ℂ)) n =
+      (if 0 < n then -Complex.I else if n < 0 then Complex.I else 0) *
+        AddCircle.fourierCoeffOn two_pi_pos (fun x => (w s x : ℂ)) n)
+    (_hi : w 0 = f) (_hU : ∀ z, w 0 z = 0 → |deriv (u 0) z| ≤ U)
+    (m R : ℝ) (_hm : (AddCircle.fourierCoeffOn two_pi_pos
+      (fun x => ((w 0 x : ℝ) : ℂ)) 0).re = m)
+    (_ht : T ≤ 1/(100*(1+m^2))) (_hs : 100*(10*(1+|m|))*T ≤ 1) (_hr : A ≤ R)
+    (_ha' : ∀ t ∈ Icc 0 T, ∀ z, w 0 z = 0 → deriv (u t) (X t z) ≤ 48*R)
+    (_hv : ∀ z, w 0 z = 0 → ∀ t ∈ Icc 0 T, ∀ x, 0 < |x-X t z| → |x-X t z| ≤ 1/4 →
+      |deriv (u t) x-deriv (u t) (X t z)| ≤ 256*R*|x-X t z| * (1+|log (|x-X t z|)|)),
+    let M := fun t => 1 + ∫ x in (0:ℝ)..2*π, |w t x|
+    let D := fun t => 1 + (Ray.dissipation (w t)).toReal + M t^3
+    let Y := R^(2/5:ℝ) * (1 + log R)^3
+    (∀ t ∈ Icc 0 T, M t^2 ≤ A*Y) ∧
+    IntervalIntegrable D volume 0 T ∧ (∫ t in (0:ℝ)..T, D t) ≤ A*Y := by sorry
+
+end DeGregorio.Material
