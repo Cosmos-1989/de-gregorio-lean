@@ -1174,8 +1174,25 @@ proves the formula with boundary flux $s u_x(t,b(t))$, including
 one-sided time derivatives at the two endpoints.
 
 [StaticReduction](DeGregorio/StaticReduction.lean) reduces the main theorem
-to the spatial upper bound for the corrected derivative, including the
-omitted and off-diagonal sources. This estimate remains open.
+to the spatial upper bound for the corrected derivative.
+
+### Complete rectangles at short directed gaps
+
+For a negative point $x$ followed at distance $d\le 1$ by a positive
+point, [DirectedFaces](DeGregorio/DirectedFaces.lean) identifies
+the two centers and the possible shift by one period. In the two
+radii the distance is $d=r+s+h_{ij}$. [ShiftedSlices](DeGregorio/ShiftedSlices.lean)
+integrates first along each line of fixed distance, including $h_{ii}=0$.
+Extending the line integral to the full profiles costs no multiplicity.
+
+[RectangleStatement](DeGregorio/RectangleStatement.lean) gives the
+ordered bound with the clipped integral and a mass error.
+[PrincipalBudget](DeGregorio/PrincipalBudget.lean) pays for both from
+the instantaneous level and the comparison remainder. The exact
+identity in [MixedRows](DeGregorio/MixedRows.lean) combines the cubic
+term and both shifted logarithmic kernels. The remaining estimate is
+the lower bound for the work on one assigned ray in
+[SliceReduction](DeGregorio/SliceReduction.lean).
 No project axiom supplies any missing result.
 
 ## Reproduce
@@ -1208,7 +1225,7 @@ statement files [Challenge](Challenge.lean),
 [ActiveChallenge](ActiveChallenge.lean), [LocalizationChallenge](LocalizationChallenge.lean)
 and [GeometryChallenge](GeometryChallenge.lean)
 import only Mathlib. Their
-112 deliberate `sorry` markers are confined to the statements.
+113 deliberate `sorry` markers are confined to the statements.
 The proof library has none and imports no Challenge module. On Linux with bubblewrap, user namespaces and Python 3,
 run Comparator from a clean checkout with no pre-existing `.lake` directory.
 

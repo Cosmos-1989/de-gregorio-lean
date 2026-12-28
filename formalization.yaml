@@ -29,7 +29,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    112 selected statements from Sections 1–11. Uniqueness is proved.
+    113 selected statements from Sections 1–11. Uniqueness is proved.
     Smooth local existence and the continuation criterion hold for all data. Global existence reduces to finite forward intervals and remains open.
     We construct global travelling waves and prove compact-time bounds.
     We prove global regularity when every zero has infinite order.
@@ -118,6 +118,9 @@ status:
     We differentiate each assigned finite part on a closed time
     interval. The proof reduces global regularity to a spatial
     estimate for the derivative of the corrected Fisher functional.
+    We prove the ordered interaction bound using directed lifts, and
+    collect both orientations in the rectangular form of Section 10.
+    What remains is the lower bound for the work of each source.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -847,4 +850,10 @@ alignment:
       module: "DeGregorio.MovingStatement"
       status: "adapted"
       note: "This includes both orientations and the slope flux. The derivative is continuous and holds within the closed time interval."
+      comparator_config: "comparator/geometry.json"
+    - source: "Section 9, the reverse order across the cut"
+      lean: "DeGregorio.Local.principal_order"
+      module: "DeGregorio.RectangleStatement"
+      status: "adapted"
+      note: "The directed gap selects a whole rectangle. The bound includes the clipped short-range integral and two copies of the squared mass."
       comparator_config: "comparator/geometry.json"

@@ -181,3 +181,30 @@ theorem moving_moment (w u X : ℝ → ℝ → ℝ) {T : ℝ} (hT : 0 ≤ T)
         (𝓝[>] (0:ℝ)) (𝓝 (M t)) ∧ HasDerivWithinAt M (D t) (Icc 0 T) t := by sorry
 
 end DeGregorio.Local
+
+namespace DeGregorio.Local
+
+/-- Section 9, the reverse order across the cut. -/
+theorem principal_order (f : ℝ → ℝ) (E : Set ℝ) (hf : ContDiff ℝ ∞ f)
+    (hp : Function.Periodic f (2*π)) (hs : ∀ l r, (E ∩ Icc l r).Finite)
+    (he : ∀ x, x+2*π ∈ E ↔ x ∈ E)
+    (a : ℝ) (ha : a ∈ retained f E) (ho : orientation f E a = -1)
+    (Z : Finset ℝ) (hZ : ∀ z, z ∈ Z ↔
+      z ∈ retained f E ∧ z ∈ Icc a (a+2*π) ∧ orientation f E z = 1)
+    (W : ℝ) (hW : 1 ≤ W) (hw : ∀ x, ¬Crossing.principal f E x → |f x| ≤ W) :
+    let g := fun x => if Crossing.principal f E x then f x else 0
+    let l := fun ε z => if ε = (1:ℝ) then sInf (retained f E ∩ Ioi z) - z
+      else z - sSup (retained f E ∩ Iio z)
+    let v := fun ε z r => if 0 < r ∧ r < l ε z then ε*g (z+ε*r) else 0
+    let h := fun x y : ℝ => if x ≤ y then y-x else 2*π+y-x
+    let μ := (volume.restrict (Ioi (0:ℝ))).prod (volume.restrict (Ioi (0:ℝ)))
+    let H := fun x y => min (max (-x*y) 0) (|x| * W)
+    let P := fun x y : ℝ => max (-x) 0 * max y 0
+    (∫ x in (0:ℝ)..2*π, ∫ r in Ioi (0:ℝ), (P (f x) (f (x+r))-P (f (x+r)) (f x))/r^3) ≤
+      (∫ r in Ioc (0:ℝ) π, (∫ x in (0:ℝ)..2*π,
+        H (f x) (f (x+r))+H (f (x+r)) (f x))/r^3) +
+      2*(1+∫ x in (0:ℝ)..2*π, |f x|)^2 +
+      ∑ i : ↥Z, ∑ j : ↥Z, if h i j < 1 then
+        ∫ q : ℝ × ℝ, v (-1) i q.1*v 1 j q.2/(q.1+q.2+h i j)^3 ∂μ else 0 := by sorry
+
+end DeGregorio.Local
