@@ -1,9 +1,13 @@
 # Global regularity for the periodic De Gregorio equation
 
 [![Lean and Comparator](https://github.com/Cosmos-1989/de-gregorio-lean/actions/workflows/check.yml/badge.svg)](https://github.com/Cosmos-1989/de-gregorio-lean/actions/workflows/check.yml)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2027-01-02-000095.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000095)
 
 This Lean 4 library proves Theorem 1.1 of [Zhenyu Sun, *Global regularity
 for the periodic De Gregorio equation*, v1](https://doi.org/10.5281/zenodo.25487125).
+Palomar records `DeGregorio.global_regularity` from
+[commit `a5096b5`](https://github.com/Cosmos-1989/de-gregorio-lean/tree/a5096b5a0e32828fd7a2cc1496609cb3351bb800)
+as [PALOMAR-2027-01-02-000095 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000095&version=1).
 
 **Every smooth real $2\pi$-periodic datum generates a unique global smooth
 solution** of
